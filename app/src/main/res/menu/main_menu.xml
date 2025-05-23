@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/discoverFragment"
+        android:icon="@drawable/discover_selector"
+        android:title="@string/discover" />
+    <item
+        android:id="@+id/phoneFragment"
+        android:icon="@drawable/phone_selector"
+        android:title="@string/phone" />
+
+    <item
+        android:id="@+id/myThemeFragment"
+        android:icon="@drawable/my_theme_selector"
+        android:title="@string/my_theme" />
+
+    <item
+        android:id="@+id/settingsFragment"
+        android:icon="@drawable/settings_selector"
+        android:title="@string/setting" />
+</menu>

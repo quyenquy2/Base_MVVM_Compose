@@ -1,0 +1,67 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "d309a2f6d7c7cfdb887701734e0b3b9a",
+    "entities": [
+      {
+        "tableName": "table_item_theme",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`idTheme` INTEGER NOT NULL, `isPro` INTEGER NOT NULL, `nameCategory` TEXT NOT NULL, `thumb` TEXT NOT NULL, `data` TEXT NOT NULL, `idCategory` INTEGER NOT NULL, `purchase` INTEGER NOT NULL, PRIMARY KEY(`idTheme`))",
+        "fields": [
+          {
+            "fieldPath": "idTheme",
+            "columnName": "idTheme",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "isPro",
+            "columnName": "isPro",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nameCategory",
+            "columnName": "nameCategory",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "thumb",
+            "columnName": "thumb",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "data",
+            "columnName": "data",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "idCategory",
+            "columnName": "idCategory",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "purchase",
+            "columnName": "purchase",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "idTheme"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd309a2f6d7c7cfdb887701734e0b3b9a')"
+    ]
+  }
+}
