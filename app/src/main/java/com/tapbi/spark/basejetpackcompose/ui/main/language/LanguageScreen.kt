@@ -53,9 +53,6 @@ fun LanguageScreen(navController: NavController) {
     val viewModel = hiltViewModel<LanguageViewModel>()
     var currentLocale = ""
     val activity = (LocalContext.current as? Activity)
-    LaunchedEffect(Unit) {
-        viewModel.getLanguages()
-    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         BaseHeader(
@@ -85,6 +82,9 @@ fun LanguageScreen(navController: NavController) {
 
 @Composable
 fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewModel) {
+    LaunchedEffect(Unit) {
+        viewModel.getLanguages()
+    }
     val list by viewModel.listLanguage.collectAsState()
     if (list.list.isNotEmpty()) {
         var selectedPosition by remember { mutableIntStateOf(list.posLanguageSelected)   }

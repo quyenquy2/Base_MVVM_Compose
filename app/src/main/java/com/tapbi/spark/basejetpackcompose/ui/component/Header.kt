@@ -46,7 +46,7 @@ fun BaseHeader(title: String,strBack: String,iconBack:Int,iconFinish:Int,actionB
             ) {
                 Image(
                     painter = painterResource(id = iconBack),
-                    contentDescription = "back",
+                    contentDescription = "Back",
                     contentScale = ContentScale.Fit
                 )
                 Spacer(modifier = Modifier.width(4.dp))
@@ -61,7 +61,7 @@ fun BaseHeader(title: String,strBack: String,iconBack:Int,iconFinish:Int,actionB
             IconButton(onClick = { actionFinish.invoke()}) {
                 Image(
                     painter = painterResource(id = iconFinish),
-                    contentDescription = "finish",
+                    contentDescription = "Finish",
                     contentScale = ContentScale.Fit
                 )
             }
