@@ -20,7 +20,7 @@ lifecycleRuntimeKtx = "2.10.0"
 
 #DI (HILT)
 hilt = "2.56"
-hilt-navigation-compose = "1.2.0"
+hilt-navigation-compose = "1.3.0"
 
 #Ads
 controladstrue = "1.5.70"
@@ -32,7 +32,7 @@ room = "2.7.1"
 
 #NETWORK
 retrofit = "3.0.0"
-gson = "2.13.1"
+gson = "2.14.0"
 moshi = "1.15.2"
 
 #UI / IMAGE / ANIMATION
@@ -47,11 +47,11 @@ timber = "5.0.1"
 
 #TEST
 junit = "4.13.2"
-junitVersion = "1.2.1"
-espressoCore = "3.6.1"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
 
 #FIREBASE
-firebase-bom = "34.9.0"
+firebase-bom = "34.12.0"
 startupRuntime = "1.2.0"
 
 
