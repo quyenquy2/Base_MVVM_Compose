@@ -1,70 +1,156 @@
+#CORE / BUILD
 [versions]
-accompanistPager = "0.34.0"
 agp = "8.10.0"
-appcompat = "1.7.0"
-composePagerIndicator = "0.0.2"
 kotlin = "2.1.21"
+ksp = "2.1.20-1.0.31"
+desugar_jdk_libs = "2.1.5"
+
+#ANDROID CORE
 coreKtx = "1.16.0"
+appcompat = "1.7.0"
+multidex = "2.0.1"
+
+#COMPOSE
+composeBom = "2025.05.01"
+activityCompose = "1.10.1"
+composePagerIndicator = "0.0.2"
+
+#LIFECYCLE
+lifecycleRuntimeKtx = "2.9.0"
+
+#DI (HILT)
+hilt = "2.56"
+hilt-navigation-compose = "1.2.0"
+
+#Ads
+controladstrue = "1.5.70"
+playServicesAds = "25.2.0"
+applovinSdk = "13.6.2"
+
+#DATABASE
+room = "2.7.1"
+
+#NETWORK
+retrofit = "3.0.0"
+gson = "2.13.1"
+moshi = "1.15.2"
+
+#UI / IMAGE / ANIMATION
+accompanistPager = "0.34.0"
+landscapist = "2.4.8"
+lottieCompose = "6.1.0"
+material = "1.13.0"
+constraintlayout = "2.2.1"
+
+#LOGGING
+timber = "5.0.1"
+
+#TEST
 junit = "4.13.2"
 junitVersion = "1.2.1"
 espressoCore = "3.6.1"
-lifecycleRuntimeKtx = "2.9.0"
-activityCompose = "1.10.1"
-composeBom = "2025.05.01"
-hilt = "2.56"
-lottieCompose = "6.1.0"
-timber = "5.0.1"
-room = "2.7.1"
-landscapist = "2.4.8"
-retrofit = "3.0.0"
-gson = "2.13.1"
-ksp = "2.1.20-1.0.31"
-hilt-navigation-compose = "1.2.0"
-multidex = "2.0.1"
-constraintlayout = "2.2.1"
-material = "1.12.0"
+
+#FIREBASE
+firebase-bom = "34.9.0"
+startupRuntime = "1.2.0"
+
 
 [libraries]
-accompanist-pager = { module = "com.google.accompanist:accompanist-pager", version.ref = "accompanistPager" }
-accompanist-pager-indicators = { module = "com.google.accompanist:accompanist-pager-indicators", version.ref = "accompanistPager" }
-androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+#ANDROID CORE
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
-compose-pager-indicator = { module = "mx.platacard:compose-pager-indicator", version.ref = "composePagerIndicator" }
-landscapist-coil = { module = "com.github.skydoves:landscapist-coil", version.ref = "landscapist" }
-landscapist-placeholder = { module = "com.github.skydoves:landscapist-placeholder", version.ref = "landscapist" }
-landscapist-animation = { module = "com.github.skydoves:landscapist-animation", version.ref = "landscapist" }
-junit = { group = "junit", name = "junit", version.ref = "junit" }
-androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
-androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
+androidx-multidex = { module = "androidx.multidex:multidex", version.ref = "multidex" }
 androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
-androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+desugar_jdk_libs = { module = "com.android.tools:desugar_jdk_libs", version.ref = "desugar_jdk_libs" }
+
+# Firebase (BOM)
+firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebase-bom" }
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
+firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
+firebase-config = { module = "com.google.firebase:firebase-config" }
+
+#COMPOSE
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
 androidx-ui = { group = "androidx.compose.ui", name = "ui" }
 androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
 androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
-androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+
+#COMPOSE EXTENSIONS
+accompanist-pager = { module = "com.google.accompanist:accompanist-pager", version.ref = "accompanistPager" }
+accompanist-pager-indicators = { module = "com.google.accompanist:accompanist-pager-indicators", version.ref = "accompanistPager" }
+compose-pager-indicator = { module = "mx.platacard:compose-pager-indicator", version.ref = "composePagerIndicator" }
+
+#IMAGE
+landscapist-coil = { module = "com.github.skydoves:landscapist-coil", version.ref = "landscapist" }
+landscapist-placeholder = { module = "com.github.skydoves:landscapist-placeholder", version.ref = "landscapist" }
+landscapist-animation = { module = "com.github.skydoves:landscapist-animation", version.ref = "landscapist" }
+
+#ANIMATION
 lottie-compose = { module = "com.airbnb.android:lottie-compose", version.ref = "lottieCompose" }
-timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+
+#DI (HILT)
 hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
 hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hilt-navigation-compose" }
+
+#DATABASE (ROOM)
 room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
 room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
 room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+
+#NETWORK
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
+retrofit-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit" }
 converter-gson = { module = "com.squareup.retrofit2:converter-gson", version.ref = "retrofit" }
 gson = { module = "com.google.code.gson:gson", version.ref = "gson" }
-androidx-hilt-navigation-compose = { module = "androidx.hilt:hilt-navigation-compose", version.ref = "hilt-navigation-compose" }
-androidx-multidex = { module = "androidx.multidex:multidex", version.ref = "multidex" }
+
+#Moshi
+moshi = { module = "com.squareup.moshi:moshi-kotlin", version.ref = "moshi" }
+moshi-codegen = { module = "com.squareup.moshi:moshi-kotlin-codegen", version.ref = "moshi" }
+moshi-adapters = { module = "com.squareup.moshi:moshi-adapters", version.ref = "moshi" }
+
+#UI (VIEW SYSTEM LEGACY)
 androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 
+#LOGGING
+timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }
+
+#Ads
+controladstrue = { module = "com.github.trungsteven:ControlAdsTrue", version.ref = "controladstrue" }
+play-services-ads = { module = "com.google.android.gms:play-services-ads", version.ref = "playServicesAds" }
+applovin-sdk = { module = "com.applovin:applovin-sdk", version.ref = "applovinSdk" }
+
+
+#TEST
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-startup-runtime = { group = "androidx.startup", name = "startup-runtime", version.ref = "startupRuntime" }
+
 [plugins]
+#ANDROID
 android-application = { id = "com.android.application", version.ref = "agp" }
+
+#KOTLIN
 kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+
+#DI
 hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+
+#KSP / ROOM
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room", version.ref = "room" }
+
+#GOOGLE-SERVICE
+google-service = { id = "com.google.gms.google-services", version = "4.4.4" }
+google-crashlytics = { id = "com.google.firebase.crashlytics", version = "3.0.7" }

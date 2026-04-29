@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name" translatable="false">Call Screen</string>
     <string name="english" translatable="false">English</string>
     <string name="german" translatable="false">Deutsch</string>
     <string name="spanish" translatable="false">Español</string>

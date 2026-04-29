@@ -1,149 +1,83 @@
 package com.tapbi.spark.basejetpackcompose.data.local
 
 import android.content.SharedPreferences
-import org.json.JSONArray
-import org.json.JSONException
 import javax.inject.Inject
 
+class SharedPreferenceHelper @Inject constructor(
+    private val prefs: SharedPreferences
+) {
 
-class SharedPreferenceHelper @Inject constructor(private val sharedPreferences: SharedPreferences) {
-    fun storeString(key: String?, value: String?) {
-        sharedPreferences.edit().putString(key, value).apply()
-    }
-
-    fun getString(key: String?): String? {
-        return sharedPreferences.getString(key, DEFAULT_STRING)
-    }
-
-    fun getStringWithDefault(key: String?, defaultValue: String?): String? {
-        return sharedPreferences.getString(key, defaultValue)
-    }
-
-    fun storeInt(key: String?, value: Int) {
-        sharedPreferences.edit().putInt(key, value).apply()
-    }
-
-    fun getInt(key: String?): Int {
-        return sharedPreferences.getInt(key, DEFAULT_NUM)
-    }
-
-    fun getInt(key: String?, valueDefault: Int): Int {
-        return sharedPreferences.getInt(key, valueDefault)
-    }
-
-
-    fun getIntWithDefault(key: String?, defaultValue: Int): Int {
-        return sharedPreferences.getInt(key, defaultValue)
-    }
-
-    fun storeLong(key: String?, value: Long) {
-        sharedPreferences.edit().putLong(key, value).apply()
-    }
-
-    fun getLong(key: String?): Long {
-        return sharedPreferences.getLong(key, DEFAULT_NUM.toLong())
-    }
-
-    fun getLongWithDefault(key: String?, defaultValue: Long): Long {
-        return sharedPreferences.getLong(key, defaultValue)
-    }
-
-    fun storeBoolean(key: String?, value: Boolean) {
-        sharedPreferences.edit().putBoolean(key, value).apply()
-    }
-
-    fun getBoolean(key: String?, defaultValue: Boolean): Boolean {
-        return sharedPreferences.getBoolean(key, defaultValue)
-    }
-
-    fun storeFloat(key: String?, value: Float) {
-        sharedPreferences.edit().putFloat(key, value).apply()
-    }
-
-    fun getFloat(key: String?): Float {
-        return sharedPreferences.getFloat(key, 0f)
-    }
-
-    fun setStringArrayPref(key: String?, values: List<String?>) {
-        val editor = sharedPreferences.edit()
-        val a = JSONArray()
-        for (i in values.indices) {
-            a.put(values[i])
-        }
-        if (!values.isEmpty()) {
-            editor.putString(key, a.toString())
-        } else {
-            editor.putString(key, DEFAULT_STRING)
-        }
+    private inline fun SharedPreferences.edit(block: SharedPreferences.Editor.() -> Unit) {
+        val editor = edit()
+        block(editor)
         editor.apply()
     }
 
-    fun getStringArrayPref(key: String?): List<String> {
-        val json = sharedPreferences.getString(key, null)
-        val urls = ArrayList<String>()
-        if (json != null) {
-            try {
-                val a = JSONArray(json)
-                for (i in 0 until a.length()) {
-                    val url = a.optString(i)
-                    urls.add(url)
-                }
-            } catch (e: JSONException) {
-                e.printStackTrace()
-            }
-        }
-        return urls
+    // ===== String =====
+    fun putString(key: String, value: String?) {
+        prefs.edit { putString(key, value) }
     }
 
-    fun setIntArray(key: String?, values: List<Int?>) {
-        val editor = sharedPreferences.edit()
-        val a = JSONArray()
-        for (i in values.indices) {
-            a.put(values[i])
-        }
-        if (!values.isEmpty()) {
-            editor.putString(key, a.toString())
-        } else {
-            editor.putString(key, "")
-        }
-        editor.apply()
+    fun getString(key: String, default: String = ""): String {
+        return prefs.getString(key, default) ?: default
     }
 
-    fun getIntArray(key: String?): List<Int> {
-        val json = sharedPreferences.getString(key, null)
-        val urls = ArrayList<Int>()
-        if (json != null) {
-            try {
-                val a = JSONArray(json)
-                for (i in 0 until a.length()) {
-                    val url = a.optString(i)
-                    urls.add(Integer.valueOf(url))
-                }
-            } catch (e: JSONException) {
-                e.printStackTrace()
-            }
-        }
-        return urls
+    // ===== Int =====
+    fun putInt(key: String, value: Int) {
+        prefs.edit { putInt(key, value) }
     }
 
-    fun removeKey(key: String?) {
-        sharedPreferences.edit().remove(key).apply()
+    fun getInt(key: String, default: Int = 0): Int {
+        return prefs.getInt(key, default)
     }
 
-    fun resetAll() {
-        sharedPreferences.edit().clear().apply()
+    // ===== Long =====
+    fun putLong(key: String, value: Long) {
+        prefs.edit { putLong(key, value) }
     }
 
-    fun containKey(key: String?): Boolean {
-        return sharedPreferences.contains(key)
+    fun getLong(key: String, default: Long = 0L): Long {
+        return prefs.getLong(key, default)
     }
 
-    init {
-
+    // ===== Boolean =====
+    fun putBoolean(key: String, value: Boolean) {
+        prefs.edit { putBoolean(key, value) }
     }
 
-    companion object {
-        private const val DEFAULT_NUM = 0
-        private const val DEFAULT_STRING = ""
+    fun getBoolean(key: String, default: Boolean = false): Boolean {
+        return prefs.getBoolean(key, default)
+    }
+
+    // ===== Float =====
+    fun putFloat(key: String, value: Float) {
+        prefs.edit { putFloat(key, value) }
+    }
+
+    fun getFloat(key: String, default: Float = 0f): Float {
+        return prefs.getFloat(key, default)
+    }
+
+    // ===== String List (dùng Set - nhanh hơn JSON) =====
+    fun putStringList(key: String, values: List<String>) {
+        prefs.edit { putStringSet(key, values.toSet()) }
+    }
+
+    fun getStringList(key: String): List<String> {
+        return prefs.getStringSet(key, emptySet())?.toList() ?: emptyList()
+    }
+
+    // ===== Remove / Clear =====
+    fun remove(key: String) {
+        prefs.edit { remove(key) }
+    }
+
+    fun clear() {
+        prefs.edit { clear() }
+    }
+
+    fun contains(key: String): Boolean {
+        return prefs.contains(key)
     }
 }
+

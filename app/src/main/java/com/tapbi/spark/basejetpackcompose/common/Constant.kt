@@ -2,9 +2,6 @@ package com.tapbi.spark.basejetpackcompose.common
 
 object Constant {
 
-    const val DB_NAME = "CallScreen.db"
-    const val TABLE_ITEM_THEME = "table_item_theme"
-    const val DB_VERSION = 1
 
     const val IS_PRO = "is_pro"
 
@@ -23,15 +20,20 @@ object Constant {
     const val LANGUAGE_RU = "ru"
     const val LANGUAGE_VN = "vi"
 
-    //Server
-    const val API_URL_DATA_THEME = "https://9la2w7lnfi.execute-api.eu-central-1.amazonaws.com/"
-    const val PATH_THEME = "CallScreenGetTheme/"
-    const val API_URL_DATA_WALLPAPER = "https://xlzpu0hs66.execute-api.eu-central-1.amazonaws.com/"
-    const val PATH_WALLPAPER = "CallScreenGetWallpaper/"
-    const val API_URL_DATA_ICON = "https://k26zrvyn60.execute-api.eu-central-1.amazonaws.com/"
-    const val PATH_ICON = "CallScreenGetIcons/"
-    const val API_URL_CHECK_UPDATE = "https://x6n0yzrmbi.execute-api.eu-central-1.amazonaws.com/"
-    const val CHECK_UPDATE = "CallScreenCheckUpdate/"
+    //db
+    const val DB_VERSION = 1
+    const val DB_NAME = "SOCIAL_LOCKSCREEN"
+    const val TEMPLATE_TABLE: String = "TemplateTable"
+
+    //remote api
+    const val HEADER_X_API_KEY = "x-api-key"
+    const val FIREBASE_CONFIG_X_API_KEY = "x_api_key"
+    const val BASE_URL = "https://1ov8ijvsuk.execute-api.eu-central-1.amazonaws.com/"
+    const val PARAM_UPDATE_THEME = "theme/update"
+    const val PARAM_THEME = "theme"
+
+    //remote config
+    const val FIREBASE_REMOTE_VERSION_UPDATE_THEME = "version_update_theme"
 
     //file
     const val FILE_THEME_STORAGE = "ThemeStorage"

@@ -2,6 +2,7 @@ package com.tapbi.spark.basejetpackcompose.ui.main.language
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -107,7 +108,7 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
                 ) {
 
                     Text(
-                        modifier = Modifier.padding(vertical = 16.dp, horizontal = 18.dp),
+                        modifier = Modifier.padding(vertical = 30.dp, horizontal = 18.dp),
                         text = list.list[pos].nameLanguage,
                         color = White,
                         fontFamily = FontFamily(Font(R.font.sf_pro_display_regular)),

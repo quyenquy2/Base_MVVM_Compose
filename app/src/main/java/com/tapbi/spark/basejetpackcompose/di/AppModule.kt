@@ -6,12 +6,11 @@ import android.content.SharedPreferences
 import android.preference.PreferenceManager
 import androidx.room.Room
 import com.tapbi.spark.basejetpackcompose.common.Constant
-import com.tapbi.spark.basejetpackcompose.data.dao.ItemThemeDao
-import com.tapbi.spark.basejetpackcompose.data.database.CallScreenDatabase
+import com.tapbi.spark.basejetpackcompose.data.dao.PageTemplateDao
+import com.tapbi.spark.basejetpackcompose.data.database.AppDatabase
 import com.tapbi.spark.basejetpackcompose.data.local.SharedPreferenceHelper
 import com.tapbi.spark.basejetpackcompose.data.network.RetrofitClient
 import com.tapbi.spark.basejetpackcompose.data.remote.ThemeApi
-import com.tapbi.spark.basejetpackcompose.data.remote.UpdateApi
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -37,29 +36,23 @@ class AppModule {
 
     @Provides
     @Singleton
-    fun provideRoomDb(context: Application): CallScreenDatabase {
-        return Room.databaseBuilder(context, CallScreenDatabase::class.java, Constant.DB_NAME)
-            .fallbackToDestructiveMigration().addMigrations(CallScreenDatabase.MIGRATION_1_2)
+    fun provideRoomDb(context: Application): AppDatabase {
+        return Room.databaseBuilder(context, AppDatabase::class.java, Constant.DB_NAME)
+            .fallbackToDestructiveMigration().addMigrations(AppDatabase.MIGRATION_1_2)
             .build()
     }
 
     @Provides
     @Singleton
-    fun provideItemThemeDao(db: CallScreenDatabase): ItemThemeDao {
-        return db.itemThemeDao
+    fun pageTemplateDao(db: AppDatabase): PageTemplateDao {
+        return db.pageTemplateDao()
     }
 
     //api
     @Provides
     @Singleton
     fun dataThemeApi(): ThemeApi {
-        return RetrofitClient.getDataTheme(Constant.API_URL_DATA_THEME)
-    }
-
-    @Provides
-    @Singleton
-    fun dataUpdateApi(): UpdateApi {
-        return RetrofitClient.getCheckUpdate(Constant.API_URL_CHECK_UPDATE)
+        return RetrofitClient.getThemeApi(Constant.BASE_URL)
     }
 
 }

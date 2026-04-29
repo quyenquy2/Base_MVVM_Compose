@@ -12,7 +12,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.tapbi.spark.basejetpackcompose.common.models.StateLoadData
+import com.tapbi.spark.basejetpackcompose.common.models.LoadDataState
+import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
 
 @Composable
 fun HomeScreen(navController: NavController) {
@@ -25,13 +26,19 @@ fun HomeScreen(navController: NavController) {
 }
 
 @Composable
-fun StateData(state: StateLoadData) {
-    if (state is StateLoadData.Error) {
-        Log.e("HaiPd", "StateData: Error" )
-    }else if(state is StateLoadData.Finish){
-        Log.e("HaiPd", "StateData: Finish"+state.category.size )
-    }else{
-        Log.e("HaiPd", "StateData: Loading" )
+fun StateData(data: ResultListPageTemplate) {
+    when (data.status) {
+        is LoadDataState.ERROR -> {
+            Log.e("HaiPd", "StateData: Error")
+        }
+
+        is LoadDataState.SUCCESS -> {
+            Log.e("HaiPd", "StateData: Finish" + data.list)
+        }
+
+        else -> {
+            Log.e("HaiPd", "StateData: Loading")
+        }
     }
 }
 
