@@ -6,17 +6,17 @@ ksp = "2.1.20-1.0.31"
 desugar_jdk_libs = "2.1.5"
 
 #ANDROID CORE
-coreKtx = "1.16.0"
-appcompat = "1.7.0"
+coreKtx = "1.18.0"
+appcompat = "1.7.1"
 multidex = "2.0.1"
 
 #COMPOSE
-composeBom = "2025.05.01"
-activityCompose = "1.10.1"
-composePagerIndicator = "0.0.2"
+composeBom = "2026.04.01"
+activityCompose = "1.13.0"
+composePagerIndicator = "0.0.9"
 
 #LIFECYCLE
-lifecycleRuntimeKtx = "2.9.0"
+lifecycleRuntimeKtx = "2.10.0"
 
 #DI (HILT)
 hilt = "2.56"
