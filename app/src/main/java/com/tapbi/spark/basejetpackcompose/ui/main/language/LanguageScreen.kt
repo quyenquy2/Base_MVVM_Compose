@@ -1,8 +1,6 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.language
 
-import android.annotation.SuppressLint
 import android.app.Activity
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,7 +33,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
@@ -47,13 +44,12 @@ import com.tapbi.spark.basejetpackcompose.ui.theme.ColorFFD755
 import com.tapbi.spark.basejetpackcompose.ui.theme.White
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 
-@SuppressLint("ContextCastToActivity")
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun LanguageScreen(navController: NavController) {
     val viewModel = hiltViewModel<LanguageViewModel>()
     var currentLocale = ""
-    val activity = (LocalContext.current as? Activity)
+    val context = LocalContext.current
+    val activity = context as? Activity
 
     Column(modifier = Modifier.fillMaxSize()) {
         BaseHeader(
@@ -88,7 +84,7 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
     }
     val list by viewModel.listLanguage.collectAsState()
     if (list.list.isNotEmpty()) {
-        var selectedPosition by remember { mutableIntStateOf(list.posLanguageSelected)   }
+        var selectedPosition by remember { mutableIntStateOf(list.posLanguageSelected) }
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()

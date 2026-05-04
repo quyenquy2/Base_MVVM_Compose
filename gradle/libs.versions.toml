@@ -38,7 +38,7 @@ moshi = "1.15.2"
 #UI / IMAGE / ANIMATION
 accompanistPager = "0.34.0"
 landscapist = "2.4.8"
-lottieCompose = "6.1.0"
+lottieCompose = "6.7.1"
 material = "1.13.0"
 constraintlayout = "2.2.1"
 
