@@ -13,7 +13,7 @@ import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashScreen
 fun Navigation(
     navController: NavHostController,
 ) {
-    NavHost(navController, startDestination = NavigationScreen.HomeScreen.route) {
+    NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
             SplashScreen(
                 navController = navController

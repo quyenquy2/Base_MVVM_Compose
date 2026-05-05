@@ -31,7 +31,7 @@ fun SplashScreen(navController: NavController) {
 fun UpdateUI() {
     Box(
         modifier = Modifier
-            .background(Color.White)
+            .background(Color.Black)
             .fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
