@@ -108,26 +108,4 @@
     <string name="the_device_is_not_supported">Устройство не поддерживается</string>
     <string name="rate_successfully">Оценить успешно</string>
     <string name="apply_this_theme">Применить эту тему</string>
-
-    <!--    phase 3-->
-    <string name="discover">Обнаружить</string>
-    <string name="search">Поиск</string>
-    <string name="message">Сообщение</string>
-    <string name="call">Вызов</string>
-    <string name="watch_video">Смотреть видео</string>
-    <string name="get_it_now">Получить сейчас</string>
-    <string name="unlimited_templates">Неограниченное количество шаблонов</string>
-    <string name="get_premium">Получить Премиум</string>
-    <string name="would_you_like_to_get_this_template">Хотите ли вы получить этот шаблон?</string>
-    <string name="unlock_your_template">Разблокируйте свой шаблон</string>
-    <string name="device_not_support_this_feature">Устройство не поддерживает эту функцию</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">Пожалуйста, дайте разрешение на поиск контактов в ваших контактах</string>
-    <string name="allow">Позволять</string>
-    <string name="please_say_what_you_want_to_search_for">Пожалуйста, скажите, что вы хотите найти…</string>
-    <string name="the_device_does_not_support_voice_recognition">Устройство не поддерживает распознавание голоса!</string>
-    <string name="back">Назад</string>
-    <string name="no_data">Нет данных</string>
-    <string name="watch_ads_to_unlock">Посмотрите рекламу, чтобы разблокировать</string>
-    <string name="select_sim_to_contact">Выберите сима для связи</string>
-    <string name="no_sim_card">Нет SIM-карты</string>
 </resources>

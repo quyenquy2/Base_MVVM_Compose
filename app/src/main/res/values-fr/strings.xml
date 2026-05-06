@@ -109,27 +109,4 @@
     <string name="rate_successfully">Évaluez avec succès</string>
     <string name="apply_this_theme">Appliquer ce thème</string>
 
-    <!--    phase 3-->
-    <string name="discover">Découvrir</string>
-    <string name="search">Recherche</string>
-    <string name="message">Message</string>
-    <string name="call">Appel</string>
-    <string name="watch_video">Regarder la vidéo</string>
-    <string name="get_it_now">Obtenez-le maintenant</string>
-    <string name="unlimited_templates">Modèles illimités</string>
-    <string name="get_premium">Obtenez Premium</string>
-    <string name="would_you_like_to_get_this_template">Souhaitez-vous obtenir ce modèle ?</string>
-    <string name="unlock_your_template">Déverrouillez votre modèle</string>
-    <string name="device_not_support_this_feature">Cet appareil ne prend pas en charge cette fonctionnalité.</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">Veuillez autoriser la recherche des contacts dans votre liste de contacts.</string>
-    <string name="allow">Permettre</string>
-    <string name="please_say_what_you_want_to_search_for">Veuillez dire ce que vous souhaitez rechercher…</string>
-    <string name="the_device_does_not_support_voice_recognition">Cet appareil ne prend pas en charge la reconnaissance vocale !</string>
-    <string name="back">Dos</string>
-    <string name="no_data">Aucune donnée</string>
-    <string name="watch_ads_to_unlock">Regardez les publicités pour débloquer</string>
-    <string name="select_sim_to_contact">Sélectionnez la carte SIM à contacter</string>
-    <string name="no_sim_card">Pas de carte SIM</string>
-
-
 </resources>

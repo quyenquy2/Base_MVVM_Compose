@@ -107,26 +107,4 @@
     <string name="the_device_is_not_supported">Thiết bị không được hỗ trợ</string>
     <string name="rate_successfully">Đánh giá thành công</string>
     <string name="apply_this_theme">Áp dụng chủ đề này</string>
-
-    <!--    phase 3-->
-    <string name="discover">Khám phá</string>
-    <string name="search">Tìm kiếm</string>
-    <string name="message">Nhắn tin</string>
-    <string name="call">Gọi</string>
-    <string name="watch_video">Xem video</string>
-    <string name="get_it_now">Nhận ngay bây giờ</string>
-    <string name="unlimited_templates">Không giới hạn chủ đề</string>
-    <string name="get_premium">Nâng cấp bản cao cấp</string>
-    <string name="would_you_like_to_get_this_template">Bạn có muốn lấy mẫu này không</string>
-    <string name="unlock_your_template">Mở khóa mẫu của bạn</string>
-    <string name="device_not_support_this_feature">Thiết bị không hỗ trợ tính năng này</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">Vui lòng cấp quyền cho phép tìm kiếm danh bạ trong danh bạ của bạn</string>
-    <string name="allow">Cho phép</string>
-    <string name="please_say_what_you_want_to_search_for">Hãy nói rõ bạn muốn tìm kiếm điều gì…</string>
-    <string name="the_device_does_not_support_voice_recognition">Thiết bị không hỗ trợ nhận dạng giọng nói!</string>
-    <string name="back">Quay lại</string>
-    <string name="no_data">Không có dữ liệu</string>
-    <string name="watch_ads_to_unlock">Xem quảng cáo để mở khóa</string>
-    <string name="select_sim_to_contact">Chọn Sim để gọi</string>
-    <string name="no_sim_card">Không có thẻ SIM</string>
 </resources>

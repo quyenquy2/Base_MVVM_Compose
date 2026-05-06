@@ -120,27 +120,6 @@
     <string name="rate_successfully">Rate successfully</string>
     <string name="apply_this_theme">Apply this theme</string>
 
-<!--    phase 3-->
-    <string name="discover">Discover</string>
-    <string name="search">Search</string>
-    <string name="message">Message</string>
-    <string name="call">Call</string>
-    <string name="watch_video">Watch video</string>
-    <string name="get_it_now">Get it now</string>
-    <string name="unlimited_templates">Unlimited templates</string>
-    <string name="get_premium">Get Premium</string>
-    <string name="would_you_like_to_get_this_template">Would you like to get this template</string>
-    <string name="unlock_your_template">Unlock your template</string>
-    <string name="device_not_support_this_feature">Device not support this feature</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">Please grant permission for contacts to be searchable in your contacts</string>
-    <string name="allow">Allow</string>
-    <string name="please_say_what_you_want_to_search_for">Please say what you want to search for…</string>
-    <string name="the_device_does_not_support_voice_recognition">The device does not support voice recognition!</string>
-    <string name="back">Back</string>
-    <string name="no_data">No data</string>
-    <string name="watch_ads_to_unlock">Watch ads to unlock</string>
-    <string name="select_sim_to_contact">Select Sim to contact</string>
-    <string name="no_sim_card">No SIM card</string>
 
 
 </resources>

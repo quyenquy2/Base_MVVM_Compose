@@ -109,26 +109,4 @@
     <string name="rate_successfully">Nilai berhasil</string>
     <string name="apply_this_theme">Terapkan tema ini</string>
 
-    <!--    phase 3-->
-    <string name="discover">Menemukan</string>
-    <string name="search">Mencari</string>
-    <string name="message">Pesan</string>
-    <string name="call">Panggilan</string>
-    <string name="watch_video">Tonton videonya</string>
-    <string name="get_it_now">Dapatkan sekarang</string>
-    <string name="unlimited_templates">Template tak terbatas</string>
-    <string name="get_premium">Dapatkan Premium</string>
-    <string name="would_you_like_to_get_this_template">Apakah Anda ingin mendapatkan template ini?</string>
-    <string name="unlock_your_template">Buka kunci template Anda</string>
-    <string name="device_not_support_this_feature">Perangkat tidak mendukung fitur ini</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">Harap berikan izin agar kontak dapat dicari di kontak Anda</string>
-    <string name="allow">Mengizinkan</string>
-    <string name="please_say_what_you_want_to_search_for">Silakan katakan apa yang ingin Anda cari…</string>
-    <string name="the_device_does_not_support_voice_recognition">Perangkat tidak mendukung pengenalan suara!</string>
-    <string name="back">Kembali</string>
-    <string name="no_data">Tidak ada data</string>
-    <string name="watch_ads_to_unlock">Tonton iklan untuk membuka kunci</string>
-    <string name="select_sim_to_contact">Pilih Sim untuk dihubungi</string>
-    <string name="no_sim_card">Tidak ada kartu SIM</string>
-
 </resources>

@@ -1,7 +1,6 @@
 package com.tapbi.spark.basejetpackcompose
 
 import android.content.res.Configuration
-import android.preference.PreferenceManager
 import androidx.multidex.MultiDexApplication
 import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.data.local.SharedPreferenceHelper
@@ -25,20 +24,16 @@ class App : MultiDexApplication() {
     }
 
     private fun initLanguage() {
-        val preferences = PreferenceManager
-            .getDefaultSharedPreferences(baseContext)
-        var newUsing = preferences.getInt(Constant.NEW_USING, 0)
+        var newUsing = mPrefHelper.getInt(Constant.NEW_USING, 0)
         if (newUsing == 0) {
             newUsing = 1
-            preferences.edit().putInt(Constant.NEW_USING, newUsing).apply()
-            for (i in LocaleUtils.getLanguages(baseContext).indices) {
-                val newLocale = Locale(LocaleUtils.getLanguages(baseContext)[i].codeLocale)
+            mPrefHelper.putInt(Constant.NEW_USING, newUsing)
+            for (i in LocaleUtils.getLanguages(this).indices) {
+                val newLocale = Locale(LocaleUtils.getLanguages(this)[i].codeLocale)
                 if (newLocale.language.contains(LocaleUtils.getLocaleCompat(baseContext.resources).language)) {
-                    preferences.edit().putString(
-                        Constant.PREF_SETTING_LANGUAGE, LocaleUtils.getLanguages(
-                            baseContext
-                        )[i].codeLocale
-                    ).apply()
+                    mPrefHelper.putString(
+                        Constant.PREF_SETTING_LANGUAGE, LocaleUtils.getLanguages(this)[i].codeLocale
+                    )
                     break
                 }
             }

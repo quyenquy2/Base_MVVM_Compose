@@ -108,26 +108,4 @@
     <string name="the_device_is_not_supported">해당 장치는 지원되지 않습니다</string>
     <string name="rate_successfully">성공적으로 평가해 보세요</string>
     <string name="apply_this_theme">이 테마 적용</string>
-
-    <!--    phase 3-->
-    <string name="discover">발견하다</string>
-    <string name="search">찾다</string>
-    <string name="message">메시지</string>
-    <string name="call">부르다</string>
-    <string name="watch_video">영상 보기</string>
-    <string name="get_it_now">지금 구매하세요</string>
-    <string name="unlimited_templates">무제한 템플릿</string>
-    <string name="get_premium">프리미엄 받기</string>
-    <string name="would_you_like_to_get_this_template">이 템플릿을 받으시겠습니까?</string>
-    <string name="unlock_your_template">템플릿 잠금 해제</string>
-    <string name="device_not_support_this_feature">장치가 이 기능을 지원하지 않습니다.</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">연락처에서 연락처를 검색할 수 있도록 권한을 부여해 주세요.</string>
-    <string name="allow">Allow</string>
-    <string name="please_say_what_you_want_to_search_for">검색하고 싶은 내용을 입력해 주세요.</string>
-    <string name="the_device_does_not_support_voice_recognition">해당 기기는 음성 인식을 지원하지 않습니다!</string>
-    <string name="back">뒤쪽에</string>
-    <string name="no_data">데이터 없음</string>
-    <string name="watch_ads_to_unlock">광고를 시청하여 잠금 해제하세요</string>
-    <string name="select_sim_to_contact">연락할 Sim을 선택하세요</string>
-    <string name="no_sim_card">SIM 카드 없음</string>
 </resources>

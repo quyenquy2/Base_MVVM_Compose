@@ -108,26 +108,4 @@
     <string name="the_device_is_not_supported">Das Gerät wird nicht unterstützt</string>
     <string name="rate_successfully">Bewerten Sie erfolgreich</string>
     <string name="apply_this_theme">Wenden Sie dieses Thema an</string>
-
-    <!--    phase 3-->
-    <string name="discover">Entdecken</string>
-    <string name="search">Suchen</string>
-    <string name="message">Message</string>
-    <string name="call">Nachricht</string>
-    <string name="watch_video">Video ansehen</string>
-    <string name="get_it_now">Hol es dir jetzt</string>
-    <string name="unlimited_templates">Unbegrenzte Vorlagen</string>
-    <string name="get_premium">Premium holen</string>
-    <string name="would_you_like_to_get_this_template">Möchten Sie diese Vorlage erhalten</string>
-    <string name="unlock_your_template">Entsperren Sie Ihre Vorlage</string>
-    <string name="device_not_support_this_feature">Diese Funktion wird von diesem Gerät nicht unterstützt.</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">Bitte erlauben Sie den Zugriff, damit Ihre Kontakte durchsuchbar sind.</string>
-    <string name="allow">Erlauben</string>
-    <string name="please_say_what_you_want_to_search_for">Sag bitte, wonach du suchen möchtest…</string>
-    <string name="the_device_does_not_support_voice_recognition">Die Spracherkennung wird von diesem Gerät nicht unterstützt!</string>
-    <string name="back">Zurück</string>
-    <string name="no_data">Keine Daten</string>
-    <string name="watch_ads_to_unlock">Zum Freischalten Werbung ansehen</string>
-    <string name="select_sim_to_contact">Wähle eine SIM-Karte zum Anrufen aus</string>
-    <string name="no_sim_card">Keine SIM-Karte</string>
 </resources>

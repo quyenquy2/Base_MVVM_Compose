@@ -108,26 +108,4 @@
     <string name="the_device_is_not_supported">Il dispositivo non è supportato</string>
     <string name="rate_successfully">Valuta con successo</string>
     <string name="apply_this_theme">Applica questo tema</string>
-
-    <!--    phase 3-->
-    <string name="discover">Scoprire</string>
-    <string name="search">Ricerca</string>
-    <string name="message">Messaggio</string>
-    <string name="call">Chiamata</string>
-    <string name="watch_video">Guarda il video</string>
-    <string name="get_it_now">Ottienilo ora</string>
-    <string name="unlimited_templates">Modelli illimitati</string>
-    <string name="get_premium">Ottieni Premium</string>
-    <string name="would_you_like_to_get_this_template">Vorresti ottenere questo modello</string>
-    <string name="unlock_your_template">Sblocca il tuo modello</string>
-    <string name="device_not_support_this_feature">Il dispositivo non supporta questa funzione</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">Concedi l\'autorizzazione affinché i contatti siano ricercabili nei tuoi contatti</string>
-    <string name="allow">Permettere</string>
-    <string name="please_say_what_you_want_to_search_for">Per favore, di\' cosa vuoi cercare…</string>
-    <string name="the_device_does_not_support_voice_recognition">Il dispositivo non supporta il riconoscimento vocale!</string>
-    <string name="back">Indietro</string>
-    <string name="no_data">Nessun dato</string>
-    <string name="watch_ads_to_unlock">Guarda gli annunci per sbloccare</string>
-    <string name="select_sim_to_contact">Seleziona la Sim da contattare</string>
-    <string name="no_sim_card">Nessuna scheda SIM</string>
 </resources>

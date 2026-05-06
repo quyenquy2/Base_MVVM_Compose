@@ -109,26 +109,4 @@
     <string name="rate_successfully">सफलतापूर्वक रेट करें</string>
     <string name="apply_this_theme">इस थीम को लागू करें</string>
 
-    <!--    phase 3-->
-    <string name="discover">खोज करना</string>
-    <string name="search">खोज</string>
-    <string name="message">संदेश</string>
-    <string name="call">पुकारना</string>
-    <string name="watch_video">वीडियो देखें</string>
-    <string name="get_it_now">अब समझे</string>
-    <string name="unlimited_templates">असीमित टेम्पलेट्स</string>
-    <string name="get_premium">प्रीमियम प्राप्त करें</string>
-    <string name="would_you_like_to_get_this_template">क्या आप यह टेम्पलेट प्राप्त करना चाहेंगे</string>
-    <string name="unlock_your_template">अपना टेम्पलेट अनलॉक करें</string>
-    <string name="device_not_support_this_feature">डिवाइस इस सुविधा का समर्थन नहीं करता</string>
-    <string name="please_grant_permission_for_contacts_to_be_searchable">कृपया अपने संपर्कों में संपर्कों को खोजने की अनुमति दें</string>
-    <string name="allow">अनुमति दें</string>
-    <string name="please_say_what_you_want_to_search_for">कृपया बताएं कि आप क्या खोजना चाहते हैं…</string>
-    <string name="the_device_does_not_support_voice_recognition">यह डिवाइस आवाज पहचान का समर्थन नहीं करता है!</string>
-    <string name="back">पीछे</string>
-    <string name="no_data">कोई डेटा नहीं</string>
-    <string name="watch_ads_to_unlock">अनलॉक करने के लिए विज्ञापन देखें</string>
-    <string name="select_sim_to_contact">संपर्क करने के लिए सिम चुनें</string>
-    <string name="no_sim_card">कोई सिम कार्ड नहीं</string>
-
 </resources>
