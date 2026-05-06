@@ -1,6 +1,13 @@
 package com.tapbi.spark.basejetpackcompose.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -19,22 +26,23 @@ fun Navigation(
                 navController = navController
             )
         }
-        composable(NavigationScreen.OnboardScreen.route) {
-            OnboardScreen(
-                navController = navController
-            )
+        animatedComposable(
+            NavigationScreen.OnboardScreen.route,
+            animType = NavAnimType.SlideAndFade
+        ) {
+            OnboardScreen(navController)
         }
-        composable(NavigationScreen.LanguageScreen.route) {
-            LanguageScreen(
-                navController = navController
-            )
+        animatedComposable(
+            NavigationScreen.LanguageScreen.route,
+            animType = NavAnimType.Expand
+        ) {
+            LanguageScreen(navController)
         }
-        composable(NavigationScreen.HomeScreen.route) {
-            HomeScreen(
-                navController = navController
-            )
+        animatedComposable(
+            NavigationScreen.HomeScreen.route,
+            animType = NavAnimType.Elevate) {
+            HomeScreen(navController)
         }
     }
-
 }
 
