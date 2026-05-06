@@ -121,6 +121,8 @@ dependencies {
 
     // Utils
     implementation(libs.timber)
+    implementation(libs.datastore.preferences)
+
     implementation(libs.lottie.compose)
 
     // Page Indicator
