@@ -39,7 +39,6 @@ import mx.platacard.pagerindicator.PagerIndicatorOrientation
 
 @Composable
 fun OnboardScreen(navController: NavController) {
-
     Column(modifier = Modifier.fillMaxSize()) {
         val listOnBoard = listOf<Onboard>(
             Onboard(
@@ -61,11 +60,12 @@ fun OnboardScreen(navController: NavController) {
             state = pagerState,
             modifier = Modifier.weight(1f)
         ) { page ->
-            OnboardScreen(listOnBoard[page].image,listOnBoard[page].str)
+            OnboardScreen(listOnBoard[page].image, listOnBoard[page].str)
         }
         Row(
             modifier = Modifier
-                .fillMaxWidth().padding(horizontal = 30.dp),
+                .fillMaxWidth()
+                .padding(horizontal = 30.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             PagerIndicator(
@@ -103,7 +103,7 @@ fun OnboardScreen(navController: NavController) {
 }
 
 @Composable
-fun OnboardScreen(image: Int,string: Int) {
+fun OnboardScreen(image: Int, string: Int) {
     Column(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(image),

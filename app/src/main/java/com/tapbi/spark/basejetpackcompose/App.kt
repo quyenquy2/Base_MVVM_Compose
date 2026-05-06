@@ -1,9 +1,7 @@
 package com.tapbi.spark.basejetpackcompose
 
-import android.app.Activity
 import android.content.res.Configuration
 import android.preference.PreferenceManager
-import androidx.multidex.BuildConfig
 import androidx.multidex.MultiDexApplication
 import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.data.local.SharedPreferenceHelper
