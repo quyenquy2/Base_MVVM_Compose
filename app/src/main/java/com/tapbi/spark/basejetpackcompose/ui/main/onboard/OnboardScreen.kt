@@ -16,6 +16,9 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,10 +29,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.R
-import com.tapbi.spark.basejetpackcompose.common.models.Onboard
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.ui.theme.AppTheme
 import kotlinx.coroutines.launch
@@ -38,21 +41,12 @@ import mx.platacard.pagerindicator.PagerIndicatorOrientation
 
 @Composable
 fun OnboardScreen(navController: NavController) {
+    val viewModel = hiltViewModel<OnboardViewModel>()
+    LaunchedEffect(Unit) {
+        viewModel.getOnboard()
+    }
+    val listOnBoard by viewModel.listOnboard.collectAsState()
     Column(modifier = Modifier.fillMaxSize()) {
-        val listOnBoard = listOf(
-            Onboard(
-                AppTheme.drawable.imgOnboard1,
-                R.string.easy_to_create_your_own_call
-            ),
-            Onboard(
-                AppTheme.drawable.imgOnboard2,
-                R.string.enjoy_your_calling_experience
-            ),
-            Onboard(
-                AppTheme.drawable.imgOnboard3,
-                R.string.flash_effect_on_incoming_call
-            )
-        )
         val pagerState = rememberPagerState { listOnBoard.size }
         val coroutineScope = rememberCoroutineScope()
         HorizontalPager(

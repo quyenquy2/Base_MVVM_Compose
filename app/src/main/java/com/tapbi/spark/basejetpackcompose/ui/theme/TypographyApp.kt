@@ -11,19 +11,43 @@ import com.tapbi.spark.basejetpackcompose.R
 
 @Immutable
 class TypographyApp internal constructor(
-    val normal: TextStyle
+    val normal: TextStyle,
+    val medium: TextStyle,
+    val semiBold: TextStyle,
+    val bold: TextStyle,
 ) {
     constructor (
         defaultFontFamily: FontFamily = DEFAULT_FONT_FAMILY,
-        titlePage: TextStyle =
+        normalText: TextStyle =
             TextStyle(
                 fontWeight = FontWeight.Normal,
+                fontSize = 14.sp,
+                lineHeight = 26.sp,
+            ),
+        mediumText: TextStyle =
+            TextStyle(
+                fontWeight = FontWeight.Medium,
                 fontSize = 16.sp,
+                lineHeight = 26.sp,
+            ),
+        semiBoldText: TextStyle =
+            TextStyle(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 18.sp,
+                lineHeight = 26.sp,
+            ),
+        boldText: TextStyle =
+            TextStyle(
+                fontWeight = FontWeight.Bold,
+                fontSize = 20.sp,
                 lineHeight = 26.sp,
             ),
 
         ) : this(
-        normal = titlePage.withDefaultFontFamily(defaultFontFamily)
+        normal = normalText.withDefaultFontFamily(defaultFontFamily),
+        medium = mediumText.withDefaultFontFamily(defaultFontFamily),
+        semiBold = semiBoldText.withDefaultFontFamily(defaultFontFamily),
+        bold = boldText.withDefaultFontFamily(defaultFontFamily),
     )
 
     val materialTypography = Typography()

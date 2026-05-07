@@ -8,8 +8,6 @@ import android.content.res.Resources
 import android.os.Build
 import android.preference.PreferenceManager
 import android.text.TextUtils
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.res.stringResource
 import androidx.core.app.ActivityCompat
 import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.R
@@ -86,20 +84,69 @@ object LocaleUtils {
     }
 
     fun getLanguages(context: Context): List<Language> {
-        val list: MutableList<Language> = ArrayList()
-        list.add(Language(Constant.LANGUAGE_VN, context.resources.getString(R.string.vn)))
-        list.add(Language(Constant.LANGUAGE_ES, context.resources.getString(R.string.spanish)))
-        list.add(Language(Constant.LANGUAGE_FR, context.resources.getString(R.string.french)))
-        list.add(Language(Constant.LANGUAGE_DE, context.resources.getString(R.string.german)))
-        list.add(Language(Constant.LANGUAGE_HI, context.resources.getString(R.string.indian_hindi)))
-        list.add(Language(Constant.LANGUAGE_IT, context.resources.getString(R.string.italian)))
-        list.add(Language(Constant.LANGUAGE_EN, context.resources.getString(R.string.english)))
-        list.add(Language(Constant.LANGUAGE_IN, context.resources.getString(R.string.indonesian)))
-        list.add(Language(Constant.LANGUAGE_JA, context.resources.getString(R.string.japanese)))
-        list.add(Language(Constant.LANGUAGE_KO, context.resources.getString(R.string.korean)))
-        list.add(Language(Constant.LANGUAGE_PT, context.resources.getString(R.string.portuguese)))
-        list.add(Language(Constant.LANGUAGE_RU, context.resources.getString(R.string.russian)))
-        return list
+        val order = listOf(
+            Language(
+                R.drawable.national_vietnamese,
+                Constant.VIETNAM_LANGUAGE_CODE,
+                context.getString(R.string.vn)
+            ),
+            Language(
+                R.drawable.national_korean,
+                Constant.KOREA_LANGUAGE_CODE,
+                context.getString(R.string.korean)
+            ),
+            Language(
+                R.drawable.national_indoesian,
+                Constant.INDONESIA_LANGUAGE_CODE,
+                context.getString(R.string.indonesian)
+            ),
+            Language(
+                R.drawable.national_russian,
+                Constant.RUSSIAN_LANGUAGE_CODE,
+                context.getString(R.string.russian)
+            ),
+            Language(
+                R.drawable.national_german,
+                Constant.GERMAN_LANGUAGE_CODE,
+                context.getString(R.string.german)
+            ),
+            Language(
+                R.drawable.national_italia,
+                Constant.ITALIA_LANGUAGE_CODE,
+                context.getString(R.string.italian)
+            ),
+            Language(
+                R.drawable.national_english,
+                Constant.LANGUAGE_EN,
+                context.getString(R.string.english)
+            ),
+            Language(
+                R.drawable.national_spanish,
+                Constant.SPANISH_LANGUAGE_CODE,
+                context.getString(R.string.spanish)
+            ),
+            Language(
+                R.drawable.national_portuguese,
+                Constant.PORTUGAL_LANGUAGE_CODE,
+                context.getString(R.string.portuguese)
+            ),
+            Language(
+                R.drawable.national_french,
+                Constant.FRENCH_LANGUAGE_CODE,
+                context.getString(R.string.french)
+            ),
+            Language(
+                R.drawable.national_hindi,
+                Constant.HINDI_LANGUAGE_CODE,
+                context.getString(R.string.indian_hindi)
+            ),
+            Language(
+                R.drawable.national_japanese,
+                Constant.JAPAN_LANGUAGE_CODE,
+                context.getString(R.string.japanese)
+            )
+        )
+        return order
     }
 
     fun getListLanguage(): ListLanguage {

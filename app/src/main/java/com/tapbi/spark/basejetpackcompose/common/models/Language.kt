@@ -1,3 +1,3 @@
 package com.tapbi.spark.basejetpackcompose.common.models
 
-data class Language(val codeLocale: String, val nameLanguage: String)
+class Language(val imNationalFlag: Int, val codeLocale: String,  val nameLanguage: String)

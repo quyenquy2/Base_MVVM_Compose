@@ -117,7 +117,8 @@ dependencies {
     ksp(libs.room.compiler)
 
     // Image
-    implementation(libs.landscapist.coil)
+    implementation(libs.coil.compose)
+    implementation(libs.compose.materialPlaceholder)
 
     // Utils
     implementation(libs.timber)
