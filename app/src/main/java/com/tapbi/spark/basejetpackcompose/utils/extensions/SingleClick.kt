@@ -1,5 +1,12 @@
 package com.tapbi.spark.basejetpackcompose.utils.extensions
 
+import android.annotation.SuppressLint
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.material.ripple
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import kotlin.math.abs
 
 private var lastClick = 0L
@@ -25,3 +32,41 @@ fun singleLongClick(singleLongClick: () -> Unit) {
     lastClick = System.currentTimeMillis()
     singleLongClick()
 }
+
+
+
+@SuppressLint("ModifierFactoryUnreferencedReceiver")
+inline fun Modifier.noRippleClickable(
+    enabled: Boolean = true,
+    interactionSource: MutableInteractionSource? = null,
+    crossinline onClick: () -> Unit,
+): Modifier =
+    composed {
+        clickable(
+            enabled = enabled,
+            indication = null,
+            interactionSource = interactionSource ?: remember { MutableInteractionSource() },
+        ) {
+            onClick()
+        }
+    }
+
+@SuppressLint("ModifierFactoryUnreferencedReceiver")
+inline fun Modifier.rippleClickable(
+    enabled: Boolean = true,
+    bounded: Boolean = false,
+    timeDistance: Int = TIME_DISTANCE_SHORT_CLICK,
+    interactionSource: MutableInteractionSource? = null,
+    crossinline onClick: () -> Unit,
+): Modifier =
+    composed {
+        clickable(
+            enabled = enabled,
+            indication = ripple(bounded = bounded),
+            interactionSource = interactionSource ?: remember { MutableInteractionSource() },
+        ) {
+            singleClick(timeDistance) {
+                onClick()
+            }
+        }
+    }
