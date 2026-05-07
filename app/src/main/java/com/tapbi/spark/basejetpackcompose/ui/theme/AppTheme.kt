@@ -1,0 +1,41 @@
+package com.tapbi.spark.basejetpackcompose.ui.theme
+
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalOverscrollFactory
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+fun AppTheme(
+    content: @Composable () -> Unit
+) {
+    val (colors, drawable) = Pair(colorDefault, drawableDefault)
+    CompositionLocalProvider(
+        LocalOverscrollFactory provides null,
+        LocalAppColor provides colors,
+        LocalAppDrawable provides drawable
+    ) {
+        MaterialTheme(
+            typography = TypographyApp().materialTypography,
+            shapes = ShapeApp.materialShapes,
+            content = content,
+        )
+    }
+}
+
+object AppTheme {
+    val color: ColorApp
+        @Composable
+        get() = LocalAppColor.current
+
+    val drawable: DrawableApp
+        @Composable
+        get() = LocalAppDrawable.current
+
+    val typography: TypographyApp
+        @Composable
+        get() = TypographyApp()
+
+}

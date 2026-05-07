@@ -21,13 +21,20 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 import com.tapbi.spark.basejetpackcompose.utils.ShapeProvider
 
-val Shapes = Shapes(
-    small = RoundedCornerShape(percent = 50),
-    medium = RoundedCornerShape(20.dp),
-    large = RoundedCornerShape(0.dp),
-)
 
-val round4 = ShapeProvider.getRound(4.dp)
-val round8 = ShapeProvider.getRound(8.dp)
-val bottomRound8 = ShapeProvider.getBottomRound(8.dp)
-val topRound8 = ShapeProvider.getTopRound(8.dp)
+object ShapeApp {
+    val round4 = ShapeProvider.getRound(4.dp)
+    val round8 = ShapeProvider.getRound(8.dp)
+    val bottomRound8 = ShapeProvider.getBottomRound(8.dp)
+    val topRound8 = ShapeProvider.getTopRound(8.dp)
+    val small = RoundedCornerShape(percent = 50)
+    val medium = RoundedCornerShape(20.dp)
+    val large = RoundedCornerShape(0.dp)
+
+    val materialShapes =
+        Shapes(
+            small = small,
+            medium = medium,
+            large = large,
+        )
+}

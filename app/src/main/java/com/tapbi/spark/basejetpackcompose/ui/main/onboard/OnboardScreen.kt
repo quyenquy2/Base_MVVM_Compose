@@ -31,8 +31,7 @@ import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Onboard
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
-import com.tapbi.spark.basejetpackcompose.ui.theme.ColorFFD755
-import com.tapbi.spark.basejetpackcompose.ui.theme.White
+import com.tapbi.spark.basejetpackcompose.ui.theme.AppTheme
 import kotlinx.coroutines.launch
 import mx.platacard.pagerindicator.PagerIndicator
 import mx.platacard.pagerindicator.PagerIndicatorOrientation
@@ -40,17 +39,17 @@ import mx.platacard.pagerindicator.PagerIndicatorOrientation
 @Composable
 fun OnboardScreen(navController: NavController) {
     Column(modifier = Modifier.fillMaxSize()) {
-        val listOnBoard = listOf<Onboard>(
+        val listOnBoard = listOf(
             Onboard(
-                R.drawable.onboarding_image_1,
+                AppTheme.drawable.imgOnboard1,
                 R.string.easy_to_create_your_own_call
             ),
             Onboard(
-                R.drawable.onboarding_image_2,
+                AppTheme.drawable.imgOnboard2,
                 R.string.enjoy_your_calling_experience
             ),
             Onboard(
-                R.drawable.onboarding_image_3,
+                AppTheme.drawable.imgOnboard3,
                 R.string.flash_effect_on_incoming_call
             )
         )
@@ -71,7 +70,7 @@ fun OnboardScreen(navController: NavController) {
             PagerIndicator(
                 modifier = Modifier.align(Alignment.CenterVertically),
                 pagerState = pagerState,
-                activeDotColor = ColorFFD755,
+                activeDotColor = AppTheme.color.colorFFD755,
                 dotColor = Color.LightGray,
                 dotCount = listOnBoard.size,
                 orientation = PagerIndicatorOrientation.Horizontal
@@ -86,10 +85,14 @@ fun OnboardScreen(navController: NavController) {
                             }
                         } else navController.navigate(NavigationScreen.HomeScreen.route)
                     }
-                    .border(width = 2.dp, color = ColorFFD755, shape = RoundedCornerShape(20.dp))
+                    .border(
+                        width = 2.dp,
+                        color = AppTheme.color.colorFFD755,
+                        shape = RoundedCornerShape(20.dp)
+                    )
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 text = stringResource(R.string.next),
-                color = ColorFFD755,
+                color = AppTheme.color.colorFFD755,
                 fontSize = 18.sp
             )
         }
@@ -117,7 +120,7 @@ fun OnboardScreen(image: Int, string: Int) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 30.dp, vertical = 100.dp),
-            color = White, fontSize = 20.sp,
+            color = AppTheme.color.colorWhite, fontSize = 20.sp,
             textAlign = TextAlign.Center
         )
     }

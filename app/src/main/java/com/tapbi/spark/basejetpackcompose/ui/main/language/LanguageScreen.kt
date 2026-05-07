@@ -38,10 +38,7 @@ import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.ui.component.BaseHeader
-import com.tapbi.spark.basejetpackcompose.ui.theme.BgLanguage
-import com.tapbi.spark.basejetpackcompose.ui.theme.Color5A5D5D
-import com.tapbi.spark.basejetpackcompose.ui.theme.ColorFFD755
-import com.tapbi.spark.basejetpackcompose.ui.theme.White
+import com.tapbi.spark.basejetpackcompose.ui.theme.AppTheme
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 
 @Composable
@@ -55,8 +52,8 @@ fun LanguageScreen(navController: NavController) {
         BaseHeader(
             stringResource(R.string.languages),
             stringResource(R.string.setting),
-            R.drawable.ic_back,
-            R.drawable.ic_done, actionBack = {
+            AppTheme.drawable.icBack,
+            AppTheme.drawable.icDone, actionBack = {
                 activity?.finish()
             },
             actionFinish = {
@@ -89,7 +86,10 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp)
-                .background(color = BgLanguage, shape = RoundedCornerShape(16.dp))
+                .background(
+                    color = AppTheme.color.colorBgLanguage,
+                    shape = RoundedCornerShape(16.dp)
+                )
         ) {
             items(list.list.size) { pos ->
                 Row(
@@ -106,19 +106,19 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
                     Text(
                         modifier = Modifier.padding(vertical = 30.dp, horizontal = 18.dp),
                         text = list.list[pos].nameLanguage,
-                        color = White,
+                        color = AppTheme.color.colorWhite,
                         fontFamily = FontFamily(Font(R.font.sf_pro_display_regular)),
                         fontSize = 16.sp
                     )
-                    var tintIcon = Color5A5D5D
+                    var tintIcon = AppTheme.color.color5A5D5D
                     tintIcon = if (selectedPosition == pos) {
-                        ColorFFD755
+                        AppTheme.color.colorFFD755
                     } else {
-                        Color5A5D5D
+                        AppTheme.color.color5A5D5D
                     }
                     Image(
                         modifier = Modifier.padding(horizontal = 18.dp),
-                        painter = painterResource(id = R.drawable.ic_actived_radio_button),
+                        painter = painterResource(id = AppTheme.drawable.icActiveRadio),
                         contentDescription = "check",
                         colorFilter = ColorFilter.tint(tintIcon)
                     )
