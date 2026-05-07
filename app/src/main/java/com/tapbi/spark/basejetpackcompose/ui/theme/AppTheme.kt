@@ -11,11 +11,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 fun AppTheme(
     content: @Composable () -> Unit
 ) {
-    val (colors, drawable) = Pair(colorDefault, drawableDefault)
+    val (colors, drawable, brush) = Triple(colorDefault, drawableDefault, brushDefault)
     CompositionLocalProvider(
         LocalOverscrollFactory provides null,
         LocalAppColor provides colors,
-        LocalAppDrawable provides drawable
+        LocalAppDrawable provides drawable,
+        LocalAppBrush provides brush
     ) {
         MaterialTheme(
             typography = TypographyApp().materialTypography,
@@ -34,8 +35,11 @@ object AppTheme {
         @Composable
         get() = LocalAppDrawable.current
 
+    val brush: AppBrush
+        @Composable
+        get() = LocalAppBrush.current
+
     val typography: TypographyApp
         @Composable
         get() = TypographyApp()
-
 }
