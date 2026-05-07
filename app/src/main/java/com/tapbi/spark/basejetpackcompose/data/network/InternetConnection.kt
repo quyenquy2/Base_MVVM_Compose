@@ -1,4 +1,4 @@
-package com.tapbi.spark.callscreen.data.network
+package com.tapbi.spark.basejetpackcompose.data.network
 
 import android.content.Context
 import android.net.ConnectivityManager
