@@ -14,6 +14,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.common.models.LoadDataState
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
+import timber.log.Timber
 
 @Composable
 fun HomeScreen(navController: NavController) {
@@ -29,15 +30,15 @@ fun HomeScreen(navController: NavController) {
 fun StateData(data: ResultListPageTemplate) {
     when (data.status) {
         is LoadDataState.ERROR -> {
-            Log.e("HaiPd", "StateData: Error")
+            Timber.e("HaiPd StateData: ERROR")
         }
 
         is LoadDataState.SUCCESS -> {
-            Log.e("HaiPd", "StateData: Finish" + data.list)
+            Timber.e("HaiPd StateData: SUCCESS ${data.list.size}")
         }
 
         else -> {
-            Log.e("HaiPd", "StateData: Loading")
+            Timber.e("HaiPd StateData: LOADING")
         }
     }
 }
