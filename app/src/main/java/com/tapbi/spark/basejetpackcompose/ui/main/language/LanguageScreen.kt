@@ -38,6 +38,7 @@ import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.ui.component.BaseHeader
+import com.tapbi.spark.basejetpackcompose.ui.component.NormalText
 import com.tapbi.spark.basejetpackcompose.ui.theme.AppTheme
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 
@@ -102,13 +103,9 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
-
-                    Text(
+                    NormalText(
                         modifier = Modifier.padding(vertical = 30.dp, horizontal = 18.dp),
-                        text = list.list[pos].nameLanguage,
-                        color = AppTheme.color.colorWhite,
-                        fontFamily = FontFamily(Font(R.font.sf_pro_display_regular)),
-                        fontSize = 16.sp
+                        text = list.list[pos].nameLanguage
                     )
                     var tintIcon = AppTheme.color.color5A5D5D
                     tintIcon = if (selectedPosition == pos) {

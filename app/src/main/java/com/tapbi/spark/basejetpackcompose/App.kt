@@ -28,11 +28,12 @@ class App : MultiDexApplication() {
         if (newUsing == 0) {
             newUsing = 1
             mPrefHelper.putInt(Constant.NEW_USING, newUsing)
-            for (i in LocaleUtils.getLanguages(this).indices) {
-                val newLocale = Locale(LocaleUtils.getLanguages(this)[i].codeLocale)
+            val list = LocaleUtils.getLanguages(this)
+            for (i in list.indices) {
+                val newLocale = Locale(list[i].codeLocale)
                 if (newLocale.language.contains(LocaleUtils.getLocaleCompat(baseContext.resources).language)) {
                     mPrefHelper.putString(
-                        Constant.PREF_SETTING_LANGUAGE, LocaleUtils.getLanguages(this)[i].codeLocale
+                        Constant.PREF_SETTING_LANGUAGE, list[i].codeLocale
                     )
                     break
                 }

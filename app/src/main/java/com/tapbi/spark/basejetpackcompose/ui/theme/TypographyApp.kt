@@ -11,26 +11,19 @@ import com.tapbi.spark.basejetpackcompose.R
 
 @Immutable
 class TypographyApp internal constructor(
-    val titlePage: TextStyle,
-    val titleSection: TextStyle,
+    val normal: TextStyle
 ) {
     constructor (
         defaultFontFamily: FontFamily = DEFAULT_FONT_FAMILY,
         titlePage: TextStyle =
             TextStyle(
                 fontWeight = FontWeight.Normal,
-                fontSize = 18.sp,
+                fontSize = 16.sp,
                 lineHeight = 26.sp,
             ),
-        titleSection: TextStyle =
-            TextStyle(
-                fontWeight = FontWeight.Normal,
-                fontSize = 14.sp,
-                lineHeight = 18.sp,
-            )
-    ) : this(
-        titlePage = titlePage.withDefaultFontFamily(defaultFontFamily),
-        titleSection = titleSection.withDefaultFontFamily(defaultFontFamily),
+
+        ) : this(
+        normal = titlePage.withDefaultFontFamily(defaultFontFamily)
     )
 
     val materialTypography = Typography()

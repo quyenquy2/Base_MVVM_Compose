@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class LanguageViewModel @Inject constructor() : BaseViewModel() {
-    val listLanguage = MutableStateFlow<ListLanguage>(ListLanguage(arrayListOf(), -1))
+    val listLanguage = MutableStateFlow(ListLanguage(arrayListOf(), -1))
     fun getLanguages() {
         viewModelScope.launch(Dispatchers.IO + CoroutineExceptionHandler { _, _ ->
             listLanguage.value = ListLanguage(arrayListOf(), -1)
