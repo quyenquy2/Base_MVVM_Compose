@@ -20,7 +20,9 @@ fun SplashScreen(navController: NavController) {
     UpdateUI()
     LaunchedEffect(Unit) {
         delay(2000)
-        navController.navigate(NavigationScreen.LanguageScreen.route)
+        navController.navigate(NavigationScreen.LanguageScreen.route){
+            popUpTo(NavigationScreen.SplashScreen.route) { inclusive = true }
+        }
     }
 }
 

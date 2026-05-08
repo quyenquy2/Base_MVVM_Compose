@@ -23,8 +23,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
@@ -38,6 +40,7 @@ import com.tapbi.spark.ui_common_sdk.foundation.grid_x0_25
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x1
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x12_5
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x1_5
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x2
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_5
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x3_75
 import kotlinx.coroutines.launch
@@ -47,83 +50,94 @@ import mx.platacard.pagerindicator.PagerIndicatorOrientation
 @Composable
 fun OnboardScreen(navController: NavController) {
     val viewModel = hiltViewModel<OnboardViewModel>()
+    val listOnBoard by viewModel.listOnboard.collectAsState()
+
     LaunchedEffect(Unit) {
         viewModel.getOnboard()
     }
-    val listOnBoard by viewModel.listOnboard.collectAsState()
+
+    val pagerState = rememberPagerState(pageCount = { listOnBoard.size })
+    val coroutineScope = rememberCoroutineScope()
+
     Column(modifier = Modifier.fillMaxSize()) {
-        val pagerState = rememberPagerState { listOnBoard.size }
-        val coroutineScope = rememberCoroutineScope()
         HorizontalPager(
             state = pagerState,
-            modifier = Modifier.weight(1f)
+            modifier = Modifier.weight(1f),
+            key = { index -> listOnBoard[index].image }
         ) { page ->
-            OnboardScreen(listOnBoard[page].image, listOnBoard[page].str)
+            OnboardItemContent(
+                image = listOnBoard[page].image,
+                textRes = listOnBoard[page].str
+            )
         }
+
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = grid_x3_75),
-            horizontalArrangement = Arrangement.SpaceBetween
+                .padding(horizontal = grid_x3_75, vertical = grid_x2),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
             PagerIndicator(
-                modifier = Modifier.align(Alignment.CenterVertically),
                 pagerState = pagerState,
                 activeDotColor = AppTheme.color.colorFFD755,
                 dotColor = Color.LightGray,
                 dotCount = listOnBoard.size,
                 orientation = PagerIndicatorOrientation.Horizontal
             )
-            Spacer(modifier = Modifier.weight(1f))
+
+            val isLastPage = pagerState.currentPage == listOnBoard.size - 1
+
             Text(
                 modifier = Modifier
-                    .clickable {
-                        if (pagerState.currentPage < pagerState.pageCount - 1) {
-                            coroutineScope.launch {
-                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
-                            }
-                        } else navController.navigate(NavigationScreen.HomeScreen.route)
-                    }
                     .border(
                         width = grid_x0_25,
                         color = AppTheme.color.colorFFD755,
                         shape = RoundedCornerShape(grid_x2_5)
                     )
+                    .clickable {
+                        if (!isLastPage) {
+                            coroutineScope.launch {
+                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                            }
+                        } else {
+                            navController.navigate(NavigationScreen.HomeScreen.route) {
+                                popUpTo(NavigationScreen.OnboardScreen.route) { inclusive = true }
+                            }
+                        }
+                    }
                     .padding(horizontal = grid_x1_5, vertical = grid_x1),
                 text = stringResource(R.string.next),
                 color = AppTheme.color.colorFFD755,
-                fontSize = 18.sp
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold
             )
         }
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(grid_x3_75)
-        )
+        Spacer(modifier = Modifier.height(grid_x3_75))
     }
-
 }
 
 @Composable
-fun OnboardScreen(image: Int, string: Int) {
+fun OnboardItemContent(image: Int, textRes: Int) {
     Column(modifier = Modifier.fillMaxSize()) {
         Image(
             painter = painterResource(image),
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth(),
-            contentDescription = "Image"
+            contentDescription = null,
+            contentScale = ContentScale.Fit
         )
         Text(
-            text = stringResource(string),
+            text = stringResource(textRes),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = grid_x3_75, vertical = grid_x12_5),
-            color = AppTheme.color.colorWhite, fontSize = 20.sp,
+            color = AppTheme.color.colorWhite,
+            fontSize = 20.sp,
             textAlign = TextAlign.Center
         )
     }
-
 }
 
 @Preview(showBackground = true)

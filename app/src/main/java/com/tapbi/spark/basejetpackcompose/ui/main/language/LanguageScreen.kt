@@ -62,7 +62,9 @@ fun LanguageScreen(navController: NavController) {
                 if (viewModel.uiState.selectedLocale.isNotEmpty()) {
                     activity?.let {
                         LocaleUtils.applyLocalInFirst(it, viewModel.uiState.selectedLocale)
-                        navController.navigate(NavigationScreen.OnboardScreen.route)
+                        navController.navigate(NavigationScreen.OnboardScreen.route){
+                            popUpTo(NavigationScreen.LanguageScreen.route) { inclusive = true }
+                        }
                     }
                 }
             }
