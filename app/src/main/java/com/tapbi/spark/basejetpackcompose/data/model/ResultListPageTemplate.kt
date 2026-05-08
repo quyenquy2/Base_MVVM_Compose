@@ -1,6 +1,6 @@
 package com.tapbi.spark.basejetpackcompose.data.model
 
-import com.tapbi.spark.basejetpackcompose.common.models.LoadDataState
+import com.tapbi.spark.ui_common_sdk.components.ContentState
 
 
-data class ResultListPageTemplate(var status: LoadDataState, var list: List<PagesTemplate>)
+data class ResultListPageTemplate(var status: ContentState, var list: List<PagesTemplate>)

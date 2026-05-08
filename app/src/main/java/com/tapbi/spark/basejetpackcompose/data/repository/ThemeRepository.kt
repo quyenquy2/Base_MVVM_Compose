@@ -1,15 +1,14 @@
 package com.tapbi.spark.basejetpackcompose.data.repository
 
-import android.util.Log
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.tapbi.spark.basejetpackcompose.common.Constant
-import com.tapbi.spark.basejetpackcompose.common.models.LoadDataState
 import com.tapbi.spark.basejetpackcompose.data.dao.PageTemplateDao
 import com.tapbi.spark.basejetpackcompose.data.local.SharedPreferenceHelper
 import com.tapbi.spark.basejetpackcompose.data.model.ListPageTemplate
 import com.tapbi.spark.basejetpackcompose.data.model.PageTemplateUpdate
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
 import com.tapbi.spark.basejetpackcompose.data.remote.ThemeApi
+import com.tapbi.spark.ui_common_sdk.components.ContentState
 import javax.inject.Inject
 
 class ThemeRepository @Inject constructor(
@@ -39,7 +38,7 @@ class ThemeRepository @Inject constructor(
             }
             return getListTheme()
         } catch (_: Exception) {
-            return ResultListPageTemplate(LoadDataState.ERROR, listOf())
+            return ResultListPageTemplate(ContentState.ERROR, listOf())
         }
     }
 
@@ -47,19 +46,19 @@ class ThemeRepository @Inject constructor(
         try {
             val listCheck = pageTemplateDao.getAllList()
             if (listCheck.isNotEmpty()) {
-                return ResultListPageTemplate(LoadDataState.SUCCESS, listCheck)
+                return ResultListPageTemplate(ContentState.LOADED, listCheck)
             } else {
                 val data = getThemeFromServer()
                 return if (data != null) {
                     pageTemplateDao.insert(data.list)
                     val sortedList = data.list.sortedByDescending { it.id }
-                    ResultListPageTemplate(LoadDataState.SUCCESS, sortedList)
+                    ResultListPageTemplate(ContentState.LOADED, sortedList)
                 } else {
-                    ResultListPageTemplate(LoadDataState.ERROR, listOf())
+                    ResultListPageTemplate(ContentState.ERROR, listOf())
                 }
             }
         } catch (_: Exception) {
-            return ResultListPageTemplate(LoadDataState.ERROR, listOf())
+            return ResultListPageTemplate(ContentState.ERROR, listOf())
         }
     }
 
@@ -68,8 +67,7 @@ class ThemeRepository @Inject constructor(
             val xApiKey =
                 FirebaseRemoteConfig.getInstance().getString(Constant.FIREBASE_CONFIG_X_API_KEY)
             themeApi.getUpdateTheme(xApiKey, mapOf("version" to version.toInt()))
-        } catch (e: Exception) {
-            Log.e("HaiPd", "getUpdateTheme: "+e.message )
+        } catch (_: Exception) {
             null
         }
     }
