@@ -13,10 +13,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.R
+import com.tapbi.spark.basejetpackcompose.common.models.ListLanguage
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.ui_common_sdk.components.ui.BaseHeader
@@ -44,43 +45,50 @@ import com.tapbi.spark.ui_common_sdk.foundation.grid_x3_75
 @Composable
 fun LanguageScreen(navController: NavController) {
     val viewModel = hiltViewModel<LanguageViewModel>()
-    var currentLocale = ""
     val context = LocalContext.current
     val activity = context as? Activity
 
+    LaunchedEffect(Unit) {
+        viewModel.fetchData()
+    }
+
     Column(modifier = Modifier.fillMaxSize()) {
         BaseHeader(
-            stringResource(R.string.languages),
+            title = stringResource(R.string.languages),
             AppTheme.drawable.icBack,
-            AppTheme.drawable.icDone, actionBack = {
-                activity?.finish()
-            },
+            AppTheme.drawable.icDone,
+            actionBack = { activity?.finish() },
             actionFinish = {
-                activity?.let {
-                    LocaleUtils.applyLocalInFirst(
-                        it,
-                        currentLocale
-                    )
-                    navController.navigate(NavigationScreen.OnboardScreen.route)
+                if (viewModel.uiState.selectedLocale.isNotEmpty()) {
+                    activity?.let {
+                        LocaleUtils.applyLocalInFirst(it, viewModel.uiState.selectedLocale)
+                        navController.navigate(NavigationScreen.OnboardScreen.route)
+                    }
                 }
-
             }
         )
+
+
         Spacer(modifier = Modifier.size(grid_x1_5))
-        ShowListLanguages(selectLanguage = {
-            currentLocale = it
-        }, viewModel)
+        ShowListLanguages(
+            listLanguage = viewModel.uiState.data,
+            onLanguageSelected = { code ->
+                viewModel.updateSelectedLocale(code)
+            }
+        )
     }
 }
 
 @Composable
-fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewModel) {
-    LaunchedEffect(Unit) {
-        viewModel.getLanguages()
-    }
-    val list by viewModel.listLanguage.collectAsState()
-    if (list.list.isNotEmpty()) {
-        var selectedPosition by remember { mutableIntStateOf(list.posLanguageSelected) }
+fun ShowListLanguages(
+    listLanguage: ListLanguage,
+    onLanguageSelected: (String) -> Unit
+) {
+    if (listLanguage.list.isNotEmpty()) {
+        var selectedPosition by remember(listLanguage.posLanguageSelected) {
+            mutableIntStateOf(listLanguage.posLanguageSelected)
+        }
+
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
@@ -90,36 +98,49 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
                     shape = RoundedCornerShape(grid_x2)
                 )
         ) {
-            items(list.list.size) { pos ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            selectedPosition = pos
-                            selectLanguage.invoke(list.list[pos].codeLocale)
-                        },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    NormalText(
-                        modifier = Modifier.padding(vertical = grid_x3_75, horizontal=grid_x2_25),
-                        text = list.list[pos].nameLanguage
-                    )
-                    var tintIcon = AppTheme.color.color5A5D5D
-                    tintIcon = if (selectedPosition == pos) {
-                        AppTheme.color.colorFFD755
-                    } else {
-                        AppTheme.color.color5A5D5D
+            itemsIndexed(
+                items = listLanguage.list,
+                key = { _, item -> item.codeLocale }
+            ) { index, language ->
+                LanguageItem(
+                    name = language.nameLanguage,
+                    isSelected = selectedPosition == index,
+                    onClick = {
+                        selectedPosition = index
+                        onLanguageSelected(language.codeLocale)
                     }
-                    Image(
-                        modifier = Modifier.padding(grid_x2_25),
-                        painter = painterResource(id = AppTheme.drawable.icActiveRadio),
-                        contentDescription = "check",
-                        colorFilter = ColorFilter.tint(tintIcon)
-                    )
-                }
+                )
             }
         }
+    }
+}
+
+@Composable
+private fun LanguageItem(
+    name: String,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        NormalText(
+            modifier = Modifier.padding(vertical = grid_x3_75, horizontal = grid_x2_25),
+            text = name
+        )
+
+        val tintIcon = if (isSelected) AppTheme.color.colorFFD755 else AppTheme.color.color5A5D5D
+
+        Image(
+            modifier = Modifier.padding(grid_x2_25),
+            painter = painterResource(id = AppTheme.drawable.icActiveRadio),
+            contentDescription = "selected status",
+            colorFilter = ColorFilter.tint(tintIcon)
+        )
     }
 }
 

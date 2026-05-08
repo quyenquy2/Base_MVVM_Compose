@@ -47,6 +47,7 @@ dependencies {
     implementation(libs.androidx.multidex)
     implementation(libs.androidx.appcompat)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation(libs.timber)
 
     // Image
     implementation(libs.coil.compose)

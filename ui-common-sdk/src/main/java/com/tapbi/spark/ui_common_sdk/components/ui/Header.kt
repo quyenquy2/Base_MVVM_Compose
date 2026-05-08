@@ -14,6 +14,7 @@ import androidx.compose.ui.res.painterResource
 import com.tapbi.spark.ui_common_sdk.extension.rippleClickable
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x1
+import timber.log.Timber
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
