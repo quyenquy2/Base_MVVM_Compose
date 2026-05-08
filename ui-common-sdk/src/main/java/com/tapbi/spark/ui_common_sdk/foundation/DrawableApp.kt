@@ -15,3 +15,10 @@ data class DrawableApp(
 internal val LocalAppDrawable = staticCompositionLocalOf { drawableDefault }
 
 val drawableDefault = DrawableApp()
+
+val drawableApprove =
+    DrawableApp(
+        icActiveRadio = R.drawable.ic_actived_radio_button,
+        icBack = R.drawable.ic_back,
+        icDone = R.drawable.ic_done,
+    )

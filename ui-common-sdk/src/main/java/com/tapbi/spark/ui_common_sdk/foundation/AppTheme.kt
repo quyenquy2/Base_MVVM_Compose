@@ -9,9 +9,15 @@ import androidx.compose.runtime.CompositionLocalProvider
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun AppTheme(
+    themeType: ThemeType = ThemeType.USER_DEFAULT,
     content: @Composable () -> Unit
 ) {
-    val (colors, drawable, brush) = Triple(colorDefault, drawableDefault, brushDefault)
+    val (colors, drawable, brush) =
+        if (themeType == ThemeType.USER_DEFAULT) {
+            Triple(colorApprove, drawableApprove, brushApprove)
+        } else {
+            Triple(colorDefault, drawableDefault, brushDefault)
+        }
     CompositionLocalProvider(
         LocalOverscrollFactory provides null,
         LocalAppColor provides colors,

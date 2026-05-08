@@ -31,3 +31,23 @@ val brushDefault =
                     )
             )
     )
+
+val brushApprove =
+    AppBrush(
+        primaryBrush =
+            Brush.verticalGradient(
+                colors =
+                    listOf(
+                        ColorDefinition.ColorFFD755,
+                        ColorDefinition.White,
+                    )
+            ),
+        secondaryBrush =
+            Brush.verticalGradient(
+                colors =
+                    listOf(
+                        ColorDefinition.ColorFFD755,
+                        ColorDefinition.Black,
+                    )
+            )
+    )

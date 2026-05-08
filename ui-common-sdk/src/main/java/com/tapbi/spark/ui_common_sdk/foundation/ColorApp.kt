@@ -33,3 +33,13 @@ val colorDefault =
         colorBlack = ColorDefinition.Black,
         colorBackgroundWindow = ColorDefinition.Black
     )
+
+val colorApprove =
+    ColorApp(
+        colorBgLanguage = ColorDefinition.BgLanguage,
+        color5A5D5D = ColorDefinition.Color5A5D5D,
+        colorFFD755 = ColorDefinition.ColorFFD755,
+        colorWhite = ColorDefinition.White,
+        colorBlack = ColorDefinition.Black,
+        colorBackgroundWindow = ColorDefinition.Black
+    )
