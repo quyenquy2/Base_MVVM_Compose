@@ -17,10 +17,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -62,7 +58,7 @@ fun LanguageScreen(navController: NavController) {
                 if (viewModel.uiState.selectedLocale.isNotEmpty()) {
                     activity?.let {
                         LocaleUtils.applyLocalInFirst(it, viewModel.uiState.selectedLocale)
-                        navController.navigate(NavigationScreen.OnboardScreen.route){
+                        navController.navigate(NavigationScreen.OnboardScreen.route) {
                             popUpTo(NavigationScreen.LanguageScreen.route) { inclusive = true }
                         }
                     }
@@ -74,8 +70,8 @@ fun LanguageScreen(navController: NavController) {
         Spacer(modifier = Modifier.size(grid_x1_5))
         ShowListLanguages(
             listLanguage = viewModel.uiState.data,
-            onLanguageSelected = { code ->
-                viewModel.updateSelectedLocale(code)
+            onLanguageSelected = { code, pos ->
+                viewModel.updateSelectedLocale(code, pos)
             }
         )
     }
@@ -84,12 +80,9 @@ fun LanguageScreen(navController: NavController) {
 @Composable
 fun ShowListLanguages(
     listLanguage: ListLanguage,
-    onLanguageSelected: (String) -> Unit
+    onLanguageSelected: (String, Int) -> Unit
 ) {
     if (listLanguage.list.isNotEmpty()) {
-        var selectedPosition by remember(listLanguage.posLanguageSelected) {
-            mutableIntStateOf(listLanguage.posLanguageSelected)
-        }
 
         LazyColumn(
             modifier = Modifier
@@ -106,10 +99,9 @@ fun ShowListLanguages(
             ) { index, language ->
                 LanguageItem(
                     name = language.nameLanguage,
-                    isSelected = selectedPosition == index,
+                    isSelected = listLanguage.posLanguageSelected == index,
                     onClick = {
-                        selectedPosition = index
-                        onLanguageSelected(language.codeLocale)
+                        onLanguageSelected(language.codeLocale, index)
                     }
                 )
             }
