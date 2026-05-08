@@ -17,7 +17,8 @@ fun HomeScreen(navController: NavController) {
     LaunchedEffect(Unit) {
         viewModel.fetchData()
     }
-    Column(modifier = Modifier.fillMaxSize()) { StateData(viewModel.uiState.data) }
+    val uiState = viewModel.uiState
+    Column(modifier = Modifier.fillMaxSize()) { StateData(uiState.data) }
 
 }
 

@@ -46,7 +46,7 @@ fun LanguageScreen(navController: NavController) {
     val viewModel = hiltViewModel<LanguageViewModel>()
     val context = LocalContext.current
     val activity = context as? Activity
-
+    val uiState = viewModel.uiState
     LaunchedEffect(Unit) {
         viewModel.fetchData()
     }
@@ -58,9 +58,9 @@ fun LanguageScreen(navController: NavController) {
             AppTheme.drawable.icDone,
             actionBack = { activity?.finish() },
             actionFinish = {
-                if (viewModel.uiState.selectedLocale.isNotEmpty()) {
+                if (uiState.selectedLocale.isNotEmpty()) {
                     activity?.let {
-                        LocaleUtils.applyLocalInFirst(it, viewModel.uiState.selectedLocale)
+                        LocaleUtils.applyLocalInFirst(it, uiState.selectedLocale)
                         navController.navigate(NavigationScreen.OnboardScreen.route) {
                             popUpTo(NavigationScreen.LanguageScreen.route) { inclusive = true }
                         }
@@ -72,7 +72,7 @@ fun LanguageScreen(navController: NavController) {
 
         Spacer(modifier = Modifier.size(grid_x1_5))
         ShowListLanguages(
-            listLanguage = viewModel.uiState.data,
+            listLanguage = uiState.data,
             onLanguageSelected = { code, pos ->
                 viewModel.updateSelectedLocale(code, pos)
             }

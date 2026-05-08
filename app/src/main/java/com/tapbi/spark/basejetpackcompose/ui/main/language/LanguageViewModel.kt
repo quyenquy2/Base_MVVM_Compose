@@ -36,7 +36,10 @@ class LanguageViewModel @Inject constructor() : BaseViewModel() {
     }
 
     fun updateSelectedLocale(local: String, pos: Int) {
-        uiState = uiState.copy(selectedLocale = local, data = uiState.data.copy(posLanguageSelected = pos))
+        uiState = uiState.copy(
+            selectedLocale = local,
+            data = uiState.data.copy(posLanguageSelected = pos)
+        )
     }
 
 }
