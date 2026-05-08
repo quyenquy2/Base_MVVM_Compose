@@ -7,8 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.tapbi.spark.basejetpackcompose.common.models.LoadDataState
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
 import com.tapbi.spark.basejetpackcompose.data.repository.ThemeRepository
-import com.tapbi.spark.basejetpackcompose.manager.ContentState
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
+import com.tapbi.spark.ui_common_sdk.components.ContentState
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers

@@ -34,7 +34,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
-import com.tapbi.spark.basejetpackcompose.ui.theme.AppTheme
+import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import kotlinx.coroutines.launch
 import mx.platacard.pagerindicator.PagerIndicator
 import mx.platacard.pagerindicator.PagerIndicatorOrientation

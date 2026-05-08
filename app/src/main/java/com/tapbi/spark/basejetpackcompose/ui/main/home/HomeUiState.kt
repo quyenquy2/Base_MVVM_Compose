@@ -1,6 +1,7 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.home
 
-import com.tapbi.spark.basejetpackcompose.manager.ContentState
+import com.tapbi.spark.ui_common_sdk.components.ContentState
+
 
 data class HomeUiState(
     val contentState: ContentState,

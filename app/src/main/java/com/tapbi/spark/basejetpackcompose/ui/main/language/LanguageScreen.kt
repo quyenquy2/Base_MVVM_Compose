@@ -33,10 +33,10 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
-import com.tapbi.spark.basejetpackcompose.ui.component.BaseHeader
-import com.tapbi.spark.basejetpackcompose.ui.component.NormalText
-import com.tapbi.spark.basejetpackcompose.ui.theme.AppTheme
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
+import com.tapbi.spark.ui_common_sdk.components.ui.BaseHeader
+import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
+import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 
 @Composable
 fun LanguageScreen(navController: NavController) {

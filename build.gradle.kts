@@ -8,4 +8,5 @@ plugins {
     alias(libs.plugins.hilt.android) apply false
     alias(libs.plugins.google.service) apply false
     alias(libs.plugins.google.crashlytics) apply false
+    alias(libs.plugins.android.library) apply false
 }

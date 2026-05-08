@@ -131,7 +131,7 @@ dependencies {
     implementation(libs.accompanist.pager.indicators)
     implementation(libs.compose.pager.indicator)
 
-    //Ads
+    // Ads
     implementation(libs.controladstrue)
     implementation(libs.play.services.ads)
     implementation(libs.applovin.sdk)
@@ -143,5 +143,8 @@ dependencies {
     androidTestImplementation(libs.androidx.ui.test.junit4)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+
+    // Model
+    implementation(project(":ui-common-sdk"))
 
 }

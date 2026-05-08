@@ -3,15 +3,12 @@ package com.tapbi.spark.basejetpackcompose.ui.main.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
@@ -21,12 +18,12 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.common.models.LoadDataState
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
-import com.tapbi.spark.basejetpackcompose.manager.ContentState
-import com.tapbi.spark.basejetpackcompose.ui.component.ImageData
-import com.tapbi.spark.basejetpackcompose.ui.component.NormalText
-import com.tapbi.spark.basejetpackcompose.ui.component.shimmerPlaceholder
-import com.tapbi.spark.basejetpackcompose.ui.theme.AppTheme
-import com.tapbi.spark.basejetpackcompose.utils.extensions.rippleClickable
+import com.tapbi.spark.ui_common_sdk.components.ContentState
+import com.tapbi.spark.ui_common_sdk.components.ui.ImageData
+import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
+import com.tapbi.spark.ui_common_sdk.extension.rippleClickable
+import com.tapbi.spark.ui_common_sdk.extension.shimmerPlaceholder
+import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import timber.log.Timber
 
 @Composable
