@@ -17,6 +17,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
@@ -27,12 +28,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.R
+import com.tapbi.spark.basejetpackcompose.common.models.Language
 import com.tapbi.spark.basejetpackcompose.common.models.ListLanguage
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.ui_common_sdk.components.ui.BaseHeader
 import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x0_625
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x1_5
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x2
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_25
@@ -98,7 +101,7 @@ fun ShowListLanguages(
                 key = { _, item -> item.codeLocale }
             ) { index, language ->
                 LanguageItem(
-                    name = language.nameLanguage,
+                    language = language,
                     isSelected = listLanguage.posLanguageSelected == index,
                     onClick = {
                         onLanguageSelected(language.codeLocale, index)
@@ -111,10 +114,12 @@ fun ShowListLanguages(
 
 @Composable
 private fun LanguageItem(
-    name: String,
+    language: Language,
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
+    val tintIcon = if (isSelected) AppTheme.color.colorFFD755 else AppTheme.color.color5A5D5D
+    val colorFilter = remember(tintIcon) { ColorFilter.tint(tintIcon) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -122,18 +127,23 @@ private fun LanguageItem(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        NormalText(
-            modifier = Modifier.padding(vertical = grid_x3_75, horizontal = grid_x2_25),
-            text = name
+        Image(
+            modifier = Modifier.padding(grid_x2_25),
+            painter = painterResource(id = language.imNationalFlag),
+            contentDescription = null,
         )
-
-        val tintIcon = if (isSelected) AppTheme.color.colorFFD755 else AppTheme.color.color5A5D5D
+        NormalText(
+            modifier = Modifier
+                .weight(1f)
+                .padding(vertical = grid_x3_75, horizontal = grid_x0_625),
+            text = language.nameLanguage
+        )
 
         Image(
             modifier = Modifier.padding(grid_x2_25),
             painter = painterResource(id = AppTheme.drawable.icActiveRadio),
-            contentDescription = "selected status",
-            colorFilter = ColorFilter.tint(tintIcon)
+            contentDescription = "",
+            colorFilter = colorFilter
         )
     }
 }
