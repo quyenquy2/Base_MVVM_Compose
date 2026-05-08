@@ -1,20 +1,19 @@
 package com.tapbi.spark.ui_common_sdk.components.ui
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
+import com.tapbi.spark.ui_common_sdk.extension.rippleClickable
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x1
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -34,25 +33,41 @@ fun BaseHeader(
             )
         },
         navigationIcon = {
-            Image(
-                modifier = Modifier
-                    .clickable { actionBack.invoke() }
-                    .padding(8.dp),
-                painter = painterResource(id = iconBack),
+            HeaderIcon(
+                icon = iconBack,
                 contentDescription = "Back",
-                contentScale = ContentScale.Fit
+                onClick = actionBack
             )
         },
         actions = {
-            IconButton(onClick = { actionFinish.invoke() }) {
-                Image(
-                    painter = painterResource(id = iconFinish),
-                    contentDescription = "Finish",
-                    contentScale = ContentScale.Fit
-                )
-            }
+            HeaderIcon(
+                icon = iconFinish,
+                contentDescription = "Finish",
+                onClick = actionFinish
+            )
         },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = AppTheme.color.colorBlack),
         windowInsets = WindowInsets(0)
+    )
+}
+
+@Composable
+private fun HeaderIcon(
+    icon: Int,
+    contentDescription: String,
+    onClick: () -> Unit
+) {
+    Image(
+        modifier = Modifier
+            .padding(grid_x1)
+            .rippleClickable(
+                rippleColor = AppTheme.color.colorWhite
+            ) {
+                onClick()
+            }
+            .padding(grid_x1),
+        painter = painterResource(id = icon),
+        contentDescription = contentDescription,
+        contentScale = ContentScale.Fit
     )
 }

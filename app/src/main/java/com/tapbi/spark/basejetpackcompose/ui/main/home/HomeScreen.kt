@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
@@ -24,6 +23,8 @@ import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
 import com.tapbi.spark.ui_common_sdk.extension.rippleClickable
 import com.tapbi.spark.ui_common_sdk.extension.shimmerPlaceholder
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x2
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x6_25
 import timber.log.Timber
 
 @Composable
@@ -67,14 +68,16 @@ fun Preview() {
 // TODO: Hoangld
 @Composable
 private fun BodyView(uiState: HomeUiState, onButtonClick: () -> Unit) {
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .padding(horizontal = 16.dp)) {
-        LazyColumn (
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = grid_x2)
+    ) {
+        LazyColumn(
             Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            verticalArrangement = Arrangement.spacedBy(grid_x2)
         ) {
             items(uiState.data) { item ->
                 ItemView(item, uiState.contentState)
@@ -84,7 +87,7 @@ private fun BodyView(uiState: HomeUiState, onButtonClick: () -> Unit) {
         NormalText(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp)
+                .height(grid_x6_25)
                 .rippleClickable(bounded = true) { onButtonClick() }, text = "Button"
         )
     }
@@ -99,13 +102,19 @@ private fun BodyViewPreview() {
 
 @Composable
 private fun ItemView(item: ItemViewState, contentState: ContentState) {
-    Column(modifier = Modifier.fillMaxWidth().background(AppTheme.color.colorWhite)) {
+    Column(modifier = Modifier
+        .fillMaxWidth()
+        .background(AppTheme.color.colorWhite)) {
         NormalText(
-            modifier = Modifier.fillMaxWidth().shimmerPlaceholder(contentState),
+            modifier = Modifier
+                .fillMaxWidth()
+                .shimmerPlaceholder(contentState),
             text = item.name,
         )
         NormalText(
-            modifier = Modifier.fillMaxWidth().shimmerPlaceholder(contentState),
+            modifier = Modifier
+                .fillMaxWidth()
+                .shimmerPlaceholder(contentState),
             text = item.age,
         )
 

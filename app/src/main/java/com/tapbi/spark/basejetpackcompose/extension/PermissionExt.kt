@@ -1,4 +1,4 @@
-package com.tapbi.spark.ui_common_sdk.extension
+package com.tapbi.spark.basejetpackcompose.extension
 
 import android.Manifest
 import android.content.Context

@@ -28,7 +28,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.R
@@ -37,6 +36,10 @@ import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.ui_common_sdk.components.ui.BaseHeader
 import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x1_5
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x2
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_25
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x3_75
 
 @Composable
 fun LanguageScreen(navController: NavController) {
@@ -63,7 +66,7 @@ fun LanguageScreen(navController: NavController) {
 
             }
         )
-        Spacer(modifier = Modifier.size(12.dp))
+        Spacer(modifier = Modifier.size(grid_x1_5))
         ShowListLanguages(selectLanguage = {
             currentLocale = it
         }, viewModel)
@@ -81,10 +84,10 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(grid_x2)
                 .background(
                     color = AppTheme.color.colorBgLanguage,
-                    shape = RoundedCornerShape(16.dp)
+                    shape = RoundedCornerShape(grid_x2)
                 )
         ) {
             items(list.list.size) { pos ->
@@ -99,7 +102,7 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     NormalText(
-                        modifier = Modifier.padding(vertical = 30.dp, horizontal = 18.dp),
+                        modifier = Modifier.padding(vertical = grid_x3_75, horizontal=grid_x2_25),
                         text = list.list[pos].nameLanguage
                     )
                     var tintIcon = AppTheme.color.color5A5D5D
@@ -109,7 +112,7 @@ fun ShowListLanguages(selectLanguage: (String) -> Unit, viewModel: LanguageViewM
                         AppTheme.color.color5A5D5D
                     }
                     Image(
-                        modifier = Modifier.padding(horizontal = 18.dp),
+                        modifier = Modifier.padding(grid_x2_25),
                         painter = painterResource(id = AppTheme.drawable.icActiveRadio),
                         contentDescription = "check",
                         colorFilter = ColorFilter.tint(tintIcon)

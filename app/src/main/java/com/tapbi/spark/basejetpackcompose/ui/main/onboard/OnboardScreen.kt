@@ -27,7 +27,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
@@ -35,6 +34,12 @@ import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x0_25
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x1
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x12_5
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x1_5
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_5
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x3_75
 import kotlinx.coroutines.launch
 import mx.platacard.pagerindicator.PagerIndicator
 import mx.platacard.pagerindicator.PagerIndicatorOrientation
@@ -58,7 +63,7 @@ fun OnboardScreen(navController: NavController) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 30.dp),
+                .padding(horizontal = grid_x3_75),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             PagerIndicator(
@@ -80,11 +85,11 @@ fun OnboardScreen(navController: NavController) {
                         } else navController.navigate(NavigationScreen.HomeScreen.route)
                     }
                     .border(
-                        width = 2.dp,
+                        width = grid_x0_25,
                         color = AppTheme.color.colorFFD755,
-                        shape = RoundedCornerShape(20.dp)
+                        shape = RoundedCornerShape(grid_x2_5)
                     )
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .padding(horizontal = grid_x1_5, vertical = grid_x1),
                 text = stringResource(R.string.next),
                 color = AppTheme.color.colorFFD755,
                 fontSize = 18.sp
@@ -93,7 +98,7 @@ fun OnboardScreen(navController: NavController) {
         Spacer(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(30.dp)
+                .height(grid_x3_75)
         )
     }
 
@@ -113,7 +118,7 @@ fun OnboardScreen(image: Int, string: Int) {
             text = stringResource(string),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 30.dp, vertical = 100.dp),
+                .padding(horizontal = grid_x3_75, vertical = grid_x12_5),
             color = AppTheme.color.colorWhite, fontSize = 20.sp,
             textAlign = TextAlign.Center
         )

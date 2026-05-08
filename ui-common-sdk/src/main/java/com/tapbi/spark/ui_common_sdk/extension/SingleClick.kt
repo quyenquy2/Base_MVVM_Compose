@@ -7,6 +7,7 @@ import androidx.compose.material3.ripple
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
+import androidx.compose.ui.graphics.Color
 import kotlin.math.abs
 
 private var lastClick = 0L
@@ -34,7 +35,6 @@ fun singleLongClick(singleLongClick: () -> Unit) {
 }
 
 
-
 @SuppressLint("ModifierFactoryUnreferencedReceiver")
 inline fun Modifier.noRippleClickable(
     enabled: Boolean = true,
@@ -57,12 +57,13 @@ inline fun Modifier.rippleClickable(
     bounded: Boolean = false,
     timeDistance: Int = TIME_DISTANCE_SHORT_CLICK,
     interactionSource: MutableInteractionSource? = null,
+    rippleColor: Color = Color.Unspecified,
     crossinline onClick: () -> Unit,
 ): Modifier =
     composed {
         clickable(
             enabled = enabled,
-            indication = ripple(bounded = bounded),
+            indication = ripple(bounded = bounded, color = rippleColor),
             interactionSource = interactionSource ?: remember { MutableInteractionSource() },
         ) {
             singleClick(timeDistance) {

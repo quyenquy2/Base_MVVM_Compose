@@ -30,8 +30,6 @@ class HomeViewModel @Inject constructor(val repository: ThemeRepository) :
         }
     }
 
-
-    // TODO: hoangld
     var uiState by mutableStateOf(HomeUiState.EMPTY)
         private set
 

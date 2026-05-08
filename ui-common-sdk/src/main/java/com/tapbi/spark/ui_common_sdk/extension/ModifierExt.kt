@@ -15,15 +15,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.dp
 import com.google.accompanist.placeholder.PlaceholderHighlight
 import com.google.accompanist.placeholder.material.placeholder
 import com.google.accompanist.placeholder.material.shimmer
 import com.tapbi.spark.ui_common_sdk.components.ContentState
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x1_5
 
 fun Modifier.shimmerPlaceholder(
-    shape: Shape = RoundedCornerShape(12.dp)
+    shape: Shape = RoundedCornerShape(grid_x1_5)
 ): Modifier = composed {
     val transition = rememberInfiniteTransition(label = "")
 
@@ -64,5 +64,6 @@ fun Modifier.shimmerPlaceholder(
         highlight = PlaceholderHighlight.shimmer(),
         placeholderFadeTransitionSpec = { tween(300) },
         contentFadeTransitionSpec = { tween(300) },
-    ).animateContentSize()
+    )
+    .animateContentSize()
 

@@ -18,13 +18,12 @@ package com.tapbi.spark.ui_common_sdk.foundation
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Shapes
-import androidx.compose.ui.unit.dp
 
 
 object ShapeApp {
     val small = RoundedCornerShape(percent = 50)
-    val medium = RoundedCornerShape(20.dp)
-    val large = RoundedCornerShape(0.dp)
+    val medium = RoundedCornerShape(grid_x2_5)
+    val large = RoundedCornerShape(grid_x0)
 
     val materialShapes =
         Shapes(
