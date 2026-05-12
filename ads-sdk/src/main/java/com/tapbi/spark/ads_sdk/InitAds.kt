@@ -3,9 +3,11 @@ package com.tapbi.spark.ads_sdk
 import android.app.Activity
 import android.app.Application
 import android.content.Context
+import androidx.appcompat.app.AppCompatActivity
 import com.ironman.spark.billing.BillingManager
 import com.ironman.trueads.admob.ControlAds.createDebugSetting
 import com.ironman.trueads.admob.ControlAds.delayShowTime
+import com.ironman.trueads.admob.ControlAds.enableAutoRefresh
 import com.ironman.trueads.admob.ControlAds.setupUnitIdAdmobWaterFall
 import com.ironman.trueads.admob.nativead.NativeAdAdmob.checkToRefreshAds
 import com.ironman.trueads.applovin.ControlAdsMAX
@@ -14,7 +16,7 @@ import com.ironman.trueads.common.RemoteConfigControl.initRemoteConfig
 import com.ironman.trueads.multiads.InitMultiAdsListener
 import com.ironman.trueads.multiads.MultiAdsControl
 
-fun initAds(activity: Activity, listener: InitMultiAdsListener?, application: Application) {
+private fun initAds(activity: Activity, listener: InitMultiAdsListener?, application: Application) {
     delayShowTime = 600L
     createDebugSetting(
         activity.applicationContext,
@@ -46,6 +48,32 @@ fun initAds(activity: Activity, listener: InitMultiAdsListener?, application: Ap
     )
 }
 
+fun initAdAndLoadAds(
+    appCompatActivity: AppCompatActivity,
+    application: Application,
+    nextScreen: () -> Unit,
+    loadAdsOpen: () -> Unit
+) {
+    initAds(appCompatActivity, object : InitMultiAdsListener {
+        override fun onInitAllAdsCompleted(
+            networkAdsStateAll: Long,
+            canNextScreen: Boolean,
+        ) {
+            autoLoadsAds(appCompatActivity)
+            if (canNextScreen) {
+                nextScreen()
+            }
+        }
+
+        override fun onLoadAdsOpen(networkAdsOpen: String?) {
+            enableAutoRefresh = true
+            loadAdsOpen()
+            loadAdsManual(application)
+        }
+    }, application)
+}
+
+
 fun loadAdsManual(applicationContext: Application) {
     if (BillingManager.isPremium) return
     checkToRefreshAds()
@@ -54,6 +82,6 @@ fun loadAdsManual(applicationContext: Application) {
     checkToRefreshAds()
 }
 
-fun initRemoteConfig(context: Context){
+fun initRemoteConfig(context: Context) {
     initRemoteConfig(context, null)
 }
