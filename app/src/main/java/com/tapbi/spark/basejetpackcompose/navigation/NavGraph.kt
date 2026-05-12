@@ -7,10 +7,13 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.tapbi.spark.basejetpackcompose.di.MainComponent
 import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeScreen
+import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageScreen
 import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.onboard.OnboardScreen
+import com.tapbi.spark.basejetpackcompose.ui.main.onboard.OnboardViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashScreen
+import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashViewModel
 
 @Composable
 fun Navigation(
@@ -19,15 +22,21 @@ fun Navigation(
 ) {
     NavHost(navController, startDestination = NavigationScreen.LanguageScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
-            SplashScreen(
-                navController = navController
-            )
+            val viewModel: SplashViewModel =
+                viewModel {
+                    component.splashViewModel()
+                }
+            SplashScreen(viewModel)
         }
         animatedComposable(
             NavigationScreen.OnboardScreen.route,
             animType = NavAnimType.SlideAndFade
         ) {
-            OnboardScreen(navController)
+            val viewModel: OnboardViewModel =
+                viewModel {
+                    component.onboardViewModel()
+                }
+            OnboardScreen(viewModel)
         }
         animatedComposable(
             NavigationScreen.LanguageScreen.route,
@@ -42,8 +51,9 @@ fun Navigation(
         }
         animatedComposable(
             NavigationScreen.HomeScreen.route,
-            animType = NavAnimType.Elevate) {
-            HomeScreen(navController)
+            animType = NavAnimType.Elevate
+        ) {
+            
         }
     }
 }

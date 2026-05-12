@@ -30,11 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavController
-import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.R
-import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x0_25
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x1
@@ -48,8 +44,7 @@ import mx.platacard.pagerindicator.PagerIndicator
 import mx.platacard.pagerindicator.PagerIndicatorOrientation
 
 @Composable
-fun OnboardScreen(navController: NavController) {
-    val viewModel = hiltViewModel<OnboardViewModel>()
+fun OnboardScreen(viewModel: OnboardViewModel) {
     val listOnBoard by viewModel.listOnboard.collectAsState()
 
     LaunchedEffect(Unit) {
@@ -101,9 +96,7 @@ fun OnboardScreen(navController: NavController) {
                                 pagerState.animateScrollToPage(pagerState.currentPage + 1)
                             }
                         } else {
-                            navController.navigate(NavigationScreen.HomeScreen.route) {
-                                popUpTo(NavigationScreen.OnboardScreen.route) { inclusive = true }
-                            }
+                            viewModel.openLanguageFromSplash()
                         }
                     }
                     .padding(horizontal = grid_x1_5, vertical = grid_x1),
@@ -143,8 +136,5 @@ fun OnboardItemContent(image: Int, textRes: Int) {
 @Preview(showBackground = true)
 @Composable
 fun Preview() {
-    Column(modifier = Modifier.fillMaxSize()) {
-        OnboardScreen(rememberNavController())
-    }
 
 }

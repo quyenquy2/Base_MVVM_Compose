@@ -11,6 +11,7 @@ import com.tapbi.spark.basejetpackcompose.data.database.AppDatabase
 import com.tapbi.spark.basejetpackcompose.data.local.SharedPreferenceHelper
 import com.tapbi.spark.basejetpackcompose.data.network.RetrofitClient
 import com.tapbi.spark.basejetpackcompose.data.remote.ThemeApi
+import com.tapbi.spark.basejetpackcompose.data.repository.ThemeRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -53,6 +54,16 @@ class AppModule {
     @Singleton
     fun dataThemeApi(): ThemeApi {
         return RetrofitClient.getThemeApi(Constant.BASE_URL)
+    }
+
+    @Provides
+    @Singleton
+    fun themeRepository(
+        sharedPreferences: SharedPreferenceHelper,
+        dao: PageTemplateDao,
+        api: ThemeApi
+    ): ThemeRepository {
+        return ThemeRepository(sharedPreferences, dao, api)
     }
 
 }

@@ -8,21 +8,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.navigation.NavController
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
-import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import kotlinx.coroutines.delay
 
 @Composable
-fun SplashScreen(navController: NavController) {
+fun SplashScreen(splashViewModel: SplashViewModel) {
     UpdateUI()
     LaunchedEffect(Unit) {
         delay(2000)
-        navController.navigate(NavigationScreen.LanguageScreen.route){
-            popUpTo(NavigationScreen.SplashScreen.route) { inclusive = true }
-        }
+        splashViewModel.openLanguageFromSplash()
     }
 }
 

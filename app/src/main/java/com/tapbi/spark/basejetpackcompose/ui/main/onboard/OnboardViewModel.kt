@@ -3,6 +3,7 @@ package com.tapbi.spark.basejetpackcompose.ui.main.onboard
 import androidx.lifecycle.viewModelScope
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Onboard
+import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -11,8 +12,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@HiltViewModel
-class OnboardViewModel @Inject constructor() : BaseViewModel() {
+class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavigator) :
+    BaseViewModel() {
     val listOnboard = MutableStateFlow(listOf<Onboard>())
     fun getOnboard() {
         viewModelScope.launch(Dispatchers.IO + CoroutineExceptionHandler { _, _ ->
@@ -35,4 +36,9 @@ class OnboardViewModel @Inject constructor() : BaseViewModel() {
             listOnboard.value = listOnBoard
         }
     }
+
+    internal fun openLanguageFromSplash() {
+        splashNavigator.openHomeFromOnboard()
+    }
+
 }

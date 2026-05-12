@@ -4,9 +4,12 @@ import android.content.Context
 import javax.inject.Inject
 
 interface MainNavigator {
-    fun openHome()
 
     fun openOnboardingFromLanguage()
+
+    fun openLanguageFromSplash()
+
+    fun openHomeFromOnboard()
 
     fun popBackStack()
 
@@ -19,14 +22,27 @@ internal class MainNavigatorImpl @Inject constructor(
     private val context: Context,
     private val routeNavigation: RouteNavigation,
 ) : MainNavigator {
-    override fun openHome() {
-        routeNavigation.navigate(NavigationScreen.HomeScreen.route)
-    }
 
     override fun openOnboardingFromLanguage() {
         routeNavigation.navigate(
             NavigationScreen.OnboardScreen.route,
             popToRoute = NavigationScreen.LanguageScreen.route,
+            inclusive = true,
+        )
+    }
+
+    override fun openLanguageFromSplash() {
+        routeNavigation.navigate(
+            NavigationScreen.LanguageScreen.route,
+            popToRoute = NavigationScreen.SplashScreen.route,
+            inclusive = true,
+        )
+    }
+
+    override fun openHomeFromOnboard() {
+        routeNavigation.navigate(
+            NavigationScreen.HomeScreen.route,
+            popToRoute = NavigationScreen.OnboardScreen.route,
             inclusive = true,
         )
     }
@@ -38,6 +54,7 @@ internal class MainNavigatorImpl @Inject constructor(
     override fun navigateTo(route: String) {
         routeNavigation.navigate(route)
     }
+
 
     override fun finishApp() {
         routeNavigation.finishApp()

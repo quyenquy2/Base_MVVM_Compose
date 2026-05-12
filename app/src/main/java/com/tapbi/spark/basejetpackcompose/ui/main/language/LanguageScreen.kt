@@ -50,12 +50,7 @@ fun LanguageScreen(viewModel: LanguageViewModel) {
         onBackClick = viewModel::finishApp,
         onFinishClick = {
             activity?.let {
-                // TODO: update later: sau này sẽ viết lại LocaleUtils, sẽ xử lý logic ở VM, phần view chỉ xử lý hiển thị
                 LocaleUtils.applyLocalInFirst(it, uiState.selectedLocale)
-//                        navController.navigate(NavigationScreen.OnboardScreen.route) {
-//                            popUpTo(NavigationScreen.LanguageScreen.route) { inclusive = true }
-//                        }
-                //Di chuyển sang màn hình Onboarding, vm Bắn event sang activity
                 viewModel.navigateToOnboarding()
             }
         })

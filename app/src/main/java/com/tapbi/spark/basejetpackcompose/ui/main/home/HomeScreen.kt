@@ -15,8 +15,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavController
 import com.tapbi.spark.basejetpackcompose.data.model.PagesTemplate
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
 import com.tapbi.spark.ui_common_sdk.components.ContentState
@@ -27,8 +25,7 @@ import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_25
 import timber.log.Timber
 
 @Composable
-fun HomeScreen(navController: NavController) {
-    val viewModel = hiltViewModel<HomeViewModel>()
+fun HomeScreen(viewModel: HomeViewModel) {
     LaunchedEffect(Unit) {
         viewModel.fetchData()
     }

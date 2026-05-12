@@ -4,11 +4,13 @@ import android.content.Context;
 
 import androidx.navigation.NavController;
 
-
 import com.tapbi.spark.basejetpackcompose.navigation.InternalNavigation;
 import com.tapbi.spark.basejetpackcompose.navigation.RouteNavigation;
 import com.tapbi.spark.basejetpackcompose.navigation.ScreenRoute;
+import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeViewModel;
 import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageViewModel;
+import com.tapbi.spark.basejetpackcompose.ui.main.onboard.OnboardViewModel;
+import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashViewModel;
 
 import javax.inject.Singleton;
 
@@ -47,4 +49,8 @@ public interface MainComponent {
     RouteNavigation routeNavigation();
 
     LanguageViewModel languageViewModel();
+
+    OnboardViewModel onboardViewModel();
+
+    SplashViewModel splashViewModel();
 }
