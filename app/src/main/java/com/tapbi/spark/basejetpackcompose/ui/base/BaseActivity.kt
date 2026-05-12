@@ -2,18 +2,15 @@ package com.tapbi.spark.basejetpackcompose.ui.base
 
 import android.content.Context
 import android.graphics.Color
-import android.os.Build
 import android.os.Bundle
-import android.view.View
-import android.view.WindowManager
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.core.graphics.toColorInt
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.basejetpackcompose.utils.ViewUtils
 
-abstract class BaseActivity<VM : BaseViewModel> : BaseHiltActivity() {
+abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     lateinit var viewModel: VM
     var statusBarHeight = 0
     abstract fun getViewModel(): Class<VM>
