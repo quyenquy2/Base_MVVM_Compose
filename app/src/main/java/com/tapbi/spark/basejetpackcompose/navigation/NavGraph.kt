@@ -20,7 +20,7 @@ fun Navigation(
     component: MainComponent,
     navController: NavHostController,
 ) {
-    NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
+    NavHost(navController, startDestination = NavigationScreen.LanguageScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
             val viewModel: SplashViewModel =
                 viewModel {
@@ -53,7 +53,11 @@ fun Navigation(
             NavigationScreen.HomeScreen.route,
             animType = NavAnimType.Elevate
         ) {
-
+            val viewModel: HomeViewModel =
+                viewModel {
+                    component.homeViewModel()
+                }
+            HomeScreen(viewModel)
         }
     }
 }

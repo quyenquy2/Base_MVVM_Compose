@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tapbi.spark.basejetpackcompose.data.model.PagesTemplate
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
 import com.tapbi.spark.ui_common_sdk.components.ContentState
@@ -26,10 +27,7 @@ import timber.log.Timber
 
 @Composable
 fun HomeScreen(viewModel: HomeViewModel) {
-    LaunchedEffect(Unit) {
-        viewModel.fetchData()
-    }
-    val uiState = viewModel.uiState
+    val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
     Column(modifier = Modifier.fillMaxSize()) { StateData(uiState.data) }
 
 }

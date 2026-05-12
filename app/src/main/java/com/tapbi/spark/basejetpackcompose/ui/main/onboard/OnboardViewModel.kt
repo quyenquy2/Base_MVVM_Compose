@@ -41,4 +41,8 @@ class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavi
         splashNavigator.openHomeFromOnboard()
     }
 
+    init {
+        getOnboard()
+    }
+
 }

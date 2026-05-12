@@ -47,10 +47,6 @@ import mx.platacard.pagerindicator.PagerIndicatorOrientation
 fun OnboardScreen(viewModel: OnboardViewModel) {
     val listOnBoard by viewModel.listOnboard.collectAsState()
 
-    LaunchedEffect(Unit) {
-        viewModel.getOnboard()
-    }
-
     val pagerState = rememberPagerState(pageCount = { listOnBoard.size })
     val coroutineScope = rememberCoroutineScope()
 

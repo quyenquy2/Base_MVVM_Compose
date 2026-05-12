@@ -25,7 +25,7 @@ class AppModule {
 
     @Provides
     @Singleton
-    fun provideSharePre(@ApplicationContext context: Context): SharedPreferences {
+    fun provideSharePre(context: Application): SharedPreferences {
         return PreferenceManager.getDefaultSharedPreferences(context)
     }
 
