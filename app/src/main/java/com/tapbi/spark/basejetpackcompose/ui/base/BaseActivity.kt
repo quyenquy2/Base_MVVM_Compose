@@ -7,6 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
+import com.ironman.spark.billing.BillingManager
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.basejetpackcompose.utils.ViewUtils
 
@@ -24,6 +25,7 @@ abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
         )
+        initBilling()
         setupView(savedInstanceState)
     }
 
@@ -33,5 +35,11 @@ abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     }
 
     abstract fun setupView(savedInstanceState: Bundle?)
+
+    private fun initBilling() {
+        BillingManager.hasPlayStore(this)
+        BillingManager.setupBillingClient()
+        lifecycle.addObserver(BillingManager)
+    }
 
 }

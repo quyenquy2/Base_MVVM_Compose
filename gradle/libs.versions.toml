@@ -127,6 +127,10 @@ material = { module = "com.google.android.material:material", version.ref = "mat
 coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coilCompose" }
 compose-materialPlaceholder = { module = "com.google.accompanist:accompanist-placeholder-material", version.ref = "accompanist" }
 
+# Billing
+billing = { module = "com.android.billingclient:billing", version = "8.0.0" }
+preference-ktx = { module = "androidx.preference:preference-ktx", version = "1.2.1" }
+threetenabp = { module = "com.jakewharton.threetenabp:threetenabp", version = "1.4.9" }
 
 #LOGGING
 timber = { module = "com.jakewharton.timber:timber", version.ref = "timber" }

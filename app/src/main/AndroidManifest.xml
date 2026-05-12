@@ -32,10 +32,6 @@
             android:name="applovin.sdk.key"
             android:value="@string/applovin_sdk_key" />
 
-        <meta-data
-            android:name="com.google.android.geo.API_KEY"
-            android:value="@string/google_maps_key" />
-
         <provider
             android:name="androidx.startup.InitializationProvider"
             android:authorities="${applicationId}.androidx-startup"

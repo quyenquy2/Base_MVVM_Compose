@@ -1,11 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Base Jetpack</string>
-    <string name="link_policy" translatable="false">https://policies.google.com/privacy</string>
-    <string name="link_share_app" translatable="false">\"\https://play.google.com/store/apps/details?id=\"</string>
-    <string name="link_share_market" translatable="false">\"\market://details?id=\"</string>
-    <string name="email" translatable="false">"testshare@gmail.com"</string>
-    <string name="google_maps_key" templateMergeStrategy="preserve" translatable="false">AIzaSyCfJYKZhgeiBFMe9w5HRi-ifslrbbPqYEA</string>
+    <string name="ironsource_app" translatable="false">e9297561</string>
     <!--admob-->
     <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
     <array name="admob_id_open_app">
@@ -18,6 +13,9 @@
         <item>ca-app-pub-3940256099942544/5224354917</item>
     </array>
     <array name="admob_native_id_interstitial">
+        <item>ca-app-pub-3940256099942544/2247696110</item>
+    </array>
+    <array name="admob_native_language">
         <item>ca-app-pub-3940256099942544/2247696110</item>
     </array>
     <!--admob-->
@@ -34,6 +32,9 @@
         <item>eb2dd406960e6661</item>
     </array>
     <array name="applovin_id_native_interstitial">
+        <item>89d6ae25c73248df</item>
+    </array>
+    <array name="applovin_native_language">
         <item>89d6ae25c73248df</item>
     </array>
     <!--applovin for dev -->

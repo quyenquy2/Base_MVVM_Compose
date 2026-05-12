@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--tag ads-->
+    <string name="tag_native_language" translatable="false">language</string>
+    <!--tag ads-->
+
+    <!--event firebase-->
+    <string name="event_firebase_onboard" translatable="false">onboard</string>
+    <!--event firebase-->
+</resources>
