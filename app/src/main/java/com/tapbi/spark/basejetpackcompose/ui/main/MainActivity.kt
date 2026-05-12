@@ -6,22 +6,104 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.flowWithLifecycle
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.tapbi.spark.basejetpackcompose.di.MainComponent
+import com.tapbi.spark.basejetpackcompose.extension.safeNavigate
+import com.tapbi.spark.basejetpackcompose.navigation.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.Navigation
+import com.tapbi.spark.basejetpackcompose.navigation.ScreenRoute
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.ThemeType
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.takeWhile
 
 class MainActivity : BaseActivity<MainViewModel>() {
+    private lateinit var navController: NavHostController
+
     override fun getViewModel(): Class<MainViewModel> {
         return MainViewModel::class.java
     }
 
     override fun setupView(savedInstanceState: Bundle?) {
         setContent {
+            navController = rememberNavController()
+            val context = LocalContext.current
+
+            val component: MainComponent by lazy {
+                MainComponent.build(
+                    context,
+                    navController,
+                )
+            }
+
+            // Lắng nghe di chuyển màn hình, nhận event từ các viewmodel
+            LaunchedEffect(Unit) {
+                component
+                    .routeNavigation()
+                    .navTransaction
+                    .flowWithLifecycle(
+                        lifecycle,
+                        Lifecycle.State.RESUMED,
+                    ).takeWhile {
+                        component
+                            .routeNavigation()
+                            .getScreenRoute() == ScreenRoute.HOME
+                    }.collectLatest {
+                        when (it) {
+                            is NavTransaction.NavigateToRoute -> {
+                                navController.safeNavigate(route = it.route) {
+                                    launchSingleTop = true
+                                }
+                            }
+
+                            NavTransaction.Pop -> {
+                                navController.popBackStack()
+                            }
+
+                            is NavTransaction.PopToRoute -> {
+                                navController.popBackStack(
+                                    route = it.route,
+                                    inclusive = it.inclusive,
+                                )
+                            }
+
+                            is NavTransaction.SetPreviousBackstackArgument<*> -> {
+                                navController.previousBackStackEntry?.savedStateHandle?.set(
+                                    it.key,
+                                    it.value,
+                                )
+                            }
+
+                            is NavTransaction.SetBackstackArgument<*> -> {
+                                val route = it.route
+                                val key = it.key
+                                val value = it.value
+                                try {
+                                    val entry = navController.getBackStackEntry(route)
+                                    entry.savedStateHandle[key] = value
+                                } catch (e: Exception) {
+                                    e.printStackTrace()
+                                }
+                            }
+
+                            is NavTransaction.FinishApp -> {
+                                finish()
+                            }
+
+                            else -> {}
+                        }
+                    }
+            }
+
             val themeType =
                 remember {
                     mutableStateOf(ThemeType.USER_DEFAULT)
@@ -35,7 +117,7 @@ class MainActivity : BaseActivity<MainViewModel>() {
                             .padding(innerPadding)
                             .fillMaxSize()
                     ) {
-                        Navigation(rememberNavController())
+                        Navigation(component, navController)
                     }
                 }
             }

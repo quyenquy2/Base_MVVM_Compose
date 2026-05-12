@@ -1,21 +1,26 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.language
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.viewModelScope
+import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.ui_common_sdk.components.ContentState
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@HiltViewModel
-class LanguageViewModel @Inject constructor() : BaseViewModel() {
-    var uiState by mutableStateOf(LanguageUiState.EMPTY)
-        private set
+class LanguageViewModel @Inject constructor(
+    private val onboardingNavigator: MainNavigator,
+) : BaseViewModel() {
+    private val _uiState = MutableStateFlow(LanguageUiState.EMPTY)
+    val uiState = _uiState.asStateFlow()
+
+    init {
+        fetchData()
+    }
 
     fun fetchData() {
         viewModelScope.launch(Dispatchers.IO) {
@@ -27,19 +32,31 @@ class LanguageViewModel @Inject constructor() : BaseViewModel() {
                     selectedLocale = listLanguages.list[initialPos].codeLocale
                 }
             }
-            uiState = uiState.copy(
-                contentState = ContentState.LOADED,
-                data = listLanguages,
-                selectedLocale = selectedLocale
-            )
+            _uiState.update {
+                it.copy(
+                    contentState = ContentState.LOADED,
+                    data = listLanguages,
+                    selectedLocale = selectedLocale
+                )
+            }
         }
     }
 
     fun updateSelectedLocale(local: String, pos: Int) {
-        uiState = uiState.copy(
-            selectedLocale = local,
-            data = uiState.data.copy(posLanguageSelected = pos)
-        )
+        _uiState.update {
+            it.copy(
+                selectedLocale = local,
+                data = it.data.copy(posLanguageSelected = pos)
+            )
+        }
+    }
+
+    internal fun navigateToOnboarding() {
+        onboardingNavigator.openOnboardingFromLanguage()
+    }
+
+    internal fun finishApp() {
+        onboardingNavigator.finishApp()
     }
 
 }

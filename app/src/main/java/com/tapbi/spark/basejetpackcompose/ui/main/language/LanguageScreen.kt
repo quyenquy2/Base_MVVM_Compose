@@ -16,24 +16,21 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.navigation.NavController
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Language
 import com.tapbi.spark.basejetpackcompose.common.models.ListLanguage
-import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
+import com.tapbi.spark.ui_common_sdk.components.ContentState
 import com.tapbi.spark.ui_common_sdk.components.ui.BaseHeader
 import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
+import com.tapbi.spark.ui_common_sdk.components.ui.RadioApp
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x0_625
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x1_5
@@ -42,39 +39,54 @@ import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_25
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x3_75
 
 @Composable
-fun LanguageScreen(navController: NavController) {
-    val viewModel = hiltViewModel<LanguageViewModel>()
+fun LanguageScreen(viewModel: LanguageViewModel) {
+    val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
     val context = LocalContext.current
     val activity = context as? Activity
-    val uiState = viewModel.uiState
-    LaunchedEffect(Unit) {
-        viewModel.fetchData()
-    }
 
+    BodyView(
+        uiState = uiState,
+        onUpdateSelectedLocale = viewModel::updateSelectedLocale,
+        onBackClick = viewModel::finishApp,
+        onFinishClick = {
+            activity?.let {
+                // TODO: update later: sau này sẽ viết lại LocaleUtils, sẽ xử lý logic ở VM, phần view chỉ xử lý hiển thị
+                LocaleUtils.applyLocalInFirst(it, uiState.selectedLocale)
+//                        navController.navigate(NavigationScreen.OnboardScreen.route) {
+//                            popUpTo(NavigationScreen.LanguageScreen.route) { inclusive = true }
+//                        }
+                //Di chuyển sang màn hình Onboarding, vm Bắn event sang activity
+                viewModel.navigateToOnboarding()
+            }
+        })
+}
+
+@Composable
+private fun BodyView(
+    uiState: LanguageUiState,
+    onUpdateSelectedLocale: (local: String, pos: Int) -> Unit = { _, _ -> },
+    onBackClick: () -> Unit = {},
+    onFinishClick: () -> Unit = {},
+) {
     Column(modifier = Modifier.fillMaxSize()) {
         BaseHeader(
             title = stringResource(R.string.languages),
             AppTheme.drawable.icBack,
             AppTheme.drawable.icDone,
-            actionBack = { activity?.finish() },
+            actionBack = onBackClick,
             actionFinish = {
                 if (uiState.selectedLocale.isNotEmpty()) {
-                    activity?.let {
-                        LocaleUtils.applyLocalInFirst(it, uiState.selectedLocale)
-                        navController.navigate(NavigationScreen.OnboardScreen.route) {
-                            popUpTo(NavigationScreen.LanguageScreen.route) { inclusive = true }
-                        }
-                    }
+                    onFinishClick()
                 }
             }
         )
-
-
         Spacer(modifier = Modifier.size(grid_x1_5))
         ShowListLanguages(
+            modifier = Modifier.weight(1f),
+            contentState = uiState.contentState,
             listLanguage = uiState.data,
             onLanguageSelected = { code, pos ->
-                viewModel.updateSelectedLocale(code, pos)
+                onUpdateSelectedLocale(code, pos)
             }
         )
     }
@@ -82,13 +94,14 @@ fun LanguageScreen(navController: NavController) {
 
 @Composable
 fun ShowListLanguages(
+    modifier: Modifier = Modifier,
+    contentState: ContentState,
     listLanguage: ListLanguage,
-    onLanguageSelected: (String, Int) -> Unit
+    onLanguageSelected: (String, Int) -> Unit,
 ) {
     if (listLanguage.list.isNotEmpty()) {
-
         LazyColumn(
-            modifier = Modifier
+            modifier = modifier
                 .fillMaxWidth()
                 .padding(grid_x2)
                 .background(
@@ -98,9 +111,11 @@ fun ShowListLanguages(
         ) {
             itemsIndexed(
                 items = listLanguage.list,
-                key = { _, item -> item.codeLocale }
+                key = { _, item -> item.codeLocale },
+                contentType = { _, _ -> "language_item" }
             ) { index, language ->
                 LanguageItem(
+                    contentState = contentState,
                     language = language,
                     isSelected = listLanguage.posLanguageSelected == index,
                     onClick = {
@@ -114,16 +129,15 @@ fun ShowListLanguages(
 
 @Composable
 private fun LanguageItem(
+    contentState: ContentState,
     language: Language,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
-    val tintIcon = if (isSelected) AppTheme.color.colorFFD755 else AppTheme.color.color5A5D5D
-    val colorFilter = remember(tintIcon) { ColorFilter.tint(tintIcon) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onClick),
+            .clickable(enabled = contentState.isLoaded, onClick = onClick),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
@@ -132,6 +146,7 @@ private fun LanguageItem(
             painter = painterResource(id = language.imNationalFlag),
             contentDescription = null,
         )
+
         NormalText(
             modifier = Modifier
                 .weight(1f)
@@ -139,18 +154,13 @@ private fun LanguageItem(
             text = language.nameLanguage
         )
 
-        Image(
-            modifier = Modifier.padding(grid_x2_25),
-            painter = painterResource(id = AppTheme.drawable.icActiveRadio),
-            contentDescription = "",
-            colorFilter = colorFilter
-        )
+        RadioApp(isSelected = isSelected, modifier = Modifier.padding(grid_x2_25))
     }
 }
 
 
 @Preview(showBackground = true)
 @Composable
-fun Preview() {
-//    LanguageScreen(rememberNavController())
+private fun Preview() {
+    BodyView(LanguageUiState.EMPTY)
 }
