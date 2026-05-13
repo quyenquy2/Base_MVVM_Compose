@@ -13,7 +13,41 @@ import com.ironman.trueads.multiads.InterstitialAdsListener
 import com.ironman.trueads.multiads.MultiAdsControl
 import com.ironman.trueads.multiads.RewardAdsListener
 import com.ironman.trueads.multiads.ShowBannerAdsListener
+import com.ironman.trueads.multiads.ShowOpenAdsListener
 import timber.log.Timber
+
+fun showAdsOpen(appCompatActivity: AppCompatActivity, nextAfterAds: () -> Unit) {
+    MultiAdsControl.setConfigForAdsOpenSplash(appCompatActivity)
+    MultiAdsControl.loadAndShowOpenAds(
+        appCompatActivity,
+        true,
+        object : ShowOpenAdsListener {
+            override fun onPrepareShowAdsOpenApp() {
+            }
+
+            override fun onLoadedAdsOpenApp() {
+            }
+
+            override fun onLoadFailAdsOpenApp() {
+                nextAfterAds()
+            }
+
+            override fun onShowAdsOpenAppDismissed() {
+                nextAfterAds()
+            }
+
+            override fun onAdsOpenLoadedButNotShow() {
+                nextAfterAds()
+            }
+
+            override fun onAdsOpenClicked() {
+            }
+
+            override fun onAdRevenuePaid(ad: MaxAd?) {
+
+            }
+        })
+}
 
 fun showAdsFull(
     positionAdsName: String,

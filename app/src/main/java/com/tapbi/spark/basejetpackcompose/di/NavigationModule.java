@@ -1,7 +1,7 @@
 package com.tapbi.spark.basejetpackcompose.di;
 
-import com.tapbi.spark.basejetpackcompose.navigation.utils.MainNavigator;
-import com.tapbi.spark.basejetpackcompose.navigation.utils.MainNavigatorImpl;
+import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator;
+import com.tapbi.spark.basejetpackcompose.navigation.MainNavigatorImpl;
 import javax.inject.Singleton;
 
 import dagger.Binds;

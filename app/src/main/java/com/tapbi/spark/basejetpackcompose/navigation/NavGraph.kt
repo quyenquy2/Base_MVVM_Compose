@@ -21,6 +21,7 @@ import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashViewModel
 fun Navigation(
     component: MainComponent,
     navController: NavHostController,
+    isPro: Boolean
 ) {
     NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
@@ -28,7 +29,7 @@ fun Navigation(
                 viewModel {
                     component.splashViewModel()
                 }
-            SplashScreen(viewModel)
+            SplashScreen(viewModel,isPro)
         }
         animatedComposable(
             NavigationScreen.OnboardScreen.route,

@@ -7,30 +7,38 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.di.MainComponent
 import com.tapbi.spark.basejetpackcompose.extension.safeNavigate
-import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.Navigation
+import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.ThemeType
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.takeWhile
+import timber.log.Timber
 
 class MainActivity : BaseActivity<MainViewModel>() {
     private lateinit var navController: NavHostController
 
     override fun getViewModel(): Class<MainViewModel> {
         return MainViewModel::class.java
+    }
+
+    override fun updateWhenBecomePro(isPro: Boolean) {
+        super.updateWhenBecomePro(isPro)
+        viewModel.updatePremium(isPro)
     }
 
     override fun setupView(savedInstanceState: Bundle?) {
@@ -108,6 +116,7 @@ class MainActivity : BaseActivity<MainViewModel>() {
                 remember {
                     mutableStateOf(ThemeType.USER_DEFAULT)
                 }
+            val isPro by viewModel.isPro.collectAsStateWithLifecycle()
             AppTheme(themeType = themeType.value) {
                 Scaffold(
                     containerColor = AppTheme.color.colorBackgroundWindow
@@ -117,7 +126,7 @@ class MainActivity : BaseActivity<MainViewModel>() {
                             .padding(innerPadding)
                             .fillMaxSize()
                     ) {
-                        Navigation(component, navController)
+                        Navigation(component, navController, isPro)
                     }
                 }
             }

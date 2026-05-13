@@ -66,6 +66,7 @@ composeMaterial3 = "1.6.1"
 
 [libraries]
 #ANDROID CORE
+androidx-compose-runtime-livedata = { module = "androidx.compose.runtime:runtime-livedata" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 androidx-multidex = { module = "androidx.multidex:multidex", version.ref = "multidex" }

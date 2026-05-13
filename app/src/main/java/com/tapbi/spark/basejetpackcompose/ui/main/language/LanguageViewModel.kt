@@ -1,7 +1,7 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.language
 
 import androidx.lifecycle.viewModelScope
-import com.tapbi.spark.basejetpackcompose.navigation.utils.MainNavigator
+import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.ui_common_sdk.components.ContentState

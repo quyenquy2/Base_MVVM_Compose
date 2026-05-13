@@ -91,6 +91,7 @@ dependencies {
     implementation(libs.androidx.multidex)
     implementation(libs.androidx.appcompat)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
+    implementation(libs.androidx.compose.runtime.livedata)
 
     // DI
     implementation(libs.hilt.android)

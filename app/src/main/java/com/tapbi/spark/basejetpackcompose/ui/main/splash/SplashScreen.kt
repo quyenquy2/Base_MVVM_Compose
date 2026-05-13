@@ -1,45 +1,93 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.splash
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
+import com.tapbi.spark.basejetpackcompose.R
+import com.tapbi.spark.basejetpackcompose.ui.main.MainActivity
+import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
+import com.tapbi.spark.ui_common_sdk.extension.OnLifecycleOwnerChanged
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
-import kotlinx.coroutines.delay
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_5
+import com.tapbi.spark.ui_common_sdk.foundation.grid_x5
+import timber.log.Timber
 
 @Composable
-fun SplashScreen(splashViewModel: SplashViewModel) {
-    UpdateUI()
+fun SplashScreen(splashViewModel: SplashViewModel, isPro: Boolean) {
+    val uiState = splashViewModel.uiState.collectAsStateWithLifecycle().value
+    val context = LocalContext.current
+    val activity = context as? MainActivity
     LaunchedEffect(Unit) {
-        delay(2000)
-        splashViewModel.openLanguageFromSplash()
+        splashViewModel.initConsent(isPro, activity)
+    }
+    UpdateUI(uiState)
+    OnLifecycleOwnerChanged(onResume = {
+        splashViewModel.nextScreen()
+    })
+}
+
+@Composable
+fun UpdateUI(uiState: SplashUiState) {
+    val composition by rememberLottieComposition(
+        LottieCompositionSpec.Asset(AppTheme.assetsData.splash)
+    )
+
+    Box(
+        modifier = Modifier.fillMaxSize()
+    ) {
+        LottieAnimation(
+            composition = composition,
+            modifier = Modifier.align(Alignment.Center)
+        )
+        ShowLoading(
+            uiState,
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = grid_x5)
+        )
     }
 }
 
 @Composable
-fun UpdateUI() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        val composition by rememberLottieComposition(LottieCompositionSpec.Asset(AppTheme.assetsData.splash))
-        LottieAnimation(
-            composition = composition
-        )
+fun ShowLoading(uiState: SplashUiState, modifier: Modifier = Modifier) {
+    if (!uiState.isPremium) {
+        Timber.e("HaiPd ShowLoading: ")
+        Column(
+            modifier = modifier,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(grid_x2_5)
+        ) {
 
+            NormalText(
+                text = stringResource(R.string.loading_ads)
+            )
+
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth(0.4f)
+            )
+        }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 fun Preview() {
-    UpdateUI()
+    UpdateUI(SplashUiState.EMPTY)
 }
+

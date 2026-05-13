@@ -1,7 +1,7 @@
-package com.tapbi.spark.basejetpackcompose.navigation.utils
+package com.tapbi.spark.basejetpackcompose.navigation
 
 import android.content.Context
-import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
+import com.tapbi.spark.basejetpackcompose.navigation.utils.RouteNavigation
 import javax.inject.Inject
 
 interface MainNavigator {
