@@ -6,6 +6,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.tapbi.spark.basejetpackcompose.di.MainComponent
+import com.tapbi.spark.basejetpackcompose.navigation.utils.NavAnimType
+import com.tapbi.spark.basejetpackcompose.navigation.utils.animatedComposable
 import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeScreen
 import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageScreen
@@ -20,7 +22,7 @@ fun Navigation(
     component: MainComponent,
     navController: NavHostController,
 ) {
-    NavHost(navController, startDestination = NavigationScreen.LanguageScreen.route) {
+    NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
             val viewModel: SplashViewModel =
                 viewModel {

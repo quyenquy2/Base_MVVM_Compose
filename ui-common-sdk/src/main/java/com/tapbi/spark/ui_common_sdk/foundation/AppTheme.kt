@@ -5,6 +5,7 @@ import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import com.tapbi.spark.ui_common_sdk.foundation.AppTheme.brush
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -12,17 +13,18 @@ fun AppTheme(
     themeType: ThemeType = ThemeType.USER_DEFAULT,
     content: @Composable () -> Unit
 ) {
-    val (colors, drawable, brush) =
+    val themeResource =
         if (themeType == ThemeType.USER_DEFAULT) {
-            Triple(colorApprove, drawableApprove, brushApprove)
+            ThemeResource(colorDefault, drawableDefault, brushDefault, assetsDataDefault)
         } else {
-            Triple(colorDefault, drawableDefault, brushDefault)
+            ThemeResource(colorApprove, drawableApprove, brushApprove, assetsDataApprove)
         }
     CompositionLocalProvider(
         LocalOverscrollFactory provides null,
-        LocalAppColor provides colors,
-        LocalAppDrawable provides drawable,
-        LocalAppBrush provides brush
+        LocalAppColor provides themeResource.colors,
+        LocalAppDrawable provides themeResource.drawable,
+        LocalAppBrush provides themeResource.brush,
+        LocalAppAssetsData provides themeResource.assetsData,
     ) {
         MaterialTheme(
             typography = TypographyApp().materialTypography,
@@ -44,6 +46,10 @@ object AppTheme {
     val brush: AppBrush
         @Composable
         get() = LocalAppBrush.current
+
+    val assetsData: AssetsDataApp
+        @Composable
+        get() = LocalAppAssetsData.current
 
     val typography: TypographyApp
         @Composable

@@ -17,9 +17,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.tapbi.spark.basejetpackcompose.di.MainComponent
 import com.tapbi.spark.basejetpackcompose.extension.safeNavigate
-import com.tapbi.spark.basejetpackcompose.navigation.NavTransaction
+import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.Navigation
-import com.tapbi.spark.basejetpackcompose.navigation.ScreenRoute
+import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.ThemeType

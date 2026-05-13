@@ -1,4 +1,4 @@
-package com.tapbi.spark.basejetpackcompose.navigation
+package com.tapbi.spark.basejetpackcompose.navigation.utils
 
 sealed interface NavTransaction {
     class NavigateToRoute(

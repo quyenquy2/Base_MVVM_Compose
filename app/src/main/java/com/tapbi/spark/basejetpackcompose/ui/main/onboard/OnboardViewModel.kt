@@ -3,9 +3,8 @@ package com.tapbi.spark.basejetpackcompose.ui.main.onboard
 import androidx.lifecycle.viewModelScope
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Onboard
-import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
+import com.tapbi.spark.basejetpackcompose.navigation.utils.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow

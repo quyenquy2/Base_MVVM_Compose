@@ -1,4 +1,4 @@
-package com.tapbi.spark.basejetpackcompose.navigation
+package com.tapbi.spark.basejetpackcompose.navigation.utils
 
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow

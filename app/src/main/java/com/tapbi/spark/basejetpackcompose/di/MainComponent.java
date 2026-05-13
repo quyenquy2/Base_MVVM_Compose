@@ -5,9 +5,9 @@ import android.content.Context;
 
 import androidx.navigation.NavController;
 
-import com.tapbi.spark.basejetpackcompose.navigation.InternalNavigation;
-import com.tapbi.spark.basejetpackcompose.navigation.RouteNavigation;
-import com.tapbi.spark.basejetpackcompose.navigation.ScreenRoute;
+import com.tapbi.spark.basejetpackcompose.navigation.utils.InternalNavigation;
+import com.tapbi.spark.basejetpackcompose.navigation.utils.RouteNavigation;
+import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute;
 import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeViewModel;
 import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageViewModel;
 import com.tapbi.spark.basejetpackcompose.ui.main.onboard.OnboardViewModel;
@@ -17,7 +17,6 @@ import javax.inject.Singleton;
 
 import dagger.BindsInstance;
 import dagger.Component;
-import dagger.hilt.android.qualifiers.ApplicationContext;
 
 @Singleton
 @Component(

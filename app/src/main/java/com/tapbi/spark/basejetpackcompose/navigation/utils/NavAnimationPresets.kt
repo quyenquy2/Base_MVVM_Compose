@@ -1,4 +1,4 @@
-package com.tapbi.spark.basejetpackcompose.navigation
+package com.tapbi.spark.basejetpackcompose.navigation.utils
 
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.EnterTransition

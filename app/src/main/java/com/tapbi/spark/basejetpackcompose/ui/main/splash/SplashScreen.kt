@@ -11,6 +11,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
+import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import kotlinx.coroutines.delay
 
 @Composable
@@ -29,7 +30,7 @@ fun UpdateUI() {
             .fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
-        val composition by rememberLottieComposition(LottieCompositionSpec.Asset("splash.json"))
+        val composition by rememberLottieComposition(LottieCompositionSpec.Asset(AppTheme.assetsData.splash))
         LottieAnimation(
             composition = composition
         )
