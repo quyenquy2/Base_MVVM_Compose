@@ -113,6 +113,7 @@ class MainActivity : BaseActivity<MainViewModel>() {
                             else -> {}
                         }
                     }
+                viewModel.updatePremium(isPro)
             }
 
             val themeType =
