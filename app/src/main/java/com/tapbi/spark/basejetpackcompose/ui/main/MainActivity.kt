@@ -1,6 +1,7 @@
 package com.tapbi.spark.basejetpackcompose.ui.main
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -23,6 +24,7 @@ import com.tapbi.spark.basejetpackcompose.navigation.Navigation
 import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
+import com.tapbi.spark.ui_common_sdk.extension.OnLifecycleOwnerChanged
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.ThemeType
 import kotlinx.coroutines.flow.collectLatest
@@ -60,8 +62,9 @@ class MainActivity : BaseActivity<MainViewModel>() {
                     .navTransaction
                     .flowWithLifecycle(
                         lifecycle,
-                        Lifecycle.State.RESUMED,
-                    ).takeWhile {
+                        Lifecycle.State.STARTED,
+                    )
+                    .takeWhile {
                         component
                             .routeNavigation()
                             .getScreenRoute() == ScreenRoute.HOME

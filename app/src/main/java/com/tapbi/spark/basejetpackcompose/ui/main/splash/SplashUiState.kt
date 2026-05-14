@@ -4,9 +4,10 @@ import com.ironman.spark.billing.BillingManager
 
 
 data class SplashUiState(
-    val timeAnimation: Long = 2000L,
     val isPremium: Boolean = BillingManager.isPremium,
+    val initConsentStarted: Boolean = false,
     val nextScreen: Boolean = false,
+    val adInitRequestId: Long = 0L,
     val startTime: Long
 ) {
     companion object {

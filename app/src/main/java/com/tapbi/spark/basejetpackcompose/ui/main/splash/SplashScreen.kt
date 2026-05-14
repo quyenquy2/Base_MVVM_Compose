@@ -1,5 +1,6 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.splash
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,27 +20,47 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
+import com.tapbi.spark.ads_sdk.showAdsOpen
 import com.tapbi.spark.basejetpackcompose.R
+import com.tapbi.spark.basejetpackcompose.extension.initAdAndLoadAds
 import com.tapbi.spark.basejetpackcompose.ui.main.MainActivity
 import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
 import com.tapbi.spark.ui_common_sdk.extension.OnLifecycleOwnerChanged
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_5
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x5
-import timber.log.Timber
 
+@SuppressLint("ContextCastToActivity")
 @Composable
 fun SplashScreen(splashViewModel: SplashViewModel, isPro: Boolean) {
-    val uiState = splashViewModel.uiState.collectAsStateWithLifecycle().value
-    val context = LocalContext.current
-    val activity = context as? MainActivity
-    LaunchedEffect(Unit) {
-        splashViewModel.initConsent(isPro, activity)
+    val uiState by splashViewModel.uiState.collectAsStateWithLifecycle()
+    val latestActivity = LocalContext.current as? MainActivity
+
+    LaunchedEffect(uiState.adInitRequestId) {
+        if (uiState.adInitRequestId == 0L) return@LaunchedEffect
+        val act = latestActivity ?: return@LaunchedEffect
+        if (act.isFinishing || act.isDestroyed) return@LaunchedEffect
+        act.initAdAndLoadAds(
+            nextScreen = { splashViewModel.onSplashAdFlowReadyToContinue() },
+            loadAdsOpen = {
+                if (!act.isFinishing && !act.isDestroyed) {
+                    showAdsOpen(act) {
+                        splashViewModel.onSplashAdFlowReadyToContinue()
+                    }
+                }
+            },
+        )
     }
+
     UpdateUI(uiState)
-    OnLifecycleOwnerChanged(onResume = {
-        splashViewModel.nextScreen()
-    })
+    OnLifecycleOwnerChanged(
+        onCreate = {
+            splashViewModel.initConsent(isPro)
+        },
+        onResume = {
+            splashViewModel.nextScreen()
+        },
+    )
 }
 
 @Composable
@@ -56,7 +77,7 @@ fun UpdateUI(uiState: SplashUiState) {
             modifier = Modifier.align(Alignment.Center)
         )
         ShowLoading(
-            uiState,
+            uiState.isPremium,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = grid_x5)
@@ -65,9 +86,8 @@ fun UpdateUI(uiState: SplashUiState) {
 }
 
 @Composable
-fun ShowLoading(uiState: SplashUiState, modifier: Modifier = Modifier) {
-    if (!uiState.isPremium) {
-        Timber.e("HaiPd ShowLoading: ")
+fun ShowLoading(showLoading: Boolean, modifier: Modifier = Modifier) {
+    if (!showLoading) {
         Column(
             modifier = modifier,
             horizontalAlignment = Alignment.CenterHorizontally,
