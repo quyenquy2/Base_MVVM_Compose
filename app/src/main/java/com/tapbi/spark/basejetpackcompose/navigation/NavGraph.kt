@@ -23,7 +23,7 @@ fun Navigation(
     navController: NavHostController,
     isPro: Boolean
 ) {
-    NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
+    NavHost(navController, startDestination = NavigationScreen.LanguageScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
             val viewModel: SplashViewModel =
                 viewModel {

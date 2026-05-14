@@ -1,9 +1,10 @@
-package com.tapbi.spark.ads_sdk
+package com.tapbi.spark.ads_sdk.feature
 
 import androidx.appcompat.app.AppCompatActivity
 import com.ironman.spark.billing.BillingManager
 import com.ironman.trueads.common.Common
 import com.ironman.trueads.multiads.MultiAdsControl
+import com.tapbi.spark.ads_sdk.R
 
 fun autoLoadsAds(activity: AppCompatActivity) {
     if (BillingManager.isPremium) return

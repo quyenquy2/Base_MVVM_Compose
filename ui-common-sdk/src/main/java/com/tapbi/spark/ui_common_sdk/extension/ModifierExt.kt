@@ -1,69 +1,62 @@
 package com.tapbi.spark.ui_common_sdk.extension
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
-import com.google.accompanist.placeholder.PlaceholderHighlight
-import com.google.accompanist.placeholder.material.placeholder
-import com.google.accompanist.placeholder.material.shimmer
-import com.tapbi.spark.ui_common_sdk.components.ContentState
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
-import com.tapbi.spark.ui_common_sdk.foundation.grid_x1_5
+import com.tapbi.spark.ui_common_sdk.foundation.ShapeApp
 
 fun Modifier.shimmerPlaceholder(
-    shape: Shape = RoundedCornerShape(grid_x1_5)
+    shape: Shape = ShapeApp.medium
 ): Modifier = composed {
-    val transition = rememberInfiniteTransition(label = "")
 
-    val translateAnim = transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1000f,
+    var size by remember {
+        mutableStateOf(IntSize.Zero)
+    }
+
+    val transition = rememberInfiniteTransition(label = "shimmer")
+
+    val translateAnim by transition.animateFloat(
+        initialValue = -2 * size.width.toFloat(),
+        targetValue = 2 * size.width.toFloat(),
         animationSpec = infiniteRepeatable(
             animation = tween(
                 durationMillis = 1200,
                 easing = LinearEasing
             )
         ),
-        label = ""
+        label = "shimmerAnim"
     )
 
     val brush = Brush.linearGradient(
         colors = listOf(
-            AppTheme.color.colorWhite,
-            AppTheme.color.colorFFD755
+            AppTheme.color.colorWhite.copy(alpha = 0.5f),
+            AppTheme.color.colorFFD755,
+            AppTheme.color.colorWhite.copy(alpha = 0.5f),
         ),
-        start = Offset.Zero,
-        end = Offset(translateAnim.value, translateAnim.value)
+        start = Offset(translateAnim, 0f),
+        end = Offset(
+            translateAnim + size.width.toFloat(),
+            size.height.toFloat()
+        )
     )
 
-    this
-        .clip(shape)
-        .background(brush)
+    background(brush, shape)
+        .onSizeChanged {
+            size = it
+        }
 }
-
-@Composable
-fun Modifier.shimmerPlaceholder(
-    state: ContentState,
-    shape: Shape? = null,
-) = this
-    .placeholder(
-        state.isLoading,
-        shape = shape,
-        highlight = PlaceholderHighlight.shimmer(),
-        placeholderFadeTransitionSpec = { tween(300) },
-        contentFadeTransitionSpec = { tween(300) },
-    )
-    .animateContentSize()
-

@@ -21,9 +21,9 @@ import androidx.compose.material3.Shapes
 
 
 object ShapeApp {
-    val small = RoundedCornerShape(percent = 50)
+    val small = RoundedCornerShape(grid_x0)
     val medium = RoundedCornerShape(grid_x2_5)
-    val large = RoundedCornerShape(grid_x0)
+    val large = RoundedCornerShape(percent = 50)
 
     val materialShapes =
         Shapes(

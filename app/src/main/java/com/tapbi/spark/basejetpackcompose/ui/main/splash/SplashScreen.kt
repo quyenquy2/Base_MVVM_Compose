@@ -20,7 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
-import com.tapbi.spark.ads_sdk.showAdsOpen
+import com.tapbi.spark.ads_sdk.feature.showAdsOpen
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.extension.initAdAndLoadAds
 import com.tapbi.spark.basejetpackcompose.ui.main.MainActivity

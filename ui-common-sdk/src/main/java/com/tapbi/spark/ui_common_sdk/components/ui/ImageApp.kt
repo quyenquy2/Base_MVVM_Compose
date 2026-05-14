@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import coil.compose.AsyncImagePainter
@@ -21,6 +22,7 @@ import com.tapbi.spark.ui_common_sdk.foundation.ColorDefinition
 fun ImageData(
     modifier: Modifier = Modifier,
     data: Any,
+    contentScale: ContentScale = ContentScale.Crop,
     @DrawableRes defaultImage: Int? = null,
     contentDescription: String = "",
 ) {
@@ -58,6 +60,7 @@ fun ImageData(
                             Modifier
                                 .fillMaxSize(),
                         painter = painterResource(id = defaultImage),
+                        contentScale = contentScale,
                         contentDescription = contentDescription,
                     )
                 } ?: Box(
@@ -73,6 +76,7 @@ fun ImageData(
                         Modifier
                             .fillMaxSize(),
                     painter = painter,
+                    contentScale = contentScale,
                     contentDescription = contentDescription,
                 )
             }

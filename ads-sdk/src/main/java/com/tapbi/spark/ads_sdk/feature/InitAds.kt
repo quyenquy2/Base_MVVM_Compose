@@ -1,4 +1,4 @@
-package com.tapbi.spark.ads_sdk
+package com.tapbi.spark.ads_sdk.feature
 
 import android.app.Activity
 import android.app.Application
@@ -15,6 +15,8 @@ import com.ironman.trueads.common.Common.getListHashDeviceTapbi
 import com.ironman.trueads.common.RemoteConfigControl.initRemoteConfig
 import com.ironman.trueads.multiads.InitMultiAdsListener
 import com.ironman.trueads.multiads.MultiAdsControl
+import com.tapbi.spark.ads_sdk.BuildConfig
+import com.tapbi.spark.ads_sdk.R
 
 private fun initAds(activity: Activity, listener: InitMultiAdsListener?, application: Application) {
     delayShowTime = 600L

@@ -2,7 +2,7 @@ package com.tapbi.spark.basejetpackcompose.manager
 
 import android.content.Context
 import androidx.startup.Initializer
-import com.tapbi.spark.ads_sdk.initRemoteConfig
+import com.tapbi.spark.ads_sdk.feature.initRemoteConfig
 
 class RemoteConfigInitializer : Initializer<Unit> {
 
