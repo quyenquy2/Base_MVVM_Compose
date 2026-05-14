@@ -59,4 +59,8 @@ class LanguageViewModel @Inject constructor(
         onboardingNavigator.finishApp()
     }
 
+    internal fun updatePremium(isPremium: Boolean) {
+        _uiState.update { it.copy(isPremium = isPremium) }
+    }
+
 }

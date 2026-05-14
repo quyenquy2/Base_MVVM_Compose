@@ -293,3 +293,7 @@
     public static final android.os.Parcelable$Creator *;
 }
 -keepnames class * implements java.io.Serializable
+
+-keepclassmembers class * {
+    @androidx.compose.runtime.Composable *;
+}

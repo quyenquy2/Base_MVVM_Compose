@@ -107,12 +107,12 @@ fun showAdsNative(
     frameLayoutAds: TemplateViewMultiAds,
     idAdmob: Int,
     idApplovin: Int,
-    appCompatActivity: AppCompatActivity,
+    appCompatActivity: AppCompatActivity?,
     isMedia: Boolean = true,
     custom: Boolean = true,
     customNative: ((String?) -> Unit)? = null
 ) {
-    if (BillingManager.isPremium) {
+    if (BillingManager.isPremium || appCompatActivity == null) {
         frameLayoutAds.visibility = View.GONE
         return
     }

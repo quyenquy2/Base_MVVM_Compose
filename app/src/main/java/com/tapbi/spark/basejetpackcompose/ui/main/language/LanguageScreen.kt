@@ -1,7 +1,6 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.language
 
-import android.app.Activity
-import android.view.LayoutInflater
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -17,14 +16,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.tapbi.spark.ads_sdk.screen.ViewAdsNativeLanguageScreen
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Language
 import com.tapbi.spark.basejetpackcompose.common.models.ListLanguage
@@ -41,12 +41,15 @@ import com.tapbi.spark.ui_common_sdk.foundation.grid_x2_25
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x3_75
 
 @Composable
-fun LanguageScreen(viewModel: LanguageViewModel) {
+fun LanguageScreen(viewModel: LanguageViewModel, isPro: Boolean) {
     val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
     val context = LocalContext.current
-    val activity = context as? Activity
-
+    val activity = context as? AppCompatActivity
+    LaunchedEffect(isPro) {
+        viewModel.updatePremium(isPro)
+    }
     BodyView(
+        activity,
         uiState = uiState,
         onUpdateSelectedLocale = viewModel::updateSelectedLocale,
         onBackClick = viewModel::finishApp,
@@ -60,6 +63,7 @@ fun LanguageScreen(viewModel: LanguageViewModel) {
 
 @Composable
 private fun BodyView(
+    activity: AppCompatActivity?,
     uiState: LanguageUiState,
     onUpdateSelectedLocale: (local: String, pos: Int) -> Unit = { _, _ -> },
     onBackClick: () -> Unit = {},
@@ -86,7 +90,7 @@ private fun BodyView(
                 onUpdateSelectedLocale(code, pos)
             }
         )
-
+        ViewAdsNativeLanguageScreen(uiState.isPremium, activity)
     }
 }
 
@@ -157,10 +161,8 @@ private fun LanguageItem(
 }
 
 
-
-
 @Preview(showBackground = true)
 @Composable
 private fun Preview() {
-    BodyView(LanguageUiState.EMPTY)
+    BodyView(null, LanguageUiState.EMPTY)
 }

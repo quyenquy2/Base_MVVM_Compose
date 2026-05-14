@@ -61,6 +61,7 @@ startupRuntime = "1.2.0"
 #PREFERENCES
 datastore-preferences = "1.2.1"
 composeMaterial3 = "1.6.1"
+runtime = "1.11.1"
 
 
 
@@ -154,6 +155,7 @@ androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit
 androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 androidx-startup-runtime = { group = "androidx.startup", name = "startup-runtime", version.ref = "startupRuntime" }
 androidx-compose-material3 = { group = "androidx.wear.compose", name = "compose-material3", version.ref = "composeMaterial3" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 
 [plugins]
 #ANDROID

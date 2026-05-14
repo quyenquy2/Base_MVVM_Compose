@@ -50,7 +50,7 @@ fun Navigation(
                     component.languageViewModel()
                 }
 
-            LanguageScreen(viewModel)
+            LanguageScreen(viewModel,isPro)
         }
         animatedComposable(
             NavigationScreen.HomeScreen.route,
