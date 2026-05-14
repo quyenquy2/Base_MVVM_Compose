@@ -5,5 +5,4 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="60dp"
-    app:gnt_template_type="@layout/gnt_admob_native_layout_no_media_2"
-    app:layout_constraintBottom_toBottomOf="parent" />
+    app:gnt_template_type="@layout/gnt_admob_native_layout_no_media_2" />

@@ -5,12 +5,14 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.viewinterop.AndroidView
+import com.google.android.ads.nativetemplates.AdsFrameLayout
 import com.google.android.ads.nativetemplates.TemplateViewMultiAds
 import com.tapbi.spark.ads_sdk.R
+import com.tapbi.spark.ads_sdk.feature.showAdsBanner
 import com.tapbi.spark.ads_sdk.feature.showAdsNative
 
 @Composable
-fun ViewAdsNative(
+internal fun ViewAdsNative(
     idAdmob: Int,
     idApplovin: Int,
     appCompatActivity: AppCompatActivity?,
@@ -38,6 +40,35 @@ fun ViewAdsNative(
                     idApplovin = idApplovin,
                     appCompatActivity
                 )
+            }
+            adsView
+        }
+    )
+}
+
+@Composable
+internal fun ViewAdsBanner(
+    idAdmob: String,
+    idApplovin: String,
+    appCompatActivity: AppCompatActivity?,
+    modifier: Modifier = Modifier,
+    layout: Int = R.layout.layout_ads_banner
+) {
+    AndroidView(
+        modifier = modifier,
+        factory = { context ->
+            val adsView: AdsFrameLayout = LayoutInflater.from(context)
+                .inflate(
+                    layout,
+                    null,
+                    false
+                ) as AdsFrameLayout
+
+            adsView.apply {
+                showAdsBanner(adsView,
+                    idAdmob,
+                    idApplovin,
+                    appCompatActivity)
             }
             adsView
         }

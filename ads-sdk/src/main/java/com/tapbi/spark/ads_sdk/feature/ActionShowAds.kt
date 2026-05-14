@@ -174,10 +174,10 @@ fun showAdsBanner(
     bannerContainer: FrameLayout,
     unitIdAdmob: String,
     unitIdApplovin: String,
-    appCompatActivity: AppCompatActivity,
+    appCompatActivity: AppCompatActivity?,
     checkCollapsibleBanner: Boolean = Common.enableAdsBannerCollapsible()
 ) {
-    if (BillingManager.isPremium) {
+    if (BillingManager.isPremium || appCompatActivity == null) {
         runCatching {
             bannerContainer.visibility = View.GONE
             MultiAdsControl.releaseBanner()
