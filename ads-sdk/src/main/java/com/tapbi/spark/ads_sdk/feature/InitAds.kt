@@ -89,3 +89,11 @@ fun loadAdsManual(applicationContext: Application) {
 fun initRemoteConfig(context: Context) {
     initRemoteConfig(context, null)
 }
+
+fun enableAutoRefresh(value: Boolean){
+    enableAutoRefresh = value
+}
+
+ fun enableShowOpenForeground(enable: Boolean,context: Application) {
+    MultiAdsControl.enableShowAdsOpenForeground(context, enable)
+}

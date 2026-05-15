@@ -7,9 +7,8 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
-import com.ironman.spark.billing.BillingManager
 import com.ironman.spark.billing.PremiumLiveData
-import com.ironman.trueads.multiads.MultiAdsControl
+import com.tapbi.spark.ads_sdk.feature.BillingAppManager
 import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
@@ -51,16 +50,11 @@ abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     abstract fun setupView(savedInstanceState: Bundle?)
 
     private fun initBilling() {
-        BillingManager.hasPlayStore(this)
-        BillingManager.setupBillingClient()
-        lifecycle.addObserver(BillingManager)
+        BillingAppManager.init(this)
+        BillingAppManager.setUpBilling(App.instance, lifecycle)
     }
 
     open fun updateWhenBecomePro(isPro: Boolean) {
-    }
-
-    open fun enableShowOpenForeground(enable: Boolean) {
-        MultiAdsControl.enableShowAdsOpenForeground(App.instance, enable)
     }
 
 }

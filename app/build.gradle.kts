@@ -144,15 +144,5 @@ dependencies {
     implementation(project(":ui-common-sdk"))
     implementation(project(":ads-sdk"))
 
-    // Ads
-    implementation(libs.controladstrue)
-    implementation(libs.play.services.ads)
-    implementation(libs.applovin.sdk)
-
-    /*Billing*/
-    implementation(libs.billing)
-    implementation(libs.threetenabp)
-    implementation(libs.preference.ktx)
-    implementation(libs.gson)
 
 }

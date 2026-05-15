@@ -3,6 +3,7 @@ package com.tapbi.spark.basejetpackcompose
 import android.content.res.Configuration
 import androidx.multidex.MultiDexApplication
 import com.ironman.spark.billing.BillingManager
+import com.tapbi.spark.ads_sdk.feature.BillingAppManager
 import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.data.local.SharedPreferenceHelper
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
@@ -22,13 +23,7 @@ class App : MultiDexApplication() {
         instance = this
         initLog()
         initLanguage()
-        BillingManager.init(
-            this,
-            null,
-            listOf( getString(R.string.purchase_pro_id_permanently)),
-            listOf(*resources.getStringArray(R.array.subscription_list)),
-            "REMOVE_ADS"
-        )
+        BillingAppManager.initResource(this)
     }
 
     private fun initLanguage() {

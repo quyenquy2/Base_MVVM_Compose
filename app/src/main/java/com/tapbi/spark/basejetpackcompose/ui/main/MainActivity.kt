@@ -18,7 +18,9 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.ironman.spark.billing.BillingManager
-import com.ironman.trueads.admob.ControlAds.enableAutoRefresh
+import com.tapbi.spark.ads_sdk.feature.enableAutoRefresh
+import com.tapbi.spark.ads_sdk.feature.enableShowOpenForeground
+import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.di.MainComponent
 import com.tapbi.spark.basejetpackcompose.extension.initAdAndLoadAds
@@ -164,7 +166,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
                 viewModel.updateWhenPurchased(true)
             }
         }
-        enableShowOpenForeground(!isPro)
+        enableShowOpenForeground(!isPro, App.instance)
         if (!isPro) {
             val currentRoute = navController.currentBackStackEntry?.destination?.route
             if (currentRoute != NavigationScreen.PremiumScreen.route) {
@@ -172,7 +174,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
                 viewModel.updateWhenPurchased(false)
             }
         } else {
-            enableAutoRefresh = false
+            enableAutoRefresh(false)
         }
     }
 
