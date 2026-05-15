@@ -55,7 +55,7 @@ fun OnboardScreen(viewModel: OnboardViewModel, isPro: Boolean) {
     val latestActivity = LocalContext.current as? MainActivity
     val listOnBoard = uiState.data
     UpdateUi(listOnBoard) {
-        viewModel.showAdsReward(isPro, latestActivity)
+        viewModel.showAdsInter(isPro, latestActivity)
     }
     OnLifecycleOwnerChanged(
         onResume = {

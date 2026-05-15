@@ -2,6 +2,7 @@ package com.tapbi.spark.basejetpackcompose.ui.main.onboard
 
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.viewModelScope
+import com.tapbi.spark.ads_sdk.screen.showAdsInterFinishOnboard
 import com.tapbi.spark.ads_sdk.screen.showAdsRewardFinishOnboard
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Onboard
@@ -48,6 +49,11 @@ class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavi
             onOnboardAdFlowReadyToContinue()
         })
 
+    }
+
+    internal fun showAdsInter(isPro: Boolean, appCompatActivity: AppCompatActivity?) {
+        splashNavigator.openHomeFromOnboard()
+        showAdsInterFinishOnboard(isPro, appCompatActivity)
     }
 
     internal fun onOnboardAdFlowReadyToContinue() {
