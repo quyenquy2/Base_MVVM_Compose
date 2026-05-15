@@ -11,6 +11,7 @@ import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute;
 import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeViewModel;
 import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageViewModel;
 import com.tapbi.spark.basejetpackcompose.ui.main.onboard.OnboardViewModel;
+import com.tapbi.spark.basejetpackcompose.ui.main.premium.PremiumViewModel;
 import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashViewModel;
 
 import javax.inject.Singleton;
@@ -60,4 +61,6 @@ public interface MainComponent {
     OnboardViewModel onboardViewModel();
 
     SplashViewModel splashViewModel();
+
+    PremiumViewModel premiumViewModel();
 }

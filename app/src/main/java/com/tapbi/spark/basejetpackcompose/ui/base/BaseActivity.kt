@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
 import com.ironman.spark.billing.BillingManager
 import com.ironman.spark.billing.PremiumLiveData
+import com.ironman.trueads.multiads.MultiAdsControl
 import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
@@ -17,7 +18,7 @@ abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     lateinit var viewModel: VM
     var isPro = false
     abstract fun getViewModel(): Class<VM>
-
+    abstract fun setupData()
     override fun onCreate(savedInstanceState: Bundle?) {
         LocaleUtils.applyLocale(this)
         super.onCreate(savedInstanceState)
@@ -39,6 +40,7 @@ abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
         )
         setupView(savedInstanceState)
+        setupData()
     }
 
     override fun attachBaseContext(newBase: Context) {
@@ -55,6 +57,10 @@ abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     }
 
     open fun updateWhenBecomePro(isPro: Boolean) {
+    }
+
+    open fun enableShowOpenForeground(enable: Boolean) {
+        MultiAdsControl.enableShowAdsOpenForeground(App.instance, enable)
     }
 
 }

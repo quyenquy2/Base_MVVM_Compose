@@ -7,4 +7,5 @@ sealed class NavigationScreen(
     data object LanguageScreen : NavigationScreen("LanguageScreen")
     data object OnboardScreen : NavigationScreen("OnboardScreen")
     data object HomeScreen : NavigationScreen("HomeScreen")
+    data object PremiumScreen : NavigationScreen("PremiumScreen")
 }

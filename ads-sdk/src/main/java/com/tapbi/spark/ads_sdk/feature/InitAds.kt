@@ -17,6 +17,7 @@ import com.ironman.trueads.multiads.InitMultiAdsListener
 import com.ironman.trueads.multiads.MultiAdsControl
 import com.tapbi.spark.ads_sdk.BuildConfig
 import com.tapbi.spark.ads_sdk.R
+import timber.log.Timber
 
 private fun initAds(activity: Activity, listener: InitMultiAdsListener?, application: Application) {
     delayShowTime = 600L
@@ -53,9 +54,10 @@ private fun initAds(activity: Activity, listener: InitMultiAdsListener?, applica
 fun initAdAndLoadAds(
     appCompatActivity: AppCompatActivity,
     application: Application,
-    nextScreen: () -> Unit,
-    loadAdsOpen: () -> Unit
+    nextScreen: (() -> Unit)? = null,
+    loadAdsOpen: (() -> Unit)? = null
 ) {
+    Timber.e("HaiPd initAdAndLoadAds: ")
     initAds(appCompatActivity, object : InitMultiAdsListener {
         override fun onInitAllAdsCompleted(
             networkAdsStateAll: Long,
@@ -63,13 +65,13 @@ fun initAdAndLoadAds(
         ) {
             autoLoadsAds(appCompatActivity)
             if (canNextScreen) {
-                nextScreen()
+                nextScreen?.invoke()
             }
         }
 
         override fun onLoadAdsOpen(networkAdsOpen: String?) {
             enableAutoRefresh = true
-            loadAdsOpen()
+            loadAdsOpen?.invoke()
             loadAdsManual(application)
         }
     }, application)

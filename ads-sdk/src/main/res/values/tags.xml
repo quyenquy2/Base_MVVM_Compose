@@ -2,6 +2,7 @@
 <resources>
     <!--tag ads-->
     <string name="tag_native_language" translatable="false">language</string>
+    <string name="tag_native_home" translatable="false">home</string>
 
     <string name="tag_banner_language" translatable="false">language</string>
 

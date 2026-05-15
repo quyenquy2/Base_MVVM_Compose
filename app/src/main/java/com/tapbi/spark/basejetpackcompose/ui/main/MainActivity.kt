@@ -1,14 +1,13 @@
 package com.tapbi.spark.basejetpackcompose.ui.main
 
 import android.os.Bundle
-import android.util.Log
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -18,20 +17,22 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import com.ironman.spark.billing.BillingManager
+import com.ironman.trueads.admob.ControlAds.enableAutoRefresh
+import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.di.MainComponent
+import com.tapbi.spark.basejetpackcompose.extension.initAdAndLoadAds
 import com.tapbi.spark.basejetpackcompose.extension.safeNavigate
 import com.tapbi.spark.basejetpackcompose.navigation.Navigation
 import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
-import com.tapbi.spark.ui_common_sdk.extension.OnLifecycleOwnerChanged
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.ThemeType
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.takeWhile
-import timber.log.Timber
 
-class MainActivity : BaseActivity<MainViewModel>() {
+class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingListener {
     private lateinit var navController: NavHostController
 
     override fun getViewModel(): Class<MainViewModel> {
@@ -109,8 +110,6 @@ class MainActivity : BaseActivity<MainViewModel>() {
                             is NavTransaction.FinishApp -> {
                                 finish()
                             }
-
-                            else -> {}
                         }
                     }
                 viewModel.updatePremium(isPro)
@@ -120,7 +119,7 @@ class MainActivity : BaseActivity<MainViewModel>() {
                 remember {
                     mutableStateOf(ThemeType.USER_DEFAULT)
                 }
-            val isPro by viewModel.isPro.collectAsStateWithLifecycle()
+            val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
             AppTheme(themeType = themeType.value) {
                 Scaffold(
                     containerColor = AppTheme.color.colorBackgroundWindow
@@ -130,11 +129,51 @@ class MainActivity : BaseActivity<MainViewModel>() {
                             .padding(innerPadding)
                             .fillMaxSize()
                     ) {
-                        Navigation(component, navController, isPro)
+                        Navigation(component, navController, uiState.isPro, uiState.onPurchased)
                     }
                 }
             }
         }
+    }
+
+    override fun setupData() {
+
+    }
+
+    override fun onUpdatePurchased(
+        isPro: Boolean,
+        needShowMessage: Boolean,
+        needReload: Boolean
+    ) {
+        runOnUiThread {
+            if (needShowMessage) {
+                var messageShow = getString(R.string.purchase_success)
+                if (!isPro) {
+                    messageShow = getString(R.string.pro_restore_failed)
+                }
+                Toast.makeText(
+                    this@MainActivity,
+                    messageShow,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+            if (needReload && isPro) {
+                viewModel.updateWhenPurchased(true)
+            }
+        }
+        enableShowOpenForeground(!isPro)
+        if (!isPro) {
+            initAdAndLoadAds()
+        } else {
+            enableAutoRefresh = false
+        }
+    }
+
+    override fun onUpdatePurchasedItem(
+        productId: String,
+        success: Boolean,
+        purchaseToken: String?
+    ) {
     }
 }
 

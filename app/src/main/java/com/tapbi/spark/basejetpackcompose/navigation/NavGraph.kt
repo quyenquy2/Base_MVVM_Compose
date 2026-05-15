@@ -14,6 +14,8 @@ import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageScreen
 import com.tapbi.spark.basejetpackcompose.ui.main.language.LanguageViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.onboard.OnboardScreen
 import com.tapbi.spark.basejetpackcompose.ui.main.onboard.OnboardViewModel
+import com.tapbi.spark.basejetpackcompose.ui.main.premium.PremiumScreen
+import com.tapbi.spark.basejetpackcompose.ui.main.premium.PremiumViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashScreen
 import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashViewModel
 
@@ -21,7 +23,8 @@ import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashViewModel
 fun Navigation(
     component: MainComponent,
     navController: NavHostController,
-    isPro: Boolean
+    isPro: Boolean,
+    onPurchased: Boolean
 ) {
     NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
@@ -29,7 +32,7 @@ fun Navigation(
                 viewModel {
                     component.splashViewModel()
                 }
-            SplashScreen(viewModel,isPro)
+            SplashScreen(viewModel, isPro)
         }
         animatedComposable(
             NavigationScreen.OnboardScreen.route,
@@ -39,7 +42,7 @@ fun Navigation(
                 viewModel {
                     component.onboardViewModel()
                 }
-            OnboardScreen(viewModel,isPro)
+            OnboardScreen(viewModel, isPro)
         }
         animatedComposable(
             NavigationScreen.LanguageScreen.route,
@@ -50,7 +53,7 @@ fun Navigation(
                     component.languageViewModel()
                 }
 
-            LanguageScreen(viewModel,isPro)
+            LanguageScreen(viewModel, isPro)
         }
         animatedComposable(
             NavigationScreen.HomeScreen.route,
@@ -60,7 +63,17 @@ fun Navigation(
                 viewModel {
                     component.homeViewModel()
                 }
-            HomeScreen(viewModel)
+            HomeScreen(viewModel, isPro)
+        }
+        animatedComposable(
+            NavigationScreen.PremiumScreen.route,
+            animType = NavAnimType.Elevate
+        ) {
+            val viewModel: PremiumViewModel =
+                viewModel {
+                    component.premiumViewModel()
+                }
+            PremiumScreen(viewModel,onPurchased)
         }
     }
 }

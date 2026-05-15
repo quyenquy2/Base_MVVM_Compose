@@ -3,6 +3,7 @@ package com.tapbi.spark.basejetpackcompose.ui.main.splash
 import androidx.lifecycle.viewModelScope
 import com.ironman.spark.billing.BillingManager
 import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
+import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,7 +28,7 @@ class SplashViewModel @Inject constructor(
     }
 
     internal fun openLanguageFromSplash() {
-        splashNavigator.openLanguageFromSplash()
+        splashNavigator.navigateTo(NavigationScreen.HomeScreen.route)
     }
 
     internal fun initConsent(isPremium: Boolean) {
