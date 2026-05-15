@@ -43,10 +43,12 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
 
     override fun updateWhenBecomePro(isPro: Boolean) {
         super.updateWhenBecomePro(isPro)
+        Timber.e("HaiPd updateWhenBecomePro: $isPro")
         viewModel.updatePremium(isPro)
     }
 
     override fun setupView(savedInstanceState: Bundle?) {
+        viewModel.updatePremium(isPro)
         setContent {
             navController = rememberNavController()
             val context = LocalContext.current
@@ -114,7 +116,6 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
                             }
                         }
                     }
-                viewModel.updatePremium(isPro)
             }
 
             val themeType =
