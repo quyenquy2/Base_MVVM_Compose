@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 import javax.inject.Inject
 
 class HomeViewModel @Inject constructor(
@@ -41,7 +40,6 @@ class HomeViewModel @Inject constructor(
     }
 
     init {
-        Timber.e("HaiPd fetchData: ")
         fetchData()
     }
 }

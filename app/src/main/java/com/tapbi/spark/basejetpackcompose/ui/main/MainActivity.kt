@@ -32,6 +32,7 @@ import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.ThemeType
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.takeWhile
+import timber.log.Timber
 
 class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingListener {
     private lateinit var navController: NavHostController
@@ -167,6 +168,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
             val currentRoute = navController.currentBackStackEntry?.destination?.route
             if (currentRoute != NavigationScreen.PremiumScreen.route) {
                 initAdAndLoadAds()
+                viewModel.updateWhenPurchased(false)
             }
         } else {
             enableAutoRefresh = false

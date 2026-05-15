@@ -28,8 +28,11 @@ import timber.log.Timber
 
 @Composable
 fun PremiumScreen(viewModel: PremiumViewModel, onPurchased: Boolean) {
+    Timber.e("HaiPd PremiumScreen: ")
     LaunchedEffect(onPurchased) {
+        Timber.e("HaiPd PremiumScreen: 1")
         if (onPurchased) {
+            Timber.e("HaiPd PremiumScreen: 2")
             viewModel.popBackStack()
         }
     }

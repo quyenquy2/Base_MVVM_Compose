@@ -1,6 +1,5 @@
 package com.tapbi.spark.ads_sdk.feature
 
-import android.R.attr.name
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import com.applovin.mediation.MaxAd
@@ -109,7 +108,6 @@ fun showAdsNative(
     custom: Boolean = true,
     customNative: ((String?) -> Unit)? = null
 ) {
-    Timber.e("HaiPd showAdsNative: ${frameLayoutAds.tag}")
     val hashMapNative = Common.getMapIdAdmobApplovin(
         appCompatActivity, idAdmob, idApplovin
     )
