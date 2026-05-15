@@ -3,9 +3,6 @@ package com.tapbi.spark.basejetpackcompose.utils
 import timber.log.Timber
 
 class MyDebugTree : Timber.DebugTree() {
-    private var fileName: String? = null
-
-
     override fun createStackElementTag(element: StackTraceElement): String {
         return "${element.fileName}:${element.lineNumber}"
     }

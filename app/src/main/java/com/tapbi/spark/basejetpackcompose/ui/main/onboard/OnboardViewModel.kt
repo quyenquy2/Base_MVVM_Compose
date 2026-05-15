@@ -1,23 +1,26 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.onboard
 
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.viewModelScope
+import com.tapbi.spark.ads_sdk.screen.showAdsRewardFinishOnboard
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Onboard
 import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
-import kotlinx.coroutines.CoroutineExceptionHandler
+import com.tapbi.spark.ui_common_sdk.extension.showToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavigator) :
     BaseViewModel() {
-    val listOnboard = MutableStateFlow(listOf<Onboard>())
+    private val _uiState = MutableStateFlow(OnboardUiState.EMPTY)
+    val uiState = _uiState.asStateFlow()
     fun getOnboard() {
-        viewModelScope.launch(Dispatchers.IO + CoroutineExceptionHandler { _, _ ->
-            listOnboard.value = arrayListOf()
-        }) {
+        viewModelScope.launch(Dispatchers.IO) {
             val listOnBoard = listOf(
                 Onboard(
                     R.drawable.onboarding_image_1,
@@ -32,12 +35,30 @@ class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavi
                     R.string.flash_effect_on_incoming_call
                 )
             )
-            listOnboard.value = listOnBoard
+            _uiState.update { it.copy(data = listOnBoard) }
         }
     }
 
-    internal fun openLanguageFromSplash() {
-        splashNavigator.openHomeFromOnboard()
+    internal fun showAdsReward(isPro: Boolean, appCompatActivity: AppCompatActivity?) {
+        showAdsRewardFinishOnboard(isPro, appCompatActivity, onFail = {
+            appCompatActivity?.apply {
+                showToast(getString(R.string.no_internet_connection_found_ncheck_your_connection))
+            }
+        }, onComplete = {
+            onOnboardAdFlowReadyToContinue()
+        })
+
+    }
+
+    internal fun onOnboardAdFlowReadyToContinue() {
+        _uiState.update { it.copy(nextScreen = true) }
+    }
+
+    internal fun nextScreen() {
+        if (uiState.value.nextScreen) {
+            splashNavigator.openHomeFromOnboard()
+            _uiState.update { it.copy(nextScreen = false) }
+        }
     }
 
     init {

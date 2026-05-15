@@ -91,7 +91,7 @@ private fun BodyView(
                 onUpdateSelectedLocale(code, pos)
             }
         )
-        ViewAdsBannerLanguageScreen(uiState.isPremium, activity)
+        ViewAdsNativeLanguageScreen(uiState.isPremium, activity)
     }
 }
 

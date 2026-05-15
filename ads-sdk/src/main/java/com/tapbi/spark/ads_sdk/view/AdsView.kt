@@ -15,7 +15,7 @@ import com.tapbi.spark.ads_sdk.feature.showAdsNative
 internal fun ViewAdsNative(
     idAdmob: Int,
     idApplovin: Int,
-    appCompatActivity: AppCompatActivity?,
+    appCompatActivity: AppCompatActivity,
     modifier: Modifier = Modifier,
     tagAds: String = "",
     priorityAds: Int = 0,
@@ -50,8 +50,9 @@ internal fun ViewAdsNative(
 internal fun ViewAdsBanner(
     idAdmob: String,
     idApplovin: String,
-    appCompatActivity: AppCompatActivity?,
+    appCompatActivity: AppCompatActivity,
     modifier: Modifier = Modifier,
+    tagAds: String = "",
     layout: Int = R.layout.layout_ads_banner
 ) {
     AndroidView(
@@ -65,6 +66,7 @@ internal fun ViewAdsBanner(
                 ) as AdsFrameLayout
 
             adsView.apply {
+                tag = tagAds
                 showAdsBanner(adsView,
                     idAdmob,
                     idApplovin,

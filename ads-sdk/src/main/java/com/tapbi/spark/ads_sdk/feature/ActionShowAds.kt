@@ -1,13 +1,12 @@
 package com.tapbi.spark.ads_sdk.feature
 
-import android.view.View
+import android.R.attr.name
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import com.applovin.mediation.MaxAd
 import com.applovin.mediation.MaxReward
 import com.google.android.ads.nativetemplates.OnDecorationAds
 import com.google.android.ads.nativetemplates.TemplateViewMultiAds
-import com.ironman.spark.billing.BillingManager
 import com.ironman.trueads.common.Common
 import com.ironman.trueads.multiads.InterstitialAdsListener
 import com.ironman.trueads.multiads.MultiAdsControl
@@ -58,48 +57,46 @@ fun showAdsFull(
     nextAfterShowFail: (() -> Unit)? = null
 ) {
     Timber.e("HaiPd showAdsFull: $positionAdsName")
-    if (!BillingManager.isPremium) {
-        MultiAdsControl.showInterstitial(
-            appCompatActivity,
-            positionAdsName,
-            manualMode,
-            waitingShow,
-            showInterstitialAdsListener = object : InterstitialAdsListener {
-                override fun onAdRevenuePaid(ad: MaxAd) {
-                }
+    MultiAdsControl.showInterstitial(
+        appCompatActivity,
+        positionAdsName,
+        manualMode,
+        waitingShow,
+        showInterstitialAdsListener = object : InterstitialAdsListener {
+            override fun onAdRevenuePaid(ad: MaxAd) {
+            }
 
-                override fun onInterstitialAdsClicked(adsType: Int) {
+            override fun onInterstitialAdsClicked(adsType: Int) {
 
-                }
+            }
 
-                override fun onInterstitialAdsClose(adsType: Int) {
-                    nextAfterFullScreen?.invoke()
-                }
+            override fun onInterstitialAdsClose(adsType: Int) {
+                nextAfterFullScreen?.invoke()
+            }
 
-                override fun onInterstitialAdsLoadFailed(adsType: Int) {
+            override fun onInterstitialAdsLoadFailed(adsType: Int) {
 
-                }
+            }
 
-                override fun onInterstitialAdsLoaded(adsType: Int) {
+            override fun onInterstitialAdsLoaded(adsType: Int) {
 
-                }
+            }
 
-                override fun onInterstitialAdsNotShow(adsType: Int) {
-                    nextAfterShowFail?.invoke() ?: run { nextAfterFullScreen?.invoke() }
-                }
+            override fun onInterstitialAdsNotShow(adsType: Int) {
+                nextAfterShowFail?.invoke() ?: run { nextAfterFullScreen?.invoke() }
+            }
 
-                override fun onInterstitialAdsShowFailed(adsType: Int) {
-                    nextAfterShowFail?.invoke() ?: run { nextAfterFullScreen?.invoke() }
-                }
+            override fun onInterstitialAdsShowFailed(adsType: Int) {
+                nextAfterShowFail?.invoke() ?: run { nextAfterFullScreen?.invoke() }
+            }
 
-                override fun onInterstitialAdsShowFully(adsType: Int) {
+            override fun onInterstitialAdsShowFully(adsType: Int) {
 
-                }
+            }
 
-                override fun onPrepareShowInterstitialAds(adsType: Int) {
-                }
-            })
-    }
+            override fun onPrepareShowInterstitialAds(adsType: Int) {
+            }
+        })
 }
 
 
@@ -107,16 +104,12 @@ fun showAdsNative(
     frameLayoutAds: TemplateViewMultiAds,
     idAdmob: Int,
     idApplovin: Int,
-    appCompatActivity: AppCompatActivity?,
+    appCompatActivity: AppCompatActivity,
     isMedia: Boolean = true,
     custom: Boolean = true,
     customNative: ((String?) -> Unit)? = null
 ) {
-    if (BillingManager.isPremium || appCompatActivity == null) {
-        frameLayoutAds.visibility = View.GONE
-        return
-    }
-    frameLayoutAds.visibility = View.VISIBLE
+    Timber.e("HaiPd showAdsNative: ${frameLayoutAds.tag}")
     val hashMapNative = Common.getMapIdAdmobApplovin(
         appCompatActivity, idAdmob, idApplovin
     )
@@ -138,35 +131,57 @@ fun showAdsNative(
 }
 
 fun showAdsReward(
-    name: String,
+    tag: String,
     appCompatActivity: AppCompatActivity,
-    closeReward: () -> Unit,
-    nextAfterReward: () -> Unit,
-    onRewardShowFail: () -> Unit
+    onComplete: () -> Unit,
+    onFail: () -> Unit = {}
 ) {
+    Timber.e("HaiPd showAdsReward: $tag")
+
+    var rewarded = false
+    var closed = false
+    var handled = false
+
+    fun completeIfNeeded() {
+        if (rewarded && closed && !handled) {
+            handled = true
+            onComplete()
+        }
+    }
+
     MultiAdsControl.showReward(
-        appCompatActivity, name, object : RewardAdsListener {
-            override fun onRewardAdsShowFailed(adsType: Int) {
-                onRewardShowFail()
+        appCompatActivity,
+        tag,
+        object : RewardAdsListener {
+
+            override fun onAdsRewarded(
+                adsType: Int,
+                maxReward: MaxReward?,
+                rewardItem: Int
+            ) {
+                rewarded = true
+                completeIfNeeded()
             }
 
             override fun onRewardAdsClose(adsType: Int) {
-                closeReward()
+                closed = true
+                completeIfNeeded()
             }
 
-            override fun onAdRevenuePaid(ad: MaxAd) {
+            override fun onRewardAdsShowFailed(adsType: Int) {
+                if (!handled) {
+                    handled = true
+                    onFail()
+                }
             }
 
-            override fun onAdsRewarded(adsType: Int, maxReward: MaxReward?, rewardItem: Int) {
-                nextAfterReward()
-            }
+            override fun onAdRevenuePaid(ad: MaxAd) {}
 
-            override fun onPrepareShowRewardAds(adsType: Int) {
-            }
+            override fun onPrepareShowRewardAds(adsType: Int) {}
 
-            override fun onRewardAdsClicked(adsType: Int) {
-            }
-        })
+            override fun onRewardAdsClicked(adsType: Int) {}
+        }
+    )
 }
 
 
@@ -174,17 +189,10 @@ fun showAdsBanner(
     bannerContainer: FrameLayout,
     unitIdAdmob: String,
     unitIdApplovin: String,
-    appCompatActivity: AppCompatActivity?,
+    appCompatActivity: AppCompatActivity,
     checkCollapsibleBanner: Boolean = Common.enableAdsBannerCollapsible()
 ) {
-    if (BillingManager.isPremium || appCompatActivity == null) {
-        runCatching {
-            bannerContainer.visibility = View.GONE
-            MultiAdsControl.releaseBanner()
-        }
-        return
-    }
-    bannerContainer.visibility = View.VISIBLE
+    Timber.e("HaiPd showAdsBanner: ${bannerContainer.tag}")
     val hashMapBanner = HashMap<String, String>()
     hashMapBanner[Common.ADS_NET_WORK_ADMOB] = unitIdAdmob
     hashMapBanner[Common.ADS_NET_WORK_APPLOVIN] = unitIdApplovin

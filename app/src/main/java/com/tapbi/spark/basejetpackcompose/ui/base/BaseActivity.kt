@@ -12,18 +12,15 @@ import com.ironman.spark.billing.PremiumLiveData
 import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
-import com.tapbi.spark.basejetpackcompose.utils.ViewUtils
 
 abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     lateinit var viewModel: VM
-    var statusBarHeight = 0
     var isPro = false
     abstract fun getViewModel(): Class<VM>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         LocaleUtils.applyLocale(this)
         super.onCreate(savedInstanceState)
-        statusBarHeight = ViewUtils.getStatusBarHeight()
         viewModel = ViewModelProvider(this)[getViewModel()]
         initBilling()
         PremiumLiveData.get().observe(this) { aBoolean ->

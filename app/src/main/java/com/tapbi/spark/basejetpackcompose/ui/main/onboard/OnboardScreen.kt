@@ -1,5 +1,6 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.onboard
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,21 +17,24 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tapbi.spark.basejetpackcompose.R
+import com.tapbi.spark.basejetpackcompose.common.models.Onboard
+import com.tapbi.spark.basejetpackcompose.ui.main.MainActivity
+import com.tapbi.spark.ui_common_sdk.extension.OnLifecycleOwnerChanged
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x0_25
 import com.tapbi.spark.ui_common_sdk.foundation.grid_x1
@@ -42,11 +46,29 @@ import com.tapbi.spark.ui_common_sdk.foundation.grid_x3_75
 import kotlinx.coroutines.launch
 import mx.platacard.pagerindicator.PagerIndicator
 import mx.platacard.pagerindicator.PagerIndicatorOrientation
+import timber.log.Timber
+
+@SuppressLint("ContextCastToActivity")
+@Composable
+fun OnboardScreen(viewModel: OnboardViewModel, isPro: Boolean) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val latestActivity = LocalContext.current as? MainActivity
+    val listOnBoard = uiState.data
+    UpdateUi(listOnBoard) {
+        viewModel.showAdsReward(isPro, latestActivity)
+    }
+    OnLifecycleOwnerChanged(
+        onResume = {
+            viewModel.nextScreen()
+        },
+    )
+}
 
 @Composable
-fun OnboardScreen(viewModel: OnboardViewModel) {
-    val listOnBoard by viewModel.listOnboard.collectAsState()
-
+private fun UpdateUi(
+    listOnBoard: List<Onboard>,
+    onComplete: () -> Unit
+) {
     val pagerState = rememberPagerState(pageCount = { listOnBoard.size })
     val coroutineScope = rememberCoroutineScope()
 
@@ -92,7 +114,7 @@ fun OnboardScreen(viewModel: OnboardViewModel) {
                                 pagerState.animateScrollToPage(pagerState.currentPage + 1)
                             }
                         } else {
-                            viewModel.openLanguageFromSplash()
+                            onComplete()
                         }
                     }
                     .padding(horizontal = grid_x1_5, vertical = grid_x1),

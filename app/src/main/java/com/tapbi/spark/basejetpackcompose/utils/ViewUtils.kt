@@ -24,7 +24,6 @@ import androidx.recyclerview.widget.SimpleItemAnimator
 import com.google.android.material.bottomsheet.BottomSheetBehavior
 import com.google.android.material.bottomsheet.BottomSheetDialog
 
-object ViewUtils {
     fun disableAnimateRCV(recycler: RecyclerView) {
         recycler.animation = null
         (recycler.itemAnimator as SimpleItemAnimator).supportsChangeAnimations = false
@@ -162,4 +161,3 @@ object ViewUtils {
             context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         imm.showSoftInput(edt, InputMethodManager.SHOW_IMPLICIT)
     }
-}

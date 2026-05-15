@@ -23,7 +23,7 @@ fun Navigation(
     navController: NavHostController,
     isPro: Boolean
 ) {
-    NavHost(navController, startDestination = NavigationScreen.LanguageScreen.route) {
+    NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
             val viewModel: SplashViewModel =
                 viewModel {
@@ -39,7 +39,7 @@ fun Navigation(
                 viewModel {
                     component.onboardViewModel()
                 }
-            OnboardScreen(viewModel)
+            OnboardScreen(viewModel,isPro)
         }
         animatedComposable(
             NavigationScreen.LanguageScreen.route,

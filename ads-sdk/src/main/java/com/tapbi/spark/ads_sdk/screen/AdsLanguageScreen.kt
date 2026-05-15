@@ -11,7 +11,7 @@ import com.tapbi.spark.ads_sdk.view.ViewAdsNative
 
 @Composable
 fun ViewAdsNativeLanguageScreen(isPremium: Boolean, appCompatActivity: AppCompatActivity?) {
-    if (isPremium) return
+    if (isPremium || appCompatActivity == null) return
     ViewAdsNative(
         modifier = Modifier.fillMaxWidth(),
         appCompatActivity = appCompatActivity,
@@ -27,6 +27,7 @@ fun ViewAdsBannerLanguageScreen(isPremium: Boolean, appCompatActivity: AppCompat
     ViewAdsBanner(
         modifier = Modifier.fillMaxWidth(),
         appCompatActivity = appCompatActivity,
+        tagAds = stringResource(R.string.tag_banner_language),
         idAdmob = appCompatActivity.resources
             .getResourceEntryName(R.string.admob_banner_language),
         idApplovin = appCompatActivity.resources
