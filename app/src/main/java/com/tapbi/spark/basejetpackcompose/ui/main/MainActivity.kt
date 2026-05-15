@@ -24,6 +24,7 @@ import com.tapbi.spark.basejetpackcompose.di.MainComponent
 import com.tapbi.spark.basejetpackcompose.extension.initAdAndLoadAds
 import com.tapbi.spark.basejetpackcompose.extension.safeNavigate
 import com.tapbi.spark.basejetpackcompose.navigation.Navigation
+import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
@@ -163,7 +164,10 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
         }
         enableShowOpenForeground(!isPro)
         if (!isPro) {
-            initAdAndLoadAds()
+            val currentRoute = navController.currentBackStackEntry?.destination?.route
+            if (currentRoute != NavigationScreen.PremiumScreen.route) {
+                initAdAndLoadAds()
+            }
         } else {
             enableAutoRefresh = false
         }

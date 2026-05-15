@@ -26,7 +26,7 @@ fun Navigation(
     isPro: Boolean,
     onPurchased: Boolean
 ) {
-    NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
+    NavHost(navController, startDestination = NavigationScreen.PremiumScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
             val viewModel: SplashViewModel =
                 viewModel {

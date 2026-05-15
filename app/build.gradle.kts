@@ -149,4 +149,10 @@ dependencies {
     implementation(libs.play.services.ads)
     implementation(libs.applovin.sdk)
 
+    /*Billing*/
+    implementation(libs.billing)
+    implementation(libs.threetenabp)
+    implementation(libs.preference.ktx)
+    implementation(libs.gson)
+
 }
