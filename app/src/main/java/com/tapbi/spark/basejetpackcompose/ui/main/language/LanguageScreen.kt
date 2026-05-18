@@ -25,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tapbi.spark.ads_sdk.screen.ViewAdsBannerLanguageScreen
-import com.tapbi.spark.ads_sdk.screen.ViewAdsNativeLanguageScreen
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Language
 import com.tapbi.spark.basejetpackcompose.common.models.ListLanguage
@@ -91,7 +90,7 @@ private fun BodyView(
                 onUpdateSelectedLocale(code, pos)
             }
         )
-        ViewAdsNativeLanguageScreen(uiState.isPremium, activity)
+        ViewAdsBannerLanguageScreen(activity, uiState.isPremium)
     }
 }
 

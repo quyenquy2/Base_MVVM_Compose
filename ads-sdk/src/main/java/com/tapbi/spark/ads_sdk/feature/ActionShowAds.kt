@@ -1,16 +1,11 @@
 package com.tapbi.spark.ads_sdk.feature
 
-import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import com.applovin.mediation.MaxAd
 import com.applovin.mediation.MaxReward
-import com.google.android.ads.nativetemplates.OnDecorationAds
-import com.google.android.ads.nativetemplates.TemplateViewMultiAds
-import com.ironman.trueads.common.Common
 import com.ironman.trueads.multiads.InterstitialAdsListener
 import com.ironman.trueads.multiads.MultiAdsControl
 import com.ironman.trueads.multiads.RewardAdsListener
-import com.ironman.trueads.multiads.ShowBannerAdsListener
 import com.ironman.trueads.multiads.ShowOpenAdsListener
 import timber.log.Timber
 
@@ -98,36 +93,6 @@ fun showAdsFull(
         })
 }
 
-
-fun showAdsNative(
-    frameLayoutAds: TemplateViewMultiAds,
-    idAdmob: Int,
-    idApplovin: Int,
-    appCompatActivity: AppCompatActivity,
-    isMedia: Boolean = true,
-    custom: Boolean = true,
-    customNative: ((String?) -> Unit)? = null
-) {
-    val hashMapNative = Common.getMapIdAdmobApplovin(
-        appCompatActivity, idAdmob, idApplovin
-    )
-    MultiAdsControl.showNativeAd(
-        appCompatActivity,
-        hashMapNative,
-        frameLayoutAds,
-        isMedia,
-        null,
-        null,
-        object : OnDecorationAds {
-            override fun onDecoration(network: String?) {
-                if (custom) {
-                    customNative?.invoke(network)
-                }
-            }
-
-        })
-}
-
 fun showAdsReward(
     tag: String,
     appCompatActivity: AppCompatActivity,
@@ -178,55 +143,6 @@ fun showAdsReward(
             override fun onPrepareShowRewardAds(adsType: Int) {}
 
             override fun onRewardAdsClicked(adsType: Int) {}
-        }
-    )
-}
-
-
-fun showAdsBanner(
-    bannerContainer: FrameLayout,
-    unitIdAdmob: String,
-    unitIdApplovin: String,
-    appCompatActivity: AppCompatActivity,
-    checkCollapsibleBanner: Boolean = Common.enableAdsBannerCollapsible()
-) {
-    Timber.e("HaiPd showAdsBanner: ${bannerContainer.tag}")
-    val hashMapBanner = HashMap<String, String>()
-    hashMapBanner[Common.ADS_NET_WORK_ADMOB] = unitIdAdmob
-    hashMapBanner[Common.ADS_NET_WORK_APPLOVIN] = unitIdApplovin
-    MultiAdsControl.setupAdsBanner(
-        appCompatActivity,
-        bannerContainer,
-        hashMapBanner,
-        null,
-        false,
-        checkCollapsibleBanner,
-        object : ShowBannerAdsListener {
-            override fun onPrepareShowBannerAds(adsType: Int) {
-            }
-
-            override fun onLoadFailBannerAds(adsType: Int) {
-            }
-
-            override fun onLoadedBannerAds(adsType: Int) {
-            }
-
-            override fun onBannerAdsAppClose(adsType: Int) {
-            }
-
-            override fun onBannerAdsNotShow(adsType: Int) {
-            }
-
-            override fun onBannerAdsClicked(adsType: Int) {
-            }
-
-            override fun onAdRevenuePaid(
-                adsType: Int,
-                ad: MaxAd?
-            ) {
-
-            }
-
         }
     )
 }

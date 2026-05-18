@@ -1,6 +1,7 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.language
 
 import com.ironman.spark.billing.BillingManager
+import com.tapbi.spark.ads_sdk.feature.AdsUiState
 import com.tapbi.spark.basejetpackcompose.common.models.ListLanguage
 import com.tapbi.spark.ui_common_sdk.components.ContentState
 
@@ -9,7 +10,8 @@ data class LanguageUiState(
     val contentState: ContentState,
     val data: ListLanguage,
     val isPremium: Boolean = BillingManager.isPremium,
-    val selectedLocale: String
+    val selectedLocale: String,
+    val adsUiState: AdsUiState = AdsUiState(isPremium,0)
 ) {
     companion object {
         val EMPTY =
