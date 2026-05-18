@@ -25,6 +25,7 @@ fun BaseHeader(
     actionBack: () -> Unit,
     actionFinish: () -> Unit
 ) {
+    Timber.e("HaiPd BaseHeader: ")
     CenterAlignedTopAppBar(
         title = {
             NormalText(

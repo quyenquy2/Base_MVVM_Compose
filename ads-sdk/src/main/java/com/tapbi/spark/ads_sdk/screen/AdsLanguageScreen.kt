@@ -1,6 +1,7 @@
 package com.tapbi.spark.ads_sdk.screen
 
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -37,6 +38,26 @@ fun ViewAdsNativeLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiStat
             }
 
         })
+}
+
+@Composable
+fun ViewAdsNativeFullLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiState: AdsUiState) {
+    if (appCompatActivity == null) return
+    val nativeMap = remember(appCompatActivity) {
+        Common.getMapIdAdmobApplovin(
+            appCompatActivity,
+            R.array.admob_native_language,
+            R.array.applovin_native_language
+        )
+    }
+    NativeAdNoMediaCompose(
+        modifier = Modifier.fillMaxSize(),
+        showAds = !adsUiState.isPremium,
+        activity = appCompatActivity,
+        idNativeMap = nativeMap,
+        templateLayoutId = R.layout.admob_native_layout_full,
+        tag = stringResource(R.string.tag_native_language),
+        remoteConfigReloadKey = adsUiState.reloadKey)
 }
 
 @Composable

@@ -1,6 +1,8 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.language
 
+import android.app.Activity
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
@@ -57,6 +59,15 @@ class LanguageViewModel @Inject constructor(
 
     internal fun finishApp() {
         onboardingNavigator.finishApp()
+    }
+
+    internal fun applyLanguage(activity: Activity?){
+        if (uiState.value.selectedLocale.isNotEmpty()) {
+            activity?.let {
+                LocaleUtils.applyLocalInFirst(it, uiState.value.selectedLocale)
+                navigateToOnboarding()
+            }
+        }
     }
 
     internal fun updatePremium(isPremium: Boolean) {

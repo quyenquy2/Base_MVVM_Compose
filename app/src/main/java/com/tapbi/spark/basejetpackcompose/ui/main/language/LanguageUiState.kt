@@ -11,6 +11,7 @@ data class LanguageUiState(
     val data: ListLanguage,
     val isPremium: Boolean = BillingManager.isPremium,
     val selectedLocale: String,
+    val showAdsFull: Boolean = true,
     val adsUiState: AdsUiState = AdsUiState(isPremium,0)
 ) {
     companion object {

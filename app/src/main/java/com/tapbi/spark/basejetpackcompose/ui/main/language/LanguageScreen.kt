@@ -25,10 +25,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tapbi.spark.ads_sdk.screen.ViewAdsBannerLanguageScreen
+import com.tapbi.spark.ads_sdk.screen.ViewAdsNativeFullLanguageScreen
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Language
 import com.tapbi.spark.basejetpackcompose.common.models.ListLanguage
-import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 import com.tapbi.spark.ui_common_sdk.components.ContentState
 import com.tapbi.spark.ui_common_sdk.components.ui.BaseHeader
 import com.tapbi.spark.ui_common_sdk.components.ui.NormalText
@@ -48,37 +48,14 @@ fun LanguageScreen(viewModel: LanguageViewModel, isPro: Boolean) {
     LaunchedEffect(isPro) {
         viewModel.updatePremium(isPro)
     }
-    BodyView(
-        activity,
-        uiState = uiState,
-        onUpdateSelectedLocale = viewModel::updateSelectedLocale,
-        onBackClick = viewModel::finishApp,
-        onFinishClick = {
-            activity?.let {
-                LocaleUtils.applyLocalInFirst(it, uiState.selectedLocale)
-                viewModel.navigateToOnboarding()
-            }
-        })
-}
-
-@Composable
-private fun BodyView(
-    activity: AppCompatActivity?,
-    uiState: LanguageUiState,
-    onUpdateSelectedLocale: (local: String, pos: Int) -> Unit = { _, _ -> },
-    onBackClick: () -> Unit = {},
-    onFinishClick: () -> Unit = {},
-) {
     Column(modifier = Modifier.fillMaxSize()) {
         BaseHeader(
             title = stringResource(R.string.languages),
             AppTheme.drawable.icBack,
             AppTheme.drawable.icDone,
-            actionBack = onBackClick,
+            actionBack = viewModel::finishApp,
             actionFinish = {
-                if (uiState.selectedLocale.isNotEmpty()) {
-                    onFinishClick()
-                }
+                viewModel.applyLanguage(activity)
             }
         )
         Spacer(modifier = Modifier.size(grid_x1_5))
@@ -87,11 +64,12 @@ private fun BodyView(
             contentState = uiState.contentState,
             listLanguage = uiState.data,
             onLanguageSelected = { code, pos ->
-                onUpdateSelectedLocale(code, pos)
+                viewModel.updateSelectedLocale(code, pos)
             }
         )
         ViewAdsBannerLanguageScreen(activity, uiState.isPremium)
     }
+
 }
 
 @Composable
@@ -164,5 +142,4 @@ private fun LanguageItem(
 @Preview(showBackground = true)
 @Composable
 private fun Preview() {
-    BodyView(null, LanguageUiState.EMPTY)
 }
