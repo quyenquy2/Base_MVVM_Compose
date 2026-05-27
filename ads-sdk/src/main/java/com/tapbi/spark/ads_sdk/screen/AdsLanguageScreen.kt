@@ -13,7 +13,6 @@ import com.ironman.trueads.compose.BannerAdCompose
 import com.ironman.trueads.compose.NativeAdNoMediaCompose
 import com.tapbi.spark.ads_sdk.R
 import com.tapbi.spark.ads_sdk.feature.AdsUiState
-import timber.log.Timber
 
 @Composable
 fun ViewAdsNativeLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiState: AdsUiState) {
@@ -47,7 +46,6 @@ fun ViewAdsNativeFullLanguageScreen(
     closeAds: () -> Unit
 ) {
     if (appCompatActivity == null || !adsUiState.showAds) return
-    Timber.e("HaiPd ViewAdsNativeFullLanguageScreen: ${adsUiState.showAds}")
     val nativeMap = remember(appCompatActivity) {
         Common.getMapIdAdmobApplovin(
             appCompatActivity,
