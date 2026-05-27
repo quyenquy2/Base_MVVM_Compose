@@ -13,10 +13,11 @@ import com.ironman.trueads.compose.BannerAdCompose
 import com.ironman.trueads.compose.NativeAdNoMediaCompose
 import com.tapbi.spark.ads_sdk.R
 import com.tapbi.spark.ads_sdk.feature.AdsUiState
+import timber.log.Timber
 
 @Composable
 fun ViewAdsNativeLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiState: AdsUiState) {
-    if (appCompatActivity == null) return
+    if (appCompatActivity == null || !adsUiState.showAds) return
     val nativeMap = remember(appCompatActivity) {
         Common.getMapIdAdmobApplovin(
             appCompatActivity,
@@ -26,7 +27,6 @@ fun ViewAdsNativeLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiStat
     }
     NativeAdNoMediaCompose(
         modifier = Modifier.fillMaxWidth(),
-        showAds = !adsUiState.isPremium,
         activity = appCompatActivity,
         idNativeMap = nativeMap,
         templateLayoutId = R.layout.gnt_admob_native_layout_no_media_3,
@@ -41,8 +41,13 @@ fun ViewAdsNativeLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiStat
 }
 
 @Composable
-fun ViewAdsNativeFullLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiState: AdsUiState) {
-    if (appCompatActivity == null) return
+fun ViewAdsNativeFullLanguageScreen(
+    appCompatActivity: AppCompatActivity?,
+    adsUiState: AdsUiState,
+    closeAds: () -> Unit
+) {
+    if (appCompatActivity == null || !adsUiState.showAds) return
+    Timber.e("HaiPd ViewAdsNativeFullLanguageScreen: ${adsUiState.showAds}")
     val nativeMap = remember(appCompatActivity) {
         Common.getMapIdAdmobApplovin(
             appCompatActivity,
@@ -52,16 +57,19 @@ fun ViewAdsNativeFullLanguageScreen(appCompatActivity: AppCompatActivity?, adsUi
     }
     NativeAdNoMediaCompose(
         modifier = Modifier.fillMaxSize(),
-        showAds = !adsUiState.isPremium,
         activity = appCompatActivity,
         idNativeMap = nativeMap,
         templateLayoutId = R.layout.admob_native_layout_full,
         tag = stringResource(R.string.tag_native_language),
-        remoteConfigReloadKey = adsUiState.reloadKey)
+        remoteConfigReloadKey = adsUiState.reloadKey, onTemplateViewReady = {
+            it.setOnClickCloseAdsListener(R.id.imgExit, {
+                closeAds.invoke()
+            })
+        })
 }
 
 @Composable
-fun ViewAdsBannerLanguageScreen(appCompatActivity: AppCompatActivity?, isPremium: Boolean) {
+fun ViewAdsBannerLanguageScreen(appCompatActivity: AppCompatActivity?, adsUiState: AdsUiState) {
     if (appCompatActivity == null) return
     val bannerMap = remember(appCompatActivity) {
         hashMapOf(
@@ -76,6 +84,6 @@ fun ViewAdsBannerLanguageScreen(appCompatActivity: AppCompatActivity?, isPremium
         tag = stringResource(R.string.tag_banner_language),
         isAdaptive = true,
         isCollapsible = true,
-        showAds = !isPremium
+        showAds = adsUiState.showAds
     )
 }

@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.tapbi.spark.ads_sdk.screen.ViewAdsNativeHomeScreen
 import com.tapbi.spark.basejetpackcompose.data.model.PagesTemplate
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
 import com.tapbi.spark.ui_common_sdk.components.ContentState
@@ -48,7 +47,6 @@ fun HomeScreen(viewModel: HomeViewModel, isPro: Boolean) {
             Text("premium")
         }
         StateData(uiState.data, modifier = Modifier.weight(1f))
-        ViewAdsNativeHomeScreen(isPro, activity)
     }
 
 }

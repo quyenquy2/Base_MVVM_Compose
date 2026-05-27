@@ -3,6 +3,8 @@ package com.tapbi.spark.basejetpackcompose.ui.main.language
 import android.app.Activity
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ironman.spark.billing.BillingManager.isPremium
+import com.tapbi.spark.ads_sdk.feature.AdsUiState
 import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
@@ -72,6 +74,10 @@ class LanguageViewModel @Inject constructor(
 
     internal fun updatePremium(isPremium: Boolean) {
         _uiState.update { it.copy(isPremium = isPremium) }
+    }
+
+    internal fun closeAdsFull(){
+        _uiState.update { it.copy(adsUiState = AdsUiState(false,0)) }
     }
 
 }

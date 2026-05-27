@@ -49,25 +49,29 @@ fun LanguageScreen(viewModel: LanguageViewModel, isPro: Boolean) {
         viewModel.updatePremium(isPro)
     }
     Column(modifier = Modifier.fillMaxSize()) {
-        BaseHeader(
-            title = stringResource(R.string.languages),
-            AppTheme.drawable.icBack,
-            AppTheme.drawable.icDone,
-            actionBack = viewModel::finishApp,
-            actionFinish = {
-                viewModel.applyLanguage(activity)
-            }
-        )
-        Spacer(modifier = Modifier.size(grid_x1_5))
-        ShowListLanguages(
-            modifier = Modifier.weight(1f),
-            contentState = uiState.contentState,
-            listLanguage = uiState.data,
-            onLanguageSelected = { code, pos ->
-                viewModel.updateSelectedLocale(code, pos)
-            }
-        )
-        ViewAdsBannerLanguageScreen(activity, uiState.isPremium)
+        if(!uiState.adsUiState.showAds) {
+            BaseHeader(
+                title = stringResource(R.string.languages),
+                AppTheme.drawable.icBack,
+                AppTheme.drawable.icDone,
+                actionBack = viewModel::finishApp,
+                actionFinish = {
+                    viewModel.applyLanguage(activity)
+                }
+            )
+            Spacer(modifier = Modifier.size(grid_x1_5))
+            ShowListLanguages(
+                modifier = Modifier.weight(1f),
+                contentState = uiState.contentState,
+                listLanguage = uiState.data,
+                onLanguageSelected = { code, pos ->
+                    viewModel.updateSelectedLocale(code, pos)
+                }
+            )
+        }
+        ViewAdsNativeFullLanguageScreen(activity, uiState.adsUiState){
+            viewModel.closeAdsFull()
+        }
     }
 
 }
