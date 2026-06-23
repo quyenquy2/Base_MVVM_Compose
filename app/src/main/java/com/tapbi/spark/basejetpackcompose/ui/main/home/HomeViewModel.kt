@@ -17,7 +17,7 @@ import javax.inject.Inject
 
 class HomeViewModel @Inject constructor(
     val repository: ThemeRepository,
-    val onboardingNavigator: MainNavigator
+    val navigation: MainNavigator
 ) :
     BaseViewModel() {
     private val _uiState = MutableStateFlow(HomeUiState.EMPTY)
@@ -36,7 +36,7 @@ class HomeViewModel @Inject constructor(
     }
 
     fun showPremiumScreen() {
-        onboardingNavigator.navigateTo(NavigationScreen.PremiumScreen.route)
+        navigation.navigateTo(NavigationScreen.PremiumScreen.route)
     }
 
     init {

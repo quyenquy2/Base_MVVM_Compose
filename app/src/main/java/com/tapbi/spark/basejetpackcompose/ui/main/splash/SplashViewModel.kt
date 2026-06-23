@@ -19,7 +19,7 @@ import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
 class SplashViewModel @Inject constructor(
-    private val splashNavigator: MainNavigator,
+    private val navigation: MainNavigator,
 ) : BaseViewModel() {
 
     private val _uiState = MutableStateFlow(SplashUiState.EMPTY)
@@ -34,7 +34,7 @@ class SplashViewModel @Inject constructor(
     }
 
     internal fun openLanguageFromSplash() {
-        splashNavigator.navigateTo(NavigationScreen.LanguageScreen.route)
+        navigation.navigateTo(NavigationScreen.LanguageScreen.route)
     }
 
     internal fun initConsent(activity: Activity?) {

@@ -17,7 +17,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class LanguageViewModel @Inject constructor(
-    private val onboardingNavigator: MainNavigator,
+    private val navigation: MainNavigator,
     private val preferences: PreferencesDataStoreHelper,
 ) : BaseViewModel() {
     private val _uiState = MutableStateFlow(LanguageUiState.EMPTY)
@@ -59,11 +59,11 @@ class LanguageViewModel @Inject constructor(
     }
 
     internal fun navigateToOnboarding() {
-        onboardingNavigator.openOnboardingFromLanguage()
+        navigation.openOnboardingFromLanguage()
     }
 
     internal fun finishApp() {
-        onboardingNavigator.finishApp()
+        navigation.finishApp()
     }
 
     internal fun closeAdsFull(){

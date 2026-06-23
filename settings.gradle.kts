@@ -39,3 +39,5 @@ rootProject.name = "Base Jetpack Compose"
 include(":app")
 include(":ui-common-sdk")
 include(":ads-sdk")
+include(":baselineprofile")
+

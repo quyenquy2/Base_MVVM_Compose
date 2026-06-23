@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavigator) :
+class OnboardViewModel @Inject constructor(private val navigation: MainNavigator) :
     BaseViewModel() {
     private val _uiState = MutableStateFlow(OnboardUiState.EMPTY)
     val uiState = _uiState.asStateFlow()
@@ -55,7 +55,7 @@ class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavi
         showAdsInterFinishOnboard(
             isPro,
             appCompatActivity
-        ) { splashNavigator.openHomeFromOnboard() }
+        ) { navigation.openHomeFromOnboard() }
     }
 
     internal fun onOnboardAdFlowReadyToContinue() {
@@ -64,7 +64,7 @@ class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavi
 
     internal fun nextScreen() {
         if (uiState.value.nextScreen) {
-            splashNavigator.openHomeFromOnboard()
+            navigation.openHomeFromOnboard()
             _uiState.update { it.copy(nextScreen = false) }
         }
     }

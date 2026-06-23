@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.room)
     alias(libs.plugins.google.service)
     alias(libs.plugins.google.crashlytics)
+    alias(libs.plugins.baselineprofile)
 }
 
 android {
@@ -69,6 +70,25 @@ android {
     room {
         schemaDirectory("$projectDir/schemas")
     }
+    baselineProfile {
+        mergeIntoMain = true
+        variants {
+            create("dev") {
+                from(project(":baselineprofile"))
+            }
+        }
+    }
+}
+
+tasks.matching { it.name == "copyBaselineProfileIntoSrc" }.configureEach {
+    outputs.upToDateWhen { false }
+    doFirst {
+        val generatedProfilesDir = layout.projectDirectory.dir("src/main/generated/baselineProfiles").asFile
+        generatedProfilesDir.mkdirs()
+        generatedProfilesDir.listFiles()?.forEach { generatedFile ->
+            generatedFile.deleteRecursively()
+        }
+    }
 }
 
 dependencies {
@@ -84,12 +104,12 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity.compose)
 
-
     // Core
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.multidex)
     implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.profileinstaller)
     coreLibraryDesugaring(libs.desugar.jdk.libs)
     implementation(libs.androidx.compose.runtime.livedata)
 
@@ -143,6 +163,4 @@ dependencies {
     // Model
     implementation(project(":ui-common-sdk"))
     implementation(project(":ads-sdk"))
-
-
 }
