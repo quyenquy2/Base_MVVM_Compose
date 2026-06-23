@@ -9,7 +9,6 @@ import javax.inject.Singleton;
 
 import dagger.Binds;
 import dagger.Module;
-import dagger.Provides;
 import dagger.hilt.InstallIn;
 import dagger.hilt.components.SingletonComponent;
 
@@ -18,11 +17,9 @@ import dagger.hilt.components.SingletonComponent;
 public interface NavigationModule {
     @Binds
     @Singleton
-    MainNavigator provideMainNavigator(MainNavigatorImpl MainNavigator);
+    MainNavigator bindMainNavigator(MainNavigatorImpl mainNavigator);
 
-    @Provides
+    @Binds
     @Singleton
-    public static RouteNavigation provideRouteNavigation() {
-        return InternalNavigation.getInstance();
-    }
+    RouteNavigation bindRouteNavigation(InternalNavigation internalNavigation);
 }

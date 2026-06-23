@@ -1,5 +1,7 @@
 package com.tapbi.spark.basejetpackcompose.navigation.utils
 
+import javax.inject.Inject
+import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -49,7 +51,8 @@ interface RouteNavigation {
     fun setScreenRoute(screenRoute: ScreenRoute)
 }
 
-class InternalNavigation : RouteNavigation {
+@Singleton
+class InternalNavigation @Inject constructor() : RouteNavigation {
     private var screenRoute = ScreenRoute.HOME
     private val backstack: Deque<String> = ArrayDeque()
     private val navState = MutableSharedFlow<NavTransaction>(extraBufferCapacity = 10)
@@ -124,10 +127,5 @@ class InternalNavigation : RouteNavigation {
 
     override fun setScreenRoute(screenRoute: ScreenRoute) {
         this.screenRoute = screenRoute
-    }
-
-    companion object {
-        @JvmStatic
-        val instance by lazy { InternalNavigation() }
     }
 }

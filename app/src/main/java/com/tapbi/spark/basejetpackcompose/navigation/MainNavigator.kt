@@ -1,6 +1,5 @@
 package com.tapbi.spark.basejetpackcompose.navigation
 
-import android.content.Context
 import com.tapbi.spark.basejetpackcompose.navigation.utils.RouteNavigation
 import javax.inject.Inject
 
@@ -54,7 +53,6 @@ internal class MainNavigatorImpl @Inject constructor(
     override fun navigateTo(route: String) {
         routeNavigation.navigate(route)
     }
-
 
     override fun finishApp() {
         routeNavigation.finishApp()

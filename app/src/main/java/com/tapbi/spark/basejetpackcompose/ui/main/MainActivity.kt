@@ -22,17 +22,18 @@ import com.tapbi.spark.ads_sdk.feature.enableShowOpenForeground
 import com.tapbi.spark.ads_sdk.utils.isAdmobInitialized
 import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.R
-import com.tapbi.spark.basejetpackcompose.di.MainComponent
 import com.tapbi.spark.basejetpackcompose.extension.initAdsAndLoadAds
 import com.tapbi.spark.basejetpackcompose.extension.safeNavigate
 import com.tapbi.spark.basejetpackcompose.navigation.Navigation
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
+import com.tapbi.spark.basejetpackcompose.navigation.utils.RouteNavigation
 import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute
 import com.tapbi.spark.basejetpackcompose.providers.LocalIsPro
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
@@ -40,6 +41,9 @@ import timber.log.Timber
 
 @AndroidEntryPoint
 class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingListener {
+    @Inject
+    lateinit var routeNavigation: RouteNavigation
+
     private lateinit var navController: NavHostController
 
     override fun provideViewModel(): Class<MainViewModel> {
@@ -55,6 +59,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
 
     override fun setupView(savedInstanceState: Bundle?) {
         viewModel.updatePremium(isPro)
+        routeNavigation.setScreenRoute(ScreenRoute.HOME)
         setContent {
             navController = rememberNavController()
             val context = LocalContext.current
@@ -65,10 +70,6 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
                     setLocale(mainUiState.currentLocale)
                 }
                 context.createConfigurationContext(config).resources
-            }
-
-            val component: MainComponent by lazy {
-                MainComponent.build(navController)
             }
 
             // Lắng nghe di chuyển màn hình, nhận event từ các viewmodel
@@ -83,18 +84,16 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
                         }
                     }
                 }
-                component
-                    .routeNavigation()
+                routeNavigation
                     .navTransaction
                     .flowWithLifecycle(
                         lifecycle,
                         Lifecycle.State.STARTED,
                     )
                     .takeWhile {
-                        component
-                            .routeNavigation()
-                            .getScreenRoute() == ScreenRoute.HOME
-                    }.collectLatest {
+                        routeNavigation.getScreenRoute() == ScreenRoute.HOME
+                    }
+                    .collectLatest {
                         when (it) {
                             is NavTransaction.NavigateToRoute -> {
                                 navController.safeNavigate(route = it.route) {
@@ -195,5 +194,3 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
     ) {
     }
 }
-
-
