@@ -1,17 +1,16 @@
 package com.tapbi.spark.basejetpackcompose.ui.main
 
+import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
@@ -20,22 +19,27 @@ import androidx.navigation.compose.rememberNavController
 import com.ironman.spark.billing.BillingManager
 import com.tapbi.spark.ads_sdk.feature.enableAutoRefresh
 import com.tapbi.spark.ads_sdk.feature.enableShowOpenForeground
+import com.tapbi.spark.ads_sdk.feature.initWaitingBillingAndRemoteConfig
+import com.tapbi.spark.ads_sdk.utils.isAdmobInitialized
 import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.di.MainComponent
-import com.tapbi.spark.basejetpackcompose.extension.initAdAndLoadAds
+import com.tapbi.spark.basejetpackcompose.extension.initAdsAndLoadAds
 import com.tapbi.spark.basejetpackcompose.extension.safeNavigate
 import com.tapbi.spark.basejetpackcompose.navigation.Navigation
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.navigation.utils.NavTransaction
 import com.tapbi.spark.basejetpackcompose.navigation.utils.ScreenRoute
+import com.tapbi.spark.basejetpackcompose.providers.LocalIsPro
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseActivity
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
-import com.tapbi.spark.ui_common_sdk.foundation.ThemeType
+import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.takeWhile
+import kotlinx.coroutines.launch
 import timber.log.Timber
 
+@AndroidEntryPoint
 class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingListener {
     private lateinit var navController: NavHostController
 
@@ -47,6 +51,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
         super.updateWhenBecomePro(isPro)
         Timber.e("HaiPd updateWhenBecomePro: $isPro")
         viewModel.updatePremium(isPro)
+        enableShowOpenForeground(!isPro, App.instance)
     }
 
     override fun setupView(savedInstanceState: Bundle?) {
@@ -54,6 +59,14 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
         setContent {
             navController = rememberNavController()
             val context = LocalContext.current
+            val rs = LocalResources.current
+            val mainUiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val resources = remember(mainUiState.currentLocale) {
+                val config = Configuration(rs.configuration).apply {
+                    setLocale(mainUiState.currentLocale)
+                }
+                context.createConfigurationContext(config).resources
+            }
 
             val component: MainComponent by lazy {
                 MainComponent.build(
@@ -64,6 +77,16 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
 
             // Lắng nghe di chuyển màn hình, nhận event từ các viewmodel
             LaunchedEffect(Unit) {
+                launch {
+                    navController.currentBackStackEntryFlow.collect { entry ->
+                        if (!isAdmobInitialized()) {
+                            val currentRoute = entry.destination.route
+                            if (currentRoute != NavigationScreen.SplashScreen.route) {
+                                initAdsAndLoadAds()
+                            }
+                        }
+                    }
+                }
                 component
                     .routeNavigation()
                     .navTransaction
@@ -120,29 +143,20 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
                     }
             }
 
-            val themeType =
-                remember {
-                    mutableStateOf(ThemeType.USER_DEFAULT)
-                }
-            val uiState = viewModel.uiState.collectAsStateWithLifecycle().value
-            AppTheme(themeType = themeType.value) {
-                Scaffold(
-                    containerColor = AppTheme.color.colorBackgroundWindow
-                ) { innerPadding ->
-                    Box(
-                        modifier = Modifier
-                            .padding(innerPadding)
-                            .fillMaxSize()
-                    ) {
-                        Navigation(component, navController, uiState.isPro, uiState.onPurchased)
+            CompositionLocalProvider(
+                LocalResources provides resources,
+                LocalIsPro provides mainUiState.isPro
+//                LocalIsPro provides true
+            ) {
+                AppTheme(themeType = mainUiState.theme) {
+                    Scaffold(
+                        containerColor = AppTheme.color.colorBackgroundWindow
+                    ) { innerPadding ->
+                        Navigation(innerPadding, component, navController, mainUiState.onPurchased)
                     }
                 }
             }
         }
-    }
-
-    override fun setupData() {
-
     }
 
     override fun onUpdatePurchased(
@@ -170,7 +184,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
         if (!isPro) {
             val currentRoute = navController.currentBackStackEntry?.destination?.route
             if (currentRoute != NavigationScreen.PremiumScreen.route) {
-                initAdAndLoadAds()
+                initAdsAndLoadAds()
                 viewModel.updateWhenPurchased(false)
             }
         } else {

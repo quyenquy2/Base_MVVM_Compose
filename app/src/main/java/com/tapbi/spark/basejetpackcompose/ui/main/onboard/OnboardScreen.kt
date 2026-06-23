@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tapbi.spark.basejetpackcompose.R
 import com.tapbi.spark.basejetpackcompose.common.models.Onboard
+import com.tapbi.spark.basejetpackcompose.providers.LocalIsPro
 import com.tapbi.spark.basejetpackcompose.ui.main.MainActivity
 import com.tapbi.spark.ui_common_sdk.extension.OnLifecycleOwnerChanged
 import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
@@ -50,10 +51,11 @@ import timber.log.Timber
 
 @SuppressLint("ContextCastToActivity")
 @Composable
-fun OnboardScreen(viewModel: OnboardViewModel, isPro: Boolean) {
+fun OnboardScreen(viewModel: OnboardViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val latestActivity = LocalContext.current as? MainActivity
     val listOnBoard = uiState.data
+    val isPro = LocalIsPro.current
     UpdateUi(listOnBoard) {
         viewModel.showAdsInter(isPro, latestActivity)
     }

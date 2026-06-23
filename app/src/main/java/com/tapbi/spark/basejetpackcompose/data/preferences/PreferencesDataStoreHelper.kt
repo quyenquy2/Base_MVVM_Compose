@@ -14,37 +14,42 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.reflect.KClass
 
+
+@Singleton
 class PreferencesDataStoreHelper @Inject constructor(
-    val dataStore: DataStore<Preferences>
+    private val dataStore: DataStore<Preferences>
 ) {
+
     companion object {
         const val DEFAULT_STRING = ""
+
         const val DEFAULT_INT = 0
         const val DEFAULT_LONG = 0L
         const val DEFAULT_FLOAT = 0f
         const val DEFAULT_DOUBLE = 0.0
     }
 
-    suspend fun putInt(key: String, value: Int) {
+    suspend fun putInt(key: Preferences.Key<Int>, value: Int) {
         dataStore.edit { pref ->
-            pref[intPreferencesKey(key)] = value
+            pref[key] = value
         }
     }
 
-    suspend fun getInt(key: String, default: Int? = null): Int {
+    suspend fun getInt(key: Preferences.Key<Int>, default: Int? = null): Int {
         val preferences = dataStore.data.first()
-        return preferences[intPreferencesKey(key)] ?: (default ?: DEFAULT_INT)
+        return preferences[key] ?: (default ?: DEFAULT_INT)
     }
 
     fun getFlowInt(
-        key: String,
+        key: Preferences.Key<Int>,
         default: Int? = null,
         isDistinctUntilChanged: Boolean = true
     ): Flow<Int> {
         val flow = dataStore.data
-            .map { it[intPreferencesKey(key)] ?: (default ?: DEFAULT_INT) }
+            .map { it[key] ?: (default ?: DEFAULT_INT) }
 
         return if (isDistinctUntilChanged) {
             flow.distinctUntilChanged()
@@ -53,23 +58,23 @@ class PreferencesDataStoreHelper @Inject constructor(
         }
     }
 
-    suspend fun putString(key: String, value: String) {
+    suspend fun putString(key: Preferences.Key<String>, value: String) {
         dataStore.edit { pref ->
-            pref[stringPreferencesKey(key)] = value
+            pref[key] = value
         }
     }
 
-    suspend fun getString(key: String, default: String? = null): String {
+    suspend fun getString(key: Preferences.Key<String>, default: String? = null): String {
         val preferences = dataStore.data.first()
-        return preferences[stringPreferencesKey(key)] ?: (default ?: DEFAULT_STRING)
+        return preferences[key] ?: (default ?: DEFAULT_STRING)
     }
 
     fun getFlowString(
-        key: String, default: String? = null,
+        key: Preferences.Key<String>, default: String? = null,
         isDistinctUntilChanged: Boolean = true
     ): Flow<String> {
         val flow =
-            dataStore.data.map { it[stringPreferencesKey(key)] ?: (default ?: DEFAULT_STRING) }
+            dataStore.data.map { it[key] ?: (default ?: DEFAULT_STRING) }
         return if (isDistinctUntilChanged) {
             flow.distinctUntilChanged()
         } else {
@@ -77,23 +82,23 @@ class PreferencesDataStoreHelper @Inject constructor(
         }
     }
 
-    suspend fun putBoolean(key: String, value: Boolean) {
+    suspend fun putBoolean(key: Preferences.Key<Boolean>, value: Boolean) {
         dataStore.edit { pref ->
-            pref[booleanPreferencesKey(key)] = value
+            pref[key] = value
         }
     }
 
-    suspend fun getBoolean(key: String, default: Boolean): Boolean {
+    suspend fun getBoolean(key: Preferences.Key<Boolean>, default: Boolean): Boolean {
         val preferences = dataStore.data.first()
-        return preferences[booleanPreferencesKey(key)] ?: default
+        return preferences[key] ?: default
     }
 
     fun getFlowBoolean(
-        key: String, default: Boolean,
+        key: Preferences.Key<Boolean>, default: Boolean,
         isDistinctUntilChanged: Boolean = true
     ): Flow<Boolean> {
         val flow =
-            dataStore.data.map { it[booleanPreferencesKey(key)] ?: default }
+            dataStore.data.map { it[key] ?: default }
         return if (isDistinctUntilChanged) {
             flow.distinctUntilChanged()
         } else {
@@ -101,23 +106,23 @@ class PreferencesDataStoreHelper @Inject constructor(
         }
     }
 
-    suspend fun putLong(key: String, value: Long) {
+    suspend fun putLong(key: Preferences.Key<Long>, value: Long) {
         dataStore.edit { pref ->
-            pref[longPreferencesKey(key)] = value
+            pref[key] = value
         }
     }
 
-    suspend fun getLong(key: String, default: Long? = null): Long {
+    suspend fun getLong(key: Preferences.Key<Long>, default: Long? = null): Long {
         val preferences = dataStore.data.first()
-        return preferences[longPreferencesKey(key)] ?: (default ?: DEFAULT_LONG)
+        return preferences[key] ?: (default ?: DEFAULT_LONG)
     }
 
     fun getFlowLong(
-        key: String, default: Long? = null,
+        key: Preferences.Key<Long>, default: Long? = null,
         isDistinctUntilChanged: Boolean = true
     ): Flow<Long> {
         val flow =
-            dataStore.data.map { it[longPreferencesKey(key)] ?: (default ?: DEFAULT_LONG) }
+            dataStore.data.map { it[key] ?: (default ?: DEFAULT_LONG) }
         return if (isDistinctUntilChanged) {
             flow.distinctUntilChanged()
         } else {
@@ -125,23 +130,23 @@ class PreferencesDataStoreHelper @Inject constructor(
         }
     }
 
-    suspend fun putFloat(key: String, value: Float) {
+    suspend fun putFloat(key: Preferences.Key<Float>, value: Float) {
         dataStore.edit { pref ->
-            pref[floatPreferencesKey(key)] = value
+            pref[key] = value
         }
     }
 
-    suspend fun getFloat(key: String, default: Float? = null): Float {
+    suspend fun getFloat(key: Preferences.Key<Float>, default: Float? = null): Float {
         val preferences = dataStore.data.first()
-        return preferences[floatPreferencesKey(key)] ?: (default ?: DEFAULT_FLOAT)
+        return preferences[key] ?: (default ?: DEFAULT_FLOAT)
     }
 
     fun getFlowFloat(
-        key: String, default: Float? = null,
+        key: Preferences.Key<Float>, default: Float? = null,
         isDistinctUntilChanged: Boolean = true
     ): Flow<Float> {
         val flow =
-            dataStore.data.map { it[floatPreferencesKey(key)] ?: (default ?: DEFAULT_FLOAT) }
+            dataStore.data.map { it[key] ?: (default ?: DEFAULT_FLOAT) }
         return if (isDistinctUntilChanged) {
             flow.distinctUntilChanged()
         } else {
@@ -149,23 +154,23 @@ class PreferencesDataStoreHelper @Inject constructor(
         }
     }
 
-    suspend fun putDouble(key: String, value: Double) {
+    suspend fun putDouble(key: Preferences.Key<Double>, value: Double) {
         dataStore.edit { pref ->
-            pref[doublePreferencesKey(key)] = value
+            pref[key] = value
         }
     }
 
-    suspend fun getDouble(key: String, default: Double? = null): Double {
+    suspend fun getDouble(key: Preferences.Key<Double>, default: Double? = null): Double {
         val preferences = dataStore.data.first()
-        return preferences[doublePreferencesKey(key)] ?: (default ?: DEFAULT_DOUBLE)
+        return preferences[key] ?: (default ?: DEFAULT_DOUBLE)
     }
 
     fun getFlowDouble(
-        key: String, default: Double? = null,
+        key: Preferences.Key<Double>, default: Double? = null,
         isDistinctUntilChanged: Boolean = true
     ): Flow<Double> {
         val flow =
-            dataStore.data.map { it[doublePreferencesKey(key)] ?: (default ?: DEFAULT_DOUBLE) }
+            dataStore.data.map { it[key] ?: (default ?: DEFAULT_DOUBLE) }
         return if (isDistinctUntilChanged) {
             flow.distinctUntilChanged()
         } else {
@@ -173,17 +178,9 @@ class PreferencesDataStoreHelper @Inject constructor(
         }
     }
 
-    suspend fun removeKey(key: String, kc: KClass<*>) {
-        val k = when (kc) {
-            Int::class -> intPreferencesKey(key)
-            String::class -> stringPreferencesKey(key)
-            Boolean::class -> booleanPreferencesKey(key)
-            Float::class -> floatPreferencesKey(key)
-            Double::class -> doublePreferencesKey(key)
-            else -> stringPreferencesKey(key)
-        }
+    suspend fun <T> removeKey(key: Preferences.Key<T>) {
         dataStore.edit { prefs ->
-            prefs.remove(k)
+            prefs.remove(key)
         }
     }
 
@@ -193,17 +190,9 @@ class PreferencesDataStoreHelper @Inject constructor(
         }
     }
 
-    suspend fun containKey(key: String, kc: KClass<*>): Boolean {
-        val k = when (kc) {
-            Int::class -> intPreferencesKey(key)
-            String::class -> stringPreferencesKey(key)
-            Boolean::class -> booleanPreferencesKey(key)
-            Float::class -> floatPreferencesKey(key)
-            Double::class -> doublePreferencesKey(key)
-            else -> stringPreferencesKey(key)
-        }
+    suspend fun <T> containKey(key: Preferences.Key<T>): Boolean {
         val prefs = dataStore.data.first()
-        return prefs.contains(k)
+        return prefs.contains(key)
     }
 
 }

@@ -2,7 +2,6 @@ package com.tapbi.spark.ads_sdk.feature
 
 import android.app.Activity
 import android.app.Application
-import android.content.Context
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
@@ -67,8 +66,7 @@ object BillingAppManager {
         return listSub?.get(1)?:""
     }
 
-     fun setUpBilling(context: Context,lifecycle: Lifecycle) {
-        BillingManager.hasPlayStore(context)
+     fun setUpBilling(lifecycle: Lifecycle) {
         BillingManager.setupBillingClient()
         lifecycle.addObserver(BillingManager)
     }

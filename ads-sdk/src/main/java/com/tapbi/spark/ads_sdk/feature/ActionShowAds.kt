@@ -44,6 +44,18 @@ fun showAdsOpen(appCompatActivity: AppCompatActivity, nextAfterAds: () -> Unit) 
 
 fun showAdsFull(
     positionAdsName: String,
+    appCompatActivity: AppCompatActivity?,
+    isPro: Boolean,
+    nextAfterFullScreen: (() -> Unit)
+) {
+    nextAfterFullScreen.invoke()
+    if (!isPro && appCompatActivity != null) {
+        showAdsFullWaiting(positionAdsName, appCompatActivity)
+    }
+}
+
+fun showAdsFullWaiting(
+    positionAdsName: String,
     appCompatActivity: AppCompatActivity,
     manualMode: Boolean = false,
     waitingShow: Boolean = false,

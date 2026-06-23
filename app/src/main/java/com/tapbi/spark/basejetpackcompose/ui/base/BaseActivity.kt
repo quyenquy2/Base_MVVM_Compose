@@ -1,26 +1,27 @@
 package com.tapbi.spark.basejetpackcompose.ui.base
 
-import android.content.Context
+import android.annotation.SuppressLint
+import android.content.pm.ActivityInfo
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.ViewModelProvider
 import com.ironman.spark.billing.PremiumLiveData
 import com.tapbi.spark.ads_sdk.feature.BillingAppManager
-import com.tapbi.spark.basejetpackcompose.App
-import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 
 abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     lateinit var viewModel: VM
     var isPro = false
     abstract fun getViewModel(): Class<VM>
-    abstract fun setupData()
     override fun onCreate(savedInstanceState: Bundle?) {
-        LocaleUtils.applyLocale(this)
         super.onCreate(savedInstanceState)
+        lockScreenOrientation()
         viewModel = ViewModelProvider(this)[getViewModel()]
         initBilling()
         PremiumLiveData.get().observe(this) { aBoolean ->
@@ -31,30 +32,37 @@ abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
                 }
             }
         }
-        isPro = if (PremiumLiveData.get().value == null) App.instance.mPrefHelper.getBoolean(
-            Constant.IS_PRO, false
-        ) else PremiumLiveData.get().value!!
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
         )
+        hideSystemBars()
         setupView(savedInstanceState)
-        setupData()
     }
 
-    override fun attachBaseContext(newBase: Context) {
-        LocaleUtils.applyLocale(newBase)
-        super.attachBaseContext(newBase)
+    fun hideSystemBars() {
+        val insetsController = WindowCompat.getInsetsController(window, window.decorView)
+
+        insetsController.apply {
+            hide(WindowInsetsCompat.Type.navigationBars())
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
     }
+
 
     abstract fun setupView(savedInstanceState: Bundle?)
 
     private fun initBilling() {
         BillingAppManager.init(this)
-        BillingAppManager.setUpBilling(App.instance, lifecycle)
+        BillingAppManager.setUpBilling(lifecycle)
     }
 
     open fun updateWhenBecomePro(isPro: Boolean) {
+    }
+
+    @SuppressLint("SourceLockedOrientationActivity")
+    private fun lockScreenOrientation() {
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }
 
 }

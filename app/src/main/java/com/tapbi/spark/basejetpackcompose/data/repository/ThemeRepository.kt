@@ -3,16 +3,17 @@ package com.tapbi.spark.basejetpackcompose.data.repository
 import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.tapbi.spark.basejetpackcompose.common.Constant
 import com.tapbi.spark.basejetpackcompose.data.dao.PageTemplateDao
-import com.tapbi.spark.basejetpackcompose.data.local.SharedPreferenceHelper
 import com.tapbi.spark.basejetpackcompose.data.model.ListPageTemplate
 import com.tapbi.spark.basejetpackcompose.data.model.PageTemplateUpdate
 import com.tapbi.spark.basejetpackcompose.data.model.ResultListPageTemplate
+import com.tapbi.spark.basejetpackcompose.data.preferences.PrefKeys
+import com.tapbi.spark.basejetpackcompose.data.preferences.PreferencesDataStoreHelper
 import com.tapbi.spark.basejetpackcompose.data.remote.ThemeApi
 import com.tapbi.spark.ui_common_sdk.components.ContentState
 import javax.inject.Inject
 
 class ThemeRepository @Inject constructor(
-    val mPrefHelper: SharedPreferenceHelper,
+    val mPrefHelper: PreferencesDataStoreHelper,
     val pageTemplateDao: PageTemplateDao,
     val themeApi: ThemeApi
 ) {
@@ -23,7 +24,7 @@ class ThemeRepository @Inject constructor(
             val versionGetData = FirebaseRemoteConfig.getInstance()
                 .getLong(Constant.FIREBASE_REMOTE_VERSION_UPDATE_THEME)
             val currentVersionGetData =
-                mPrefHelper.getLong(Constant.FIREBASE_REMOTE_VERSION_UPDATE_THEME)
+                mPrefHelper.getLong(PrefKeys.FIREBASE_REMOTE_VERSION_UPDATE_THEME, 0L)
 
             if (listPageTemplate.isEmpty() || currentVersionGetData < versionGetData) {
                 val data = getUpdateTheme(currentVersionGetData)
@@ -31,7 +32,7 @@ class ThemeRepository @Inject constructor(
                     pageTemplateDao.insert(list)
                     val dataCheckChange = dataCheckChange
                     mPrefHelper.putLong(
-                        Constant.FIREBASE_REMOTE_VERSION_UPDATE_THEME,
+                        PrefKeys.FIREBASE_REMOTE_VERSION_UPDATE_THEME,
                         dataCheckChange.version.toLong()
                     )
                 }

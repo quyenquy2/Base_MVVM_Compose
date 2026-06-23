@@ -1,15 +1,21 @@
 package com.tapbi.spark.basejetpackcompose.ui.main.splash
 
-import androidx.lifecycle.viewModelScope
+import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.remoteconfig.FirebaseRemoteConfig
 import com.ironman.spark.billing.BillingManager
+import com.tapbi.spark.ads_sdk.AdsConstant
+import com.tapbi.spark.ads_sdk.R
+import com.tapbi.spark.ads_sdk.feature.showAdsFullWaiting
+import com.tapbi.spark.ads_sdk.feature.showAdsOpen
+import com.tapbi.spark.basejetpackcompose.extension.initAdsAndLoadAds
 import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.navigation.NavigationScreen
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
-import kotlinx.coroutines.delay
+import com.tapbi.spark.basejetpackcompose.ui.main.MainActivity
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 class SplashViewModel @Inject constructor(
@@ -31,29 +37,59 @@ class SplashViewModel @Inject constructor(
         splashNavigator.navigateTo(NavigationScreen.HomeScreen.route)
     }
 
-    internal fun initConsent(isPremium: Boolean) {
-        if (initConsentStarted()) return
-        updateInitConsentStarted()
-        viewModelScope.launch {
-            delay(3000)
-            if (isPremium) {
-                _uiState.update { it.copy(nextScreen = true, isPremium = true) }
-            } else {
-                _uiState.update { it.copy(adInitRequestId = it.adInitRequestId + 1) }
-            }
+    internal fun initConsent(activity: Activity?) {
+        val mainActivity = activity as? MainActivity
+        mainActivity ?: return
+
+        if (mainActivity.isFinishing || mainActivity.isDestroyed) {
+            return
+        }
+
+        mainActivity.initAdsAndLoadAds(
+            nextScreen = {
+                _uiState.update { it.copy(nextScreen = true) }
+            },
+            loadAdsOpen = {
+                if (!mainActivity.isFinishing && !mainActivity.isDestroyed) {
+                    showAds(mainActivity)
+                }
+            },
+        )
+    }
+
+    fun showAds(activity: AppCompatActivity) {
+        val typeAdsOpen = FirebaseRemoteConfig.getInstance().getLong(AdsConstant.TYPE_ADS_SPLASH)
+        if (typeAdsOpen == 0L) {
+            showAdsOpen(
+                appCompatActivity = activity,
+                nextAfterAds = {
+                    onSplashAdFlowReadyToContinue()
+                }
+            )
+        } else {
+            showAdsFullWaiting(
+                positionAdsName = activity.getString(R.string.tag_inter_open),
+                appCompatActivity = activity,
+                manualMode = true,
+                waitingShow = true,
+                nextAfterFullScreen = {
+                    onSplashAdFlowReadyToContinue()
+                },
+                nextAfterShowFail = {
+                    showAdsOpen(
+                        appCompatActivity = activity,
+                        nextAfterAds = {
+                            onSplashAdFlowReadyToContinue()
+                        }
+                    )
+                }
+            )
         }
     }
 
     internal fun onSplashAdFlowReadyToContinue() {
         _uiState.update { it.copy(nextScreen = true) }
     }
-
-    private fun initConsentStarted() = _uiState.value.initConsentStarted
-
-    private fun updateInitConsentStarted() {
-        _uiState.update { it.copy(initConsentStarted = true) }
-    }
-
 
     init {
         BillingManager.refreshPurchase(

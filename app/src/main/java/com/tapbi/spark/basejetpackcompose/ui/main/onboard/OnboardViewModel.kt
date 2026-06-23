@@ -52,8 +52,10 @@ class OnboardViewModel @Inject constructor(private val splashNavigator: MainNavi
     }
 
     internal fun showAdsInter(isPro: Boolean, appCompatActivity: AppCompatActivity?) {
-        splashNavigator.openHomeFromOnboard()
-        showAdsInterFinishOnboard(isPro, appCompatActivity)
+        showAdsInterFinishOnboard(
+            isPro,
+            appCompatActivity
+        ) { splashNavigator.openHomeFromOnboard() }
     }
 
     internal fun onOnboardAdFlowReadyToContinue() {

@@ -1,6 +1,11 @@
 package com.tapbi.spark.basejetpackcompose.navigation
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -18,12 +23,13 @@ import com.tapbi.spark.basejetpackcompose.ui.main.premium.PremiumScreen
 import com.tapbi.spark.basejetpackcompose.ui.main.premium.PremiumViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashScreen
 import com.tapbi.spark.basejetpackcompose.ui.main.splash.SplashViewModel
+import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 
 @Composable
 fun Navigation(
+    innerPadding: PaddingValues,
     component: MainComponent,
     navController: NavHostController,
-    isPro: Boolean,
     onPurchased: Boolean
 ) {
     NavHost(navController, startDestination = NavigationScreen.LanguageScreen.route) {
@@ -32,7 +38,7 @@ fun Navigation(
                 viewModel {
                     component.splashViewModel()
                 }
-            SplashScreen(viewModel, isPro)
+            SplashScreen(viewModel)
         }
         animatedComposable(
             NavigationScreen.OnboardScreen.route,
@@ -42,7 +48,7 @@ fun Navigation(
                 viewModel {
                     component.onboardViewModel()
                 }
-            OnboardScreen(viewModel, isPro)
+            OnboardScreen(viewModel)
         }
         animatedComposable(
             NavigationScreen.LanguageScreen.route,
@@ -53,7 +59,10 @@ fun Navigation(
                     component.languageViewModel()
                 }
 
-            LanguageScreen(viewModel, isPro)
+            LanguageScreen(modifier = Modifier
+                .padding(top = innerPadding.calculateTopPadding())
+                .background(color = AppTheme.color.colorBackgroundWindow)
+                .fillMaxSize(),viewModel)
         }
         animatedComposable(
             NavigationScreen.HomeScreen.route,
@@ -63,7 +72,11 @@ fun Navigation(
                 viewModel {
                     component.homeViewModel()
                 }
-            HomeScreen(viewModel, isPro)
+            HomeScreen(
+                viewModel, modifier = Modifier
+                    .padding(top = innerPadding.calculateTopPadding())
+                    .fillMaxSize()
+            )
         }
         animatedComposable(
             NavigationScreen.PremiumScreen.route,
@@ -73,7 +86,7 @@ fun Navigation(
                 viewModel {
                     component.premiumViewModel()
                 }
-            PremiumScreen(viewModel,onPurchased)
+            PremiumScreen(viewModel, onPurchased)
         }
     }
 }

@@ -2,11 +2,6 @@ package com.tapbi.spark.basejetpackcompose.common
 
 object Constant {
 
-
-    const val IS_PRO = "is_pro"
-
-    const val NEW_USING = "NEW_USING"
-    const val PREF_SETTING_LANGUAGE = "PREF_SETTING_LANGUAGE"
     const val LANGUAGE_EN = "en"
     const val GERMAN_LANGUAGE_CODE = "de"
     const val SPANISH_LANGUAGE_CODE = "es"

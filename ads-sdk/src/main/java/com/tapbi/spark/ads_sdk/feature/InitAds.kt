@@ -5,6 +5,7 @@ import android.app.Application
 import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import com.ironman.spark.billing.BillingManager
+import com.ironman.spark.billing.PremiumLiveData
 import com.ironman.trueads.admob.ControlAds.createDebugSetting
 import com.ironman.trueads.admob.ControlAds.delayShowTime
 import com.ironman.trueads.admob.ControlAds.enableAutoRefresh
@@ -45,13 +46,12 @@ private fun initAds(activity: Activity, listener: InitMultiAdsListener?, applica
         activity,
         BuildConfig.DEBUG,
         application.getString(R.string.applovin_sdk_key),
-        application.getString(R.string.ironsource_app),
         true,
         listener
     )
 }
 
-fun initAdAndLoadAds(
+internal fun initAdAndLoadAds(
     appCompatActivity: AppCompatActivity,
     application: Application,
     nextScreen: (() -> Unit)? = null,
@@ -90,10 +90,38 @@ fun initRemoteConfig(context: Context) {
     initRemoteConfig(context, null)
 }
 
-fun enableAutoRefresh(value: Boolean){
+fun enableAutoRefresh(value: Boolean) {
     enableAutoRefresh = value
 }
 
- fun enableShowOpenForeground(enable: Boolean,context: Application) {
+fun enableShowOpenForeground(enable: Boolean, context: Application) {
     MultiAdsControl.enableShowAdsOpenForeground(context, enable)
 }
+
+fun loadAdsForShowLater(activity: Activity, context: Application) {
+    MultiAdsControl.enableShowAdsOpenForeground(context, true)
+    MultiAdsControl.loadAdsForShowLater(activity)
+}
+
+fun initWaitingBillingAndRemoteConfig(
+    activity: AppCompatActivity, application: Application, nextScreen: (() -> Unit)? = null,
+    loadAdsOpen: (() -> Unit)? = null,
+) {
+    MultiAdsControl.waitBillingAndRemoteConfigReady(
+        activity,
+        PremiumLiveData.get()
+    ) { status ->
+        if (!status.isPremium) {
+            initAdAndLoadAds(
+                appCompatActivity = activity,
+                application = application,
+                nextScreen = nextScreen,
+                loadAdsOpen = loadAdsOpen,
+            )
+        } else {
+            nextScreen?.invoke()
+        }
+    }
+}
+
+
