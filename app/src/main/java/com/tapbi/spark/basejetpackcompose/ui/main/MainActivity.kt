@@ -68,10 +68,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
             }
 
             val component: MainComponent by lazy {
-                MainComponent.build(
-                    context,
-                    navController,
-                )
+                MainComponent.build(navController)
             }
 
             // Lắng nghe di chuyển màn hình, nhận event từ các viewmodel
@@ -151,7 +148,7 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
                     Scaffold(
                         containerColor = AppTheme.color.colorBackgroundWindow
                     ) { innerPadding ->
-                        Navigation(innerPadding, component, navController, mainUiState.onPurchased)
+                        Navigation(innerPadding, navController, mainUiState.onPurchased)
                     }
                 }
             }

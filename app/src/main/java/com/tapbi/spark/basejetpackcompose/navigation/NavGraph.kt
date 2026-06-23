@@ -6,11 +6,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import com.tapbi.spark.basejetpackcompose.di.MainComponent
 import com.tapbi.spark.basejetpackcompose.navigation.utils.NavAnimType
 import com.tapbi.spark.basejetpackcompose.navigation.utils.animatedComposable
 import com.tapbi.spark.basejetpackcompose.ui.main.home.HomeScreen
@@ -28,50 +27,39 @@ import com.tapbi.spark.ui_common_sdk.foundation.AppTheme
 @Composable
 fun Navigation(
     innerPadding: PaddingValues,
-    component: MainComponent,
     navController: NavHostController,
     onPurchased: Boolean
 ) {
     NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
-            val viewModel: SplashViewModel =
-                viewModel {
-                    component.splashViewModel()
-                }
+            val viewModel = hiltViewModel<SplashViewModel>()
             SplashScreen(viewModel)
         }
         animatedComposable(
             NavigationScreen.OnboardScreen.route,
             animType = NavAnimType.SlideAndFade
         ) {
-            val viewModel: OnboardViewModel =
-                viewModel {
-                    component.onboardViewModel()
-                }
+            val viewModel = hiltViewModel<OnboardViewModel>()
             OnboardScreen(viewModel)
         }
         animatedComposable(
             NavigationScreen.LanguageScreen.route,
             animType = NavAnimType.SlideAndFade
         ) {
-            val viewModel: LanguageViewModel =
-                viewModel {
-                    component.languageViewModel()
-                }
+            val viewModel = hiltViewModel<LanguageViewModel>()
 
-            LanguageScreen(modifier = Modifier
-                .padding(top = innerPadding.calculateTopPadding())
-                .background(color = AppTheme.color.colorBackgroundWindow)
-                .fillMaxSize(),viewModel)
+            LanguageScreen(
+                modifier = Modifier
+                    .padding(top = innerPadding.calculateTopPadding())
+                    .background(color = AppTheme.color.colorBackgroundWindow)
+                    .fillMaxSize(), viewModel
+            )
         }
         animatedComposable(
             NavigationScreen.HomeScreen.route,
             animType = NavAnimType.Elevate
         ) {
-            val viewModel: HomeViewModel =
-                viewModel {
-                    component.homeViewModel()
-                }
+            val viewModel = hiltViewModel<HomeViewModel>()
             HomeScreen(
                 viewModel, modifier = Modifier
                     .padding(top = innerPadding.calculateTopPadding())
@@ -82,10 +70,7 @@ fun Navigation(
             NavigationScreen.PremiumScreen.route,
             animType = NavAnimType.Elevate
         ) {
-            val viewModel: PremiumViewModel =
-                viewModel {
-                    component.premiumViewModel()
-                }
+            val viewModel = hiltViewModel<PremiumViewModel>()
             PremiumScreen(viewModel, onPurchased)
         }
     }

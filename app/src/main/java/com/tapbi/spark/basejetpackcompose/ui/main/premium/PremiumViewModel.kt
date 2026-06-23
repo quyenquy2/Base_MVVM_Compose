@@ -10,11 +10,13 @@ import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import com.tapbi.spark.basejetpackcompose.ui.main.MainActivity
 import com.tapbi.spark.ui_common_sdk.components.ContentState
 import com.tapbi.spark.ui_common_sdk.extension.showToast
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
+@HiltViewModel
 class PremiumViewModel @Inject constructor(private val navigator: MainNavigator) :
     BaseViewModel() {
     private val _uiState = MutableStateFlow(PremiumUiState.EMPTY)

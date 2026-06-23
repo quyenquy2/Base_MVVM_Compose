@@ -9,6 +9,7 @@ import com.tapbi.spark.basejetpackcompose.common.models.Onboard
 import com.tapbi.spark.basejetpackcompose.navigation.MainNavigator
 import com.tapbi.spark.basejetpackcompose.ui.base.BaseViewModel
 import com.tapbi.spark.ui_common_sdk.extension.showToast
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,6 +17,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+@HiltViewModel
 class OnboardViewModel @Inject constructor(private val navigation: MainNavigator) :
     BaseViewModel() {
     private val _uiState = MutableStateFlow(OnboardUiState.EMPTY)
