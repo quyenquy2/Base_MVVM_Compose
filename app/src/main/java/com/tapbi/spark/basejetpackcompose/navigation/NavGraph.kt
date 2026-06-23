@@ -32,7 +32,7 @@ fun Navigation(
     navController: NavHostController,
     onPurchased: Boolean
 ) {
-    NavHost(navController, startDestination = NavigationScreen.LanguageScreen.route) {
+    NavHost(navController, startDestination = NavigationScreen.SplashScreen.route) {
         composable(NavigationScreen.SplashScreen.route) {
             val viewModel: SplashViewModel =
                 viewModel {
@@ -52,7 +52,7 @@ fun Navigation(
         }
         animatedComposable(
             NavigationScreen.LanguageScreen.route,
-            animType = NavAnimType.Expand
+            animType = NavAnimType.SlideAndFade
         ) {
             val viewModel: LanguageViewModel =
                 viewModel {

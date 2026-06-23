@@ -28,78 +28,190 @@ fun NavGraphBuilder.animatedComposable(
     composable(
         route = route,
         enterTransition = {
-            when (animType) {
-                NavAnimType.SlideAndFade -> {
-                    slideInHorizontally(
-                        initialOffsetX = { it / 3 },
-                        animationSpec = tween(600)
-                    ) + fadeIn(tween(600))
-                }
-
-                NavAnimType.Expand -> {
-                    expandIn(expandFrom = Alignment.Center, animationSpec = tween(500)) + scaleIn(
-                        initialScale = 0.8f
-                    ) + fadeIn()
-                }
-
-                NavAnimType.Elevate -> {
-                    scaleIn(
-                        initialScale = 0.85f,
-                        animationSpec = spring(Spring.DampingRatioLowBouncy)
-                    ) + fadeIn()
-                }
-
-                NavAnimType.Horizontal -> slideIntoContainer(
-                    AnimatedContentTransitionScope.SlideDirection.Left,
-                    tween(500)
-                )
-
-                NavAnimType.Vertical -> slideIntoContainer(
-                    AnimatedContentTransitionScope.SlideDirection.Up,
-                    tween(500)
-                )
-
-                NavAnimType.Fade -> fadeIn(tween(500))
-                NavAnimType.Scale -> scaleIn(initialScale = 0.8f) + fadeIn()
-                NavAnimType.None -> EnterTransition.None
-            }
+            enterTransitionFor(animType)
         },
         exitTransition = {
-            when (animType) {
-                NavAnimType.SlideAndFade -> {
-                    slideOutHorizontally(
-                        targetOffsetX = { -it / 3 },
-                        animationSpec = tween(600)
-                    ) + fadeOut(tween(600))
-                }
-
-                NavAnimType.Expand -> {
-                    shrinkOut(
-                        shrinkTowards = Alignment.Center,
-                        animationSpec = tween(500)
-                    ) + scaleOut(targetScale = 0.8f) + fadeOut()
-                }
-
-                NavAnimType.Elevate -> {
-                    scaleOut(targetScale = 1.15f, animationSpec = tween(500)) + fadeOut()
-                }
-
-                NavAnimType.Horizontal -> slideOutOfContainer(
-                    AnimatedContentTransitionScope.SlideDirection.Left,
-                    tween(500)
-                )
-
-                NavAnimType.Vertical -> slideOutOfContainer(
-                    AnimatedContentTransitionScope.SlideDirection.Down,
-                    tween(500)
-                )
-
-                NavAnimType.None -> ExitTransition.None
-                else -> fadeOut(tween(500))
-            }
+            exitTransitionFor(animType)
+        },
+        popEnterTransition = {
+            popEnterTransitionFor(animType)
+        },
+        popExitTransition = {
+            popExitTransitionFor(animType)
         },
         content = { content(it) }
     )
+}
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.enterTransitionFor(
+    animType: NavAnimType
+): EnterTransition {
+    return when (animType) {
+        NavAnimType.SlideAndFade -> {
+            slideInHorizontally(
+                initialOffsetX = {
+                    NavAnimationSpecResolver.slideAndFadeOffsetSign(
+                        NavAnimationPhase.Enter
+                    ) * (it / 3)
+                },
+                animationSpec = tween(600)
+            ) + fadeIn(tween(600))
+        }
+
+        NavAnimType.Expand -> {
+            expandIn(expandFrom = Alignment.Center, animationSpec = tween(500)) +
+                scaleIn(initialScale = 0.8f) + fadeIn()
+        }
+
+        NavAnimType.Elevate -> {
+            scaleIn(
+                initialScale = NavAnimationSpecResolver.elevateScale(NavAnimationPhase.Enter),
+                animationSpec = spring(Spring.DampingRatioLowBouncy)
+            ) + fadeIn()
+        }
+
+        NavAnimType.Horizontal,
+        NavAnimType.Vertical -> slideIntoContainer(
+            NavAnimationSpecResolver.slideDirection(animType, NavAnimationPhase.Enter)
+                .toComposeSlideDirection(),
+            tween(500)
+        )
+
+        NavAnimType.Fade -> fadeIn(tween(500))
+        NavAnimType.Scale -> scaleIn(initialScale = 0.8f) + fadeIn()
+        NavAnimType.None -> EnterTransition.None
+    }
+}
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.exitTransitionFor(
+    animType: NavAnimType
+): ExitTransition {
+    return when (animType) {
+        NavAnimType.SlideAndFade -> {
+            slideOutHorizontally(
+                targetOffsetX = {
+                    NavAnimationSpecResolver.slideAndFadeOffsetSign(
+                        NavAnimationPhase.Exit
+                    ) * (it / 3)
+                },
+                animationSpec = tween(600)
+            ) + fadeOut(tween(600))
+        }
+
+        NavAnimType.Expand -> {
+            shrinkOut(
+                shrinkTowards = Alignment.Center,
+                animationSpec = tween(500)
+            ) + scaleOut(targetScale = 0.8f) + fadeOut()
+        }
+
+        NavAnimType.Elevate -> {
+            scaleOut(
+                targetScale = NavAnimationSpecResolver.elevateScale(NavAnimationPhase.Exit),
+                animationSpec = tween(500)
+            ) + fadeOut()
+        }
+
+        NavAnimType.Horizontal,
+        NavAnimType.Vertical -> slideOutOfContainer(
+            NavAnimationSpecResolver.slideDirection(animType, NavAnimationPhase.Exit)
+                .toComposeSlideDirection(),
+            tween(500)
+        )
+
+        NavAnimType.None -> ExitTransition.None
+        else -> fadeOut(tween(500))
+    }
+}
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.popEnterTransitionFor(
+    animType: NavAnimType
+): EnterTransition {
+    return when (animType) {
+        NavAnimType.SlideAndFade -> {
+            slideInHorizontally(
+                initialOffsetX = {
+                    NavAnimationSpecResolver.slideAndFadeOffsetSign(
+                        NavAnimationPhase.PopEnter
+                    ) * (it / 3)
+                },
+                animationSpec = tween(600)
+            ) + fadeIn(tween(600))
+        }
+
+        NavAnimType.Expand -> {
+            expandIn(expandFrom = Alignment.Center, animationSpec = tween(500)) +
+                scaleIn(initialScale = 0.8f) + fadeIn()
+        }
+
+        NavAnimType.Elevate -> {
+            scaleIn(
+                initialScale = NavAnimationSpecResolver.elevateScale(NavAnimationPhase.PopEnter),
+                animationSpec = spring(Spring.DampingRatioLowBouncy)
+            ) + fadeIn()
+        }
+
+        NavAnimType.Horizontal,
+        NavAnimType.Vertical -> slideIntoContainer(
+            NavAnimationSpecResolver.slideDirection(animType, NavAnimationPhase.PopEnter)
+                .toComposeSlideDirection(),
+            tween(500)
+        )
+
+        NavAnimType.Fade -> fadeIn(tween(500))
+        NavAnimType.Scale -> scaleIn(initialScale = 0.8f) + fadeIn()
+        NavAnimType.None -> EnterTransition.None
+    }
+}
+
+private fun AnimatedContentTransitionScope<NavBackStackEntry>.popExitTransitionFor(
+    animType: NavAnimType
+): ExitTransition {
+    return when (animType) {
+        NavAnimType.SlideAndFade -> {
+            slideOutHorizontally(
+                targetOffsetX = {
+                    NavAnimationSpecResolver.slideAndFadeOffsetSign(
+                        NavAnimationPhase.PopExit
+                    ) * (it / 3)
+                },
+                animationSpec = tween(600)
+            ) + fadeOut(tween(600))
+        }
+
+        NavAnimType.Expand -> {
+            shrinkOut(
+                shrinkTowards = Alignment.Center,
+                animationSpec = tween(500)
+            ) + scaleOut(targetScale = 0.8f) + fadeOut()
+        }
+
+        NavAnimType.Elevate -> {
+            scaleOut(
+                targetScale = NavAnimationSpecResolver.elevateScale(NavAnimationPhase.PopExit),
+                animationSpec = tween(500)
+            ) + fadeOut()
+        }
+
+        NavAnimType.Horizontal,
+        NavAnimType.Vertical -> slideOutOfContainer(
+            NavAnimationSpecResolver.slideDirection(animType, NavAnimationPhase.PopExit)
+                .toComposeSlideDirection(),
+            tween(500)
+        )
+
+        NavAnimType.None -> ExitTransition.None
+        else -> fadeOut(tween(500))
+    }
+}
+
+private fun NavSlideDirection.toComposeSlideDirection(): AnimatedContentTransitionScope.SlideDirection {
+    return when (this) {
+        NavSlideDirection.Left -> AnimatedContentTransitionScope.SlideDirection.Left
+        NavSlideDirection.Right -> AnimatedContentTransitionScope.SlideDirection.Right
+        NavSlideDirection.Up -> AnimatedContentTransitionScope.SlideDirection.Up
+        NavSlideDirection.Down -> AnimatedContentTransitionScope.SlideDirection.Down
+    }
 }
 
 enum class NavAnimType {
@@ -108,4 +220,3 @@ enum class NavAnimType {
     Expand,
     Elevate
 }
-

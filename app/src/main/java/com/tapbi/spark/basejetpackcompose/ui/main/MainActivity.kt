@@ -19,7 +19,6 @@ import androidx.navigation.compose.rememberNavController
 import com.ironman.spark.billing.BillingManager
 import com.tapbi.spark.ads_sdk.feature.enableAutoRefresh
 import com.tapbi.spark.ads_sdk.feature.enableShowOpenForeground
-import com.tapbi.spark.ads_sdk.feature.initWaitingBillingAndRemoteConfig
 import com.tapbi.spark.ads_sdk.utils.isAdmobInitialized
 import com.tapbi.spark.basejetpackcompose.App
 import com.tapbi.spark.basejetpackcompose.R
@@ -43,7 +42,7 @@ import timber.log.Timber
 class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingListener {
     private lateinit var navController: NavHostController
 
-    override fun getViewModel(): Class<MainViewModel> {
+    override fun provideViewModel(): Class<MainViewModel> {
         return MainViewModel::class.java
     }
 
@@ -199,4 +198,5 @@ class MainActivity : BaseActivity<MainViewModel>(), BillingManager.OnBillingList
     ) {
     }
 }
+
 

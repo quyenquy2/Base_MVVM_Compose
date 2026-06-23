@@ -20,7 +20,6 @@ interface MainNavigator {
 }
 
 internal class MainNavigatorImpl @Inject constructor(
-    private val context: Context,
     private val routeNavigation: RouteNavigation,
 ) : MainNavigator {
 

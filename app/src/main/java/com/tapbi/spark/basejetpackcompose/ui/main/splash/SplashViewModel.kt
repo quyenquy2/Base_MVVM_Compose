@@ -34,7 +34,7 @@ class SplashViewModel @Inject constructor(
     }
 
     internal fun openLanguageFromSplash() {
-        splashNavigator.navigateTo(NavigationScreen.HomeScreen.route)
+        splashNavigator.navigateTo(NavigationScreen.LanguageScreen.route)
     }
 
     internal fun initConsent(activity: Activity?) {

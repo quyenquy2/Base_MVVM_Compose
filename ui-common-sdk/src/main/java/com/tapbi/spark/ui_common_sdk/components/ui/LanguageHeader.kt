@@ -40,8 +40,8 @@ fun LanguageHeader(
     ) {
         Text(
             text = title,
-            color = AppTheme.color.colorBlack,
-            style = MaterialTheme.typography.displayMedium,
+            color = AppTheme.color.colorWhite,
+            style = AppTheme.typography.medium,
             modifier = Modifier
                 .align(Alignment.Center)
                 .padding(horizontal = with(density) { safePadding.toDp() })

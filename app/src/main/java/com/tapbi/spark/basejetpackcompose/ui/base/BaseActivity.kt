@@ -18,11 +18,11 @@ import com.tapbi.spark.basejetpackcompose.utils.LocaleUtils
 abstract class BaseActivity<VM : BaseViewModel> : AppCompatActivity() {
     lateinit var viewModel: VM
     var isPro = false
-    abstract fun getViewModel(): Class<VM>
+    abstract fun provideViewModel(): Class<VM>
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         lockScreenOrientation()
-        viewModel = ViewModelProvider(this)[getViewModel()]
+        viewModel = ViewModelProvider(this)[provideViewModel()]
         initBilling()
         PremiumLiveData.get().observe(this) { aBoolean ->
             if (aBoolean != null) {
